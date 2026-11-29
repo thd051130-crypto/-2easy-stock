@@ -316,18 +316,35 @@ function astSeries(y, k, endKey) {
   const first = pts.findIndex((p) => p.bar != null);
   return first < 0 ? [] : pts.slice(Math.max(0, Math.min(first, 6)));
 }
+// 날짜별: 기록 하나가 한 점 (사용자 2026-11-29 "기록한 날짜별 상승 추이도"). 최근 기록 12개, 증감은 바로 앞 기록과 비교, 배당은 그 기록에 적은 것
+let astBy = "mon";
+function astSeriesDays(k, endKey) {
+  const keys = Object.keys(AST.months).filter((x) => astFilled(x) && x <= (endKey || astToday())).sort().slice(-12);
+  let acc = 0, accD = 0;
+  return keys.map((key) => {
+    const s = astSum(key), p = astPrevYm(key), ps = p ? astSum(p) : null, ym = key;
+    if (k === "total" || k === "cost") return { ym, key, bar: s.cost, line: s.total, s };
+    if (k === "n") return { ym, key, bar: s.n, line: null, s };
+    if (k === "chg") { const d = ps ? s.total - ps.total : 0; acc += d; return { ym, key, bar: d, line: acc, s }; }
+    if (k === "div") { accD += s.div; return { ym, key, bar: s.div, line: accD, s }; }
+    return { ym, key, bar: s.cash, line: s.total ? (s.cash / s.total) * 100 : 0, s };
+  });
+}
 const astFmt = (k, v) => (k === "n" ? `${v}개` : k === "div" ? astDivW(v) : k === "chg" ? `${v > 0 ? "+" : v < 0 ? "-" : ""}${astWon(Math.abs(v))}` : astWon(v));
 // k·end를 주면 펼친 달 요약 칸 그래프 (그 달까지 12달)
 function astChartHtml(y, k = astChart, end) {
-  const cfg = AST_CHART[k], pts = astSeries(y, k, end), has = pts.filter((p) => p.bar != null);
+  const day = astBy === "day", cfg = AST_CHART[k], pts = day ? astSeriesDays(k, end) : astSeries(y, k, end), has = pts.filter((p) => p.bar != null);
   if (!has.length) return "";
   const sel = has.find((p) => p.ym === astTip) || has[has.length - 1];
   const head = k === "total" ? sel.line : sel.bar;
-  const sub = k === "n" ? `${+sel.ym.slice(5)}월 기록 기준` : `${+sel.ym.slice(5)}월 · ${k === "total" ? cfg.bar : cfg.line} ${k === "total" ? savWon(sel.bar) : cfg.pct ? `${Math.round(sel.line)}%` : k === "chg" ? astWonD(sel.line) : astMan(sel.line)}`;
-  const tabs = `<div class="period ast-mode" role="group" aria-label="그래프 보기"><button type="button" data-ast-mode="trend" aria-pressed="${astMode === "trend"}">추이</button><button type="button" data-ast-mode="mix" aria-pressed="${astMode === "mix"}">구성</button></div>`;
-  const top = `<div class="ast-ch-top"><div><small>${esc(cfg.title)}</small><b class="${cfg.sign ? astCls(head) : ""}">${astFmt(k, head)}</b><span class="muted">${sub}</span></div>
+  const nm = (p) => (day ? astShort(p.key) : `${+p.ym.slice(5)}월`);
+  const title = day ? cfg.title.replace("그 달", "그 기록") : cfg.title;
+  const sub = k === "n" ? `${nm(sel)} 기록 기준` : `${nm(sel)} · ${k === "total" ? cfg.bar : cfg.line} ${k === "total" ? savWon(sel.bar) : cfg.pct ? `${Math.round(sel.line)}%` : k === "chg" ? astWonD(sel.line) : astMan(sel.line)}`;
+  const byTabs = `<div class="period ast-mode ast-by" role="group" aria-label="그래프 칸 나누기"><button type="button" data-ast-by="mon" aria-pressed="${!day}">달별</button><button type="button" data-ast-by="day" aria-pressed="${day}">날짜별</button></div>`;
+  const tabs = `<div class="ast-tabs">${k === "n" ? "" : `<div class="period ast-mode" role="group" aria-label="그래프 보기"><button type="button" data-ast-mode="trend" aria-pressed="${astMode === "trend"}">추이</button><button type="button" data-ast-mode="mix" aria-pressed="${astMode === "mix"}">구성</button></div>`}${byTabs}</div>`;
+  const top = `<div class="ast-ch-top"><div><small>${esc(title)}</small><b class="${cfg.sign ? astCls(head) : ""}">${astFmt(k, head)}</b><span class="muted">${sub}</span></div>
     <div class="ast-leg"><span><i class="b${cfg.sign ? " sign" : ""}"></i>${cfg.bar}</span>${cfg.line ? `<span><i class="l"></i>${cfg.line}</span>` : ""}</div></div>`;
-  if (k === "n") { /* 종목 수는 추이만 */ } else if (astMode === "mix") return `<div class="ast-chart">${top}${k === "div" ? astDivMix(sel.ym, sel.key) : astMix(sel.key)}${tabs}</div>`;
+  if (k === "n") { /* 종목 수는 추이만 */ } else if (astMode === "mix") return `<div class="ast-chart">${top}${k === "div" ? astDivMix(sel.key.slice(0, 7), sel.key, day) : astMix(sel.key)}${tabs}</div>`;
   const n = pts.length, W = 340, H = 172, L = 6, Rr = 6, T = 16, B = 24, iw = W - L - Rr, ih = H - T - B;
   // 막대와 선은 같은 눈금 (현금 비중 %만 따로 0~100%)
   const vals = has.flatMap((p) => (cfg.pct || p.line == null ? [p.bar] : [p.bar, p.line]));
@@ -339,7 +356,7 @@ function astChartHtml(y, k = astChart, end) {
   const every = n > 8 ? 3 : n > 6 ? 2 : 1, lastI = pts.length - 1;
   const bars = pts.map((p, i) => {
     const on = p.ym === sel.ym;
-    const lab = (i - lastI) % every === 0 || on ? `<text class="ast-ax${on ? " on" : ""}" x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${+p.ym.slice(5)}월</text>` : "";
+    const lab = (i - lastI) % every === 0 || on ? `<text class="ast-ax${on ? " on" : ""}" x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${nm(p)}</text>` : "";
     const hit = `<rect class="ast-hit" data-ast-tip="${p.ym}" x="${(L + cw * i).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}"/>`;
     if (p.bar == null) return lab + hit;
     const y0 = Y(0), y1 = Y(p.bar), h = Math.max(2, Math.abs(y1 - y0)), r = Math.min(bw / 2, 6, h / 2);
@@ -356,17 +373,18 @@ function astChartHtml(y, k = astChart, end) {
     + lp.map((q) => `<circle class="ast-cd${q.on ? " on" : ""}" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.on ? 5.5 : 4}"/>`).join("");
   const base = `<line class="ast-gl z" x1="${L}" x2="${W - Rr}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/>`;
   return `<div class="ast-chart">${top}
-    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(cfg.bar)} 막대${cfg.line ? `와 ${esc(cfg.line)} 선` : ""} 그래프">${base}${bars}${lp.length ? line : ""}</svg>${k === "n" ? "" : tabs}</div>`;
+    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(cfg.bar)} 막대${cfg.line ? `와 ${esc(cfg.line)} 선` : ""} 그래프">${base}${bars}${lp.length ? line : ""}</svg>${tabs}</div>`;
 }
 // 배당 구성: 고른 달에 어느 종목(어느 증권사·계좌)에서 얼마 받았는지 (사용자 2026-11-08)
-function astDivMix(ym, key) {
-  const its = astMonKeys(ym).filter((k) => k <= key).flatMap((k) => AST.months[k].items), s = { div: its.reduce((a, i) => a + (+i.div || 0), 0) };
-  if (!s.div) return `<p class="muted" style="margin:12px 0 0">${+ym.slice(5)}월엔 받은 배당이 없어요.</p>`;
+function astDivMix(ym, key, one) {
+  const its = (one ? [key] : astMonKeys(ym).filter((k) => k <= key)).flatMap((k) => AST.months[k].items), s = { div: its.reduce((a, i) => a + (+i.div || 0), 0) };
+  const nm = one ? `${astShort(key)} 기록` : `${+ym.slice(5)}월`;
+  if (!s.div) return `<p class="muted" style="margin:12px 0 0">${nm}엔 받은 배당이 없어요.</p>`;
   const rows = its.filter((i) => +i.div > 0).sort((p, q) => q.div - p.div);
   return `<ul class="ast-mix">${rows.map((i) => `<li><div class="ast-mix-t"><span class="ast-mix-n"><b>${esc(i.name)}</b><small>${esc(astLabel(i.acct))}</small></span>
     <span>${astWon(+i.div)} · ${Math.round((i.div / s.div) * 100)}%</span></div>
     <div class="ast-mix-bar"><i style="width:${((i.div / s.div) * 100).toFixed(1)}%"></i></div></li>`).join("")}</ul>
-    <p class="muted ast-mix-leg">${+ym.slice(5)}월 배당 ${rows.length}건 · 합계 ${astWon(s.div)}</p>`;
+    <p class="muted ast-mix-leg">${nm} 배당 ${rows.length}건 · 합계 ${astWon(s.div)}</p>`;
 }
 // 구성: 고른 달의 계좌별 총자산(투자금+예수금) 비중 막대
 function astMix(ym) {
@@ -616,10 +634,10 @@ function bindAsset() {
   // 막대 누르기·추이/구성: 그래프 칸만 다시 그려요 (높이가 바뀌는 구성은 누른 버튼 제자리)
   const ch = $("#ast-chart");
   if (ch) ch.addEventListener("click", (e) => {
-    const h = e.target.closest("[data-ast-tip]"), m = e.target.closest("[data-ast-mode]");
+    const h = e.target.closest("[data-ast-tip]"), m = e.target.closest("[data-ast-mode], [data-ast-by]");
     if (!h && !m) return;
     if (h) astTip = h.dataset.astTip;
-    if (m) { if (astMode === m.dataset.astMode) return; astMode = m.dataset.astMode; holdHeight(); }
+    if (m) { if (m.dataset.astBy) { if (astBy === m.dataset.astBy) return; astBy = m.dataset.astBy; astTip = null; } else { if (astMode === m.dataset.astMode) return; astMode = m.dataset.astMode; } holdHeight(); }
     ch.innerHTML = astChartHtml(+AST.year);
     if (m) keepTap();
   });
@@ -660,7 +678,7 @@ function bindAsset() {
   // 펼친 달 요약 칸·총자산 줄 누르면 그래프 열기·닫기, 막대·추이/구성은 그래프만 (#ast-sum은 입력 중에도 그대로라 여기에 한 번만 걸어요)
   const sumBox = $("#ast-sum", card);
   if (sumBox) sumBox.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-ast-sk]"), h = e.target.closest("[data-ast-tip]"), m = e.target.closest("[data-ast-mode]");
+    const t = e.target.closest("[data-ast-sk]"), h = e.target.closest("[data-ast-tip]"), m = e.target.closest("[data-ast-mode], [data-ast-by]");
     if (t) {
       const k = t.dataset.astSk;
       astSumK = astSumK === k ? null : k; astTip = null;
@@ -678,7 +696,7 @@ function bindAsset() {
     const sc = $("#ast-schart");
     if (!sc) return;
     if (h) astTip = h.dataset.astTip;
-    if (m) { if (astMode === m.dataset.astMode) return; astMode = m.dataset.astMode; holdHeight(); }
+    if (m) { if (m.dataset.astBy) { if (astBy === m.dataset.astBy) return; astBy = m.dataset.astBy; astTip = null; } else { if (astMode === m.dataset.astMode) return; astMode = m.dataset.astMode; } holdHeight(); }
     sc.innerHTML = astChartHtml(+ym.slice(0, 4), astSumK, ym);
     if (m) keepTap();
   });
