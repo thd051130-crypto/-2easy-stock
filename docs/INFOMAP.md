@@ -59,7 +59,7 @@ GitHub 예약이 몇 시간 늦어서 클라우드플레어 정시 알람(`cloud
 ## 문서·메모
 - `CLAUDE.md` 작업 규칙 · `docs/CODEMAP.md` 코드 지도 · `docs/INFOMAP.md` 이 지도
 - `docs/backup/memory/` Claude 메모 복사본 (`docs/backup/memory/MEMORY.md`가 요약) · `docs/backup/files/` 프로젝트 문서 복사본 · `docs/backup/README.md` 백업 날짜
-- 프로젝트 공유 폴더(Claude 쪽, 저장소 밖): `*-preview/` 미리보기 사진 · `docs/v2*/` V2 설계 · `business/` 수익화 진단 · `tools/` 점검 도구 사본
+- 프로젝트 공유 폴더(Claude 쪽, 저장소 밖): `*-preview/` 미리보기 사진 · `business/` 수익화 진단 · `tools/` 점검 도구 사본
 
 ## 점검 (한 명령으로 종류별)
 `python tools/check.py` 빠른 점검 · 종류: `map` `js` `test` `data` `ui` `diff` `shots`(검수 사진 라이트·다크) · `all` 전부 · `--help` 설명
