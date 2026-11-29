@@ -290,7 +290,7 @@ function bindBk(card) {
 const AST_CHART = {
   total: { title: "총자산", bar: "투자금", line: "총자산" },
   chg: { title: "그 달 늘어난 돈", bar: "그 달 증감", line: "쌓인 증감" },
-  div: { title: "그 달 받은 배당", bar: "배당", line: "쌓인 배당" },
+  div: { title: "내 배당", bar: "배당", line: "쌓인 배당" },
   cash: { title: "예수금", bar: "예수금", line: "현금 비중", pct: true },
   // 펼친 달 요약 칸용 (사용자 2026-11-22 "여기도 칸 누르면 그래프")
   cost: { title: "총 투자금", bar: "투자금", line: "총자산" },
