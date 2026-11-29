@@ -357,7 +357,9 @@ function astChartHtml(y, k = astChart, end) {
   const bars = pts.map((p, i) => {
     const on = p.ym === sel.ym;
     const lab = (i - lastI) % every === 0 || on ? `<text class="ast-ax${on ? " on" : ""}" x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${nm(p)}</text>` : "";
-    const hit = `<rect class="ast-hit" data-ast-tip="${p.ym}" x="${(L + cw * i).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}"/>`;
+    // 누르는 곳은 막대 둘레만 (사용자 2026-11-29 "파란 히트박스 조정해": 기록이 적으면 칸이 넓어서 반쪽을 덮었어요)
+    const hw = Math.min(cw, bw + 28);
+    const hit = `<rect class="ast-hit" data-ast-tip="${p.ym}" x="${(X(i) - hw / 2).toFixed(1)}" y="0" width="${hw.toFixed(1)}" height="${H}"/>`;
     if (p.bar == null) return lab + hit;
     const y0 = Y(0), y1 = Y(p.bar), h = Math.max(2, Math.abs(y1 - y0)), r = Math.min(bw / 2, 6, h / 2);
     const x0 = X(i) - bw / 2, up = p.bar >= 0, yt = up ? y0 - h : y0;

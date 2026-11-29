@@ -1374,7 +1374,9 @@ a.more { text-decoration: none; }
 .ast-b.on { fill: var(--ast-g); }
 .ast-b.up { fill: color-mix(in srgb, var(--up) 60%, var(--surface-1)); } .ast-b.up.on { fill: var(--up); }
 .ast-b.neg { transform-origin: 50% 0; }
-.ast-hit { fill: transparent; cursor: pointer; }
+.ast-hit { fill: transparent; cursor: pointer; outline: none; }
+/* 폰에서 막대를 누르면 파란 칸·글자 선택이 생기지 않게 */
+.ast-chart svg { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .ast-cl { fill: none; stroke: var(--ast-gl); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
 .ast-cd { fill: var(--surface-1); stroke: var(--ast-gl); stroke-width: 2.5; pointer-events: none; }
 .ast-cd.on { fill: var(--ast-gl); stroke: var(--surface-1); stroke-width: 2; }
