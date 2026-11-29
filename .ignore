@@ -1,0 +1,6 @@
+# Claude의 Grep(ripgrep)이 건너뛰는 큰 자료 파일. 모양은 python tools/peek.py로 봐요.
+paper/symbols/*_divs.json
+paper/symbols/*_returns.json
+paper/symbols/etfm/
+paper/symbols/us.json
+paper/symbols/kr.json
