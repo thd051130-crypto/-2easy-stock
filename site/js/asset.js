@@ -344,7 +344,12 @@ function astChartHtml(y, k = astChart, end) {
   const tabs = `<div class="ast-tabs">${k === "n" ? "" : `<div class="period ast-mode" role="group" aria-label="그래프 보기"><button type="button" data-ast-mode="trend" aria-pressed="${astMode === "trend"}">추이</button><button type="button" data-ast-mode="mix" aria-pressed="${astMode === "mix"}">구성</button></div>`}${byTabs}</div>`;
   const top = `<div class="ast-ch-top"><div><small>${esc(title)}</small><b class="${cfg.sign ? astCls(head) : ""}">${astFmt(k, head)}</b><span class="muted">${sub}</span></div>
     <div class="ast-leg"><span><i class="b${cfg.sign ? " sign" : ""}"></i>${cfg.bar}</span>${cfg.line ? `<span><i class="l"></i>${cfg.line}</span>` : ""}</div></div>`;
-  if (k === "n") { /* 종목 수는 추이만 */ } else if (astMode === "mix") return `<div class="ast-chart">${top}${k === "div" ? astDivMix(sel.key.slice(0, 7), sel.key, day) : astMix(sel.key)}${tabs}</div>`;
+  if (k === "n") { /* 종목 수는 추이만 */ } else if (astMode === "mix") {
+    // 구성은 한 시점만 보여서, 달별이면 달 칩·날짜별이면 기록 날짜 칩으로 고를 수 있게 (사용자 2026-11-29 "날짜별이 안바뀌는데")
+    const pick = `<div class="ast-days ast-pick" role="group" aria-label="${day ? "기록 날짜" : "달"} 고르기">${has.slice(-12).map((p) => (p === sel
+      ? `<span class="ast-day" aria-current="true">${nm(p)}</span>` : `<button type="button" class="ast-day" data-ast-tip="${p.ym}">${nm(p)}</button>`)).join("")}</div>`;
+    return `<div class="ast-chart">${top}${pick}${k === "div" ? astDivMix(sel.key.slice(0, 7), sel.key, day) : astMix(sel.key)}${tabs}</div>`;
+  }
   const n = pts.length, W = 340, H = 172, L = 6, Rr = 6, T = 16, B = 24, iw = W - L - Rr, ih = H - T - B;
   // 막대와 선은 같은 눈금 (현금 비중 %만 따로 0~100%)
   const vals = has.flatMap((p) => (cfg.pct || p.line == null ? [p.bar] : [p.bar, p.line]));
