@@ -345,9 +345,11 @@ function astChartHtml(y, k = astChart, end) {
   const top = `<div class="ast-ch-top"><div><small>${esc(title)}</small><b class="${cfg.sign ? astCls(head) : ""}">${astFmt(k, head)}</b><span class="muted">${sub}</span></div>
     <div class="ast-leg"><span><i class="b${cfg.sign ? " sign" : ""}"></i>${cfg.bar}</span>${cfg.line ? `<span><i class="l"></i>${cfg.line}</span>` : ""}</div></div>`;
   if (k === "n") { /* 종목 수는 추이만 */ } else if (astMode === "mix") {
-    // 구성은 한 시점만 보여서, 달별이면 달 칩·날짜별이면 기록 날짜 칩으로 고를 수 있게 (사용자 2026-11-29 "날짜별이 안바뀌는데")
-    const pick = `<div class="ast-days ast-pick" role="group" aria-label="${day ? "기록 날짜" : "달"} 고르기">${has.slice(-12).map((p) => (p === sel
-      ? `<span class="ast-day" aria-current="true">${nm(p)}</span>` : `<button type="button" class="ast-day" data-ast-tip="${p.ym}">${nm(p)}</button>`)).join("")}</div>`;
+    // 구성은 한 시점만 보여서 ‹ 날짜 › 로 앞뒤 시점을 넘겨요 (달별 = 달, 날짜별 = 기록). 기록이 많아져도 한 줄 (사용자 2026-11-29)
+    const si = has.indexOf(sel), pv = has[si - 1], nx = has[si + 1];
+    const pick = `<div class="ast-pick"><button type="button" class="ast-nav" ${pv ? `data-ast-tip="${pv.ym}"` : "disabled"} aria-label="앞 ${day ? "기록" : "달"}">‹</button>
+      <b>${nm(sel)}</b><small class="muted">${si + 1} / ${has.length}</small>
+      <button type="button" class="ast-nav" ${nx ? `data-ast-tip="${nx.ym}"` : "disabled"} aria-label="다음 ${day ? "기록" : "달"}">›</button></div>`;
     return `<div class="ast-chart">${top}${pick}${k === "div" ? astDivMix(sel.key.slice(0, 7), sel.key, day) : astMix(sel.key)}${tabs}</div>`;
   }
   const n = pts.length, W = 340, H = 172, L = 6, Rr = 6, T = 16, B = 24, iw = W - L - Rr, ih = H - T - B;

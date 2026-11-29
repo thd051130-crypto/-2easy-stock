@@ -1411,6 +1411,10 @@ a.more { text-decoration: none; }
 .ast-cnt { font-size: 10px; font-weight: 600; color: var(--text-secondary); }
 .ast-date-msg { margin: 4px 0 0; font-size: 12px; min-height: 0; }
 .ast-date-msg:empty { display: none; }
+/* 구성 시점 넘기기 ‹ 11.10 › */
+.ast-pick { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+.ast-pick b { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.ast-pick small { font-size: 12px; }
 .ast-date { display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; }
 .ast-date label { display: grid; gap: 4px; flex: 1; min-width: 0; }
 .ast-date input { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface-0); color: var(--text-primary); font: inherit; padding: 8px 10px; min-height: 40px; color-scheme: light dark; }
@@ -1588,6 +1592,9 @@ details.help-sec .guide-body { padding: 0 0 12px; }
 .dc-row:first-child { border-top: 0; }
 .dc-row .dv-sub { margin-top: 0; }
 .dc-chg { font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+/* 배당 늘고 줄음: 빨강·파랑 대신 초록·주황 (2026-11-29) */
+.dc-chg.up { color: var(--good-fg); }
+.dc-chg.dn { color: var(--wait-fg); }
 .dc-qty { display: flex; align-items: center; gap: 6px; }
 .dc-qty .alert-input { flex: 1 1 0; min-width: 0; max-width: 200px; }
 .dc-qty .alert-input input { padding: 8px 0; text-align: right; }
@@ -1642,6 +1649,8 @@ details.help-sec .guide-body { padding: 0 0 12px; }
 .dc-bar { fill: var(--ast-g, var(--good-fg)); }
 .dc-bar.part { opacity: .35; }
 .dc-bar-g, .dc-bar-y { text-anchor: middle; font-size: 10px; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.dc-bar-g.up { fill: var(--good-fg); font-weight: 700; }
+.dc-bar-g.dn { fill: var(--wait-fg); font-weight: 700; }
 .dc-bar-y { fill: var(--text-muted); }
 .dc-pay { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .dc-pay li { display: grid; gap: 1px; padding: 7px 6px; border-radius: var(--radius-s); background: var(--surface-0); text-align: center; font-variant-numeric: tabular-nums; min-width: 0; }

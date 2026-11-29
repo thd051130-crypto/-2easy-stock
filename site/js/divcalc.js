@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------- 배당 계산기 (도구 → 배당 계산기, 2026-11-28)
 // 사용자 "내가 가진 주식 배당 계산기": 자산 기록에 적은 종목만, 주 수를 바꿔 보면 '가장 최근 1회 배당'으로 1년에 얼마 받는지 세전/세후.
-// 시작 주 수 = 지금 보유(자산 기록 마지막 기록, dvHold). 등락 = 최근 배당이 직전 배당보다 ↑↓ (색 없이 글자만, 자산 기록 규칙).
+// 시작 주 수 = 지금 보유(자산 기록 마지막 기록, dvHold). 등락 = 최근 배당이 직전 배당보다 ↑↓ (늘면 초록·줄면 주황, 빨강·파랑은 안 씀).
 // 목표 배당금(선택, 켜기): 보유 종목만으로 '지금 비중 그대로 늘리기' 또는 '모자란 만큼 같은 돈씩 사기'로 몇 주 더 필요한지.
 // 자료: symbols/<시장>_returns.json r[6] 최근 12개월·r[7] 그 전 12개월 [배당락 달, 1주당 배당] (야후 무료, 매주 토요일) + 종가(_quotes.json).
 // 배당 달력(asset.js dvHold·dvHist·DV_TAX)을 같이 써요. 주 수·설정은 이 폰에만 저장 (localStorage divcalc).
@@ -39,13 +39,14 @@ function dcInfo(h) {
   return { h, lastD, prevD, freq, months: hist.map((x) => x.ex), base, odd, once: base * fx * tax, year, px: p ? p.won : null };
 }
 const dcPer1 = (h, amt) => (h.m === "us" ? `$${amt.toLocaleString("en-US", { maximumFractionDigits: 3 })}` : astWon(amt));
-// 직전 대비: ↑ 3.1% / ↓ / 같음 (빨강·파랑 안 써요)
+// 직전 대비: ↑ 3.1% / ↓ / 같음. 빨강·파랑 대신 늘면 초록(good-fg)·줄면 주황(wait-fg) (사용자 2026-11-29 "상승 하락 표시해줘, 다 흰색이라 눈에 안띔")
+const dcUD = (r) => (r == null || Math.abs(r) < 0.0005 ? "" : r > 0 ? " up" : " dn");
 function dcChg(x) {
   if (!x.lastD) return "";
   if (!x.prevD) return `<span class="dc-chg">직전 기록 없음</span>`;
   const d = x.lastD.amt / x.prevD.amt - 1;
   const t = Math.abs(d) < 0.005 ? "→ 같음" : `${d > 0 ? "↑" : "↓"} ${Math.abs(d * 100).toFixed(1)}%`;
-  return `<span class="dc-chg">${t}</span> <span class="muted">직전 ${x.prevD.mo}월 ${dcPer1(x.h, x.prevD.amt)}</span>`;
+  return `<span class="dc-chg${Math.abs(d) < 0.005 ? "" : dcUD(d)}">${t}</span> <span class="muted">직전 ${x.prevD.mo}월 ${dcPer1(x.h, x.prevD.amt)}</span>`;
 }
 // 1년에 몇 번 주는지 한눈에: 매달 📅 · 분기 🍀(잎 4장) · 반년 🌗(반달) · 1년 1번 🎁
 const DC_FREQ = { 12: ["📅", "매달"], 4: ["🍀", "분기"], 2: ["🌗", "반년"], 1: ["🎁", "1년 1번"] };
@@ -257,7 +258,7 @@ function dcBars(h, ys) {
   const bars = ys.map((o, i) => {
     const bh = Math.max(2, ((H - top - bot) * o.amt) / max), x = x0 + i * (bw + gap), y = H - bot - bh;
     return `<rect class="dc-bar${o.part ? " part" : ""}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4"></rect>
-      <text class="dc-bar-g" x="${(x + bw / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}">${o.part ? "진행 중" : o.g == null ? "" : Math.abs(o.g) < 0.005 ? "0%" : `${o.g > 0 ? "↑" : "↓"}${Math.abs(Math.round(o.g * 100))}%`}</text>
+      <text class="dc-bar-g${o.part || o.g == null || Math.abs(o.g) < 0.005 ? "" : dcUD(o.g)}" x="${(x + bw / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}">${o.part ? "진행 중" : o.g == null ? "" : Math.abs(o.g) < 0.005 ? "0%" : `${o.g > 0 ? "↑" : "↓"}${Math.abs(Math.round(o.g * 100))}%`}</text>
       <text class="dc-bar-y" x="${(x + bw / 2).toFixed(1)}" y="${H - 6}">'${String(o.y).slice(2)}</text>`;
   }).join("");
   return `<svg class="dc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 1주 배당 막대, 위 숫자는 전년 대비 성장률">${bars}</svg>`;
@@ -275,7 +276,7 @@ function dcPopHtml(x, f) {
   const yld = px && x.base && x.freq ? (x.base * x.freq) / px : null;
   const ys = divs ? dcYears(divs) : [], g = dcGrowth(ys);
   const pay = divs ? divs.slice().reverse() : [];
-  const cell = (d, i) => { const prev = pay[i + 1]; return `<li><small class="muted">${d[0].slice(2).replace("-", ".")}</small><b>${dcPer1(h, d[1])}</b><small class="dc-chg">${prev ? dcPct(d[1] / prev[1] - 1) : ""}</small></li>`; };
+  const cell = (d, i) => { const prev = pay[i + 1]; return `<li><small class="muted">${d[0].slice(2).replace("-", ".")}</small><b>${dcPer1(h, d[1])}</b><small class="dc-chg${prev ? dcUD(d[1] / prev[1] - 1) : ""}">${prev ? dcPct(d[1] / prev[1] - 1) : ""}</small></li>`; };
   const dd = dcDD(x, f), nx = dcNextEx(x);
   const ddTxt = dd ? `${dd.dd > -0.0005 ? "최고점" : `−${Math.abs(dd.dd * 100).toFixed(1)}%`}` : "-";
   const body = !f ? `<p class="muted">불러오는 중…</p>` : `
