@@ -1,5 +1,5 @@
 {
- "day": "2026-11-29",
+ "day": "2026-11-30",
  "items": {
   "us-fed": [
    {
@@ -17,16 +17,16 @@
   ],
   "kr-rate": [
    {
+    "title": "기준금리 3.25%로 올린 한은, 이번엔 왜 인상을 택했을까?",
+    "source": "네이버페이 머니스토리",
+    "date": "2026-11-26",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ZWUV5SkJHSUhQUk5qVUUtQ1NlbVAyTXA1ZFJUdW5HbjQyNkRveTBvNVNYMWl2X3h5eVFzYlVxd2xoT2dxS0E5b3h3MFhhWHpTTXc?oc=5"
+   },
+   {
     "title": "한은, 기준금리 0.25%p 인상…2년 만에 연 3.25%",
     "source": "한겨레",
     "date": "2026-11-26",
     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9kaWJkTjM5bmJlYUh1RFVHbWdhSTdLOVRLY2oxTDZhNFE0QTJMTzlLV0VoSGVpRmg3NVZoYUR2dWVra0VIdnEtakJTUFR1N0IwbzBETlBNNXRMMTlRYUlmUFcyb2xsVGJXMWhjbWVDM09tZw?oc=5"
-   },
-   {
-    "title": "한은 금통위, 기준금리 3.25%로 인상…성장률 전망 크게 올려",
-    "source": "조선일보",
-    "date": "2026-11-26",
-    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObWt5aUFEV1RlNTY0dWxuSnFlQ01Xdl96QkZKSnd6eXdDSlRYSDVMeFZNem16MjBiSERxa0YwMVFtYms3NWd4cmdsa2oza2JKSU9RaGxUaTVRNlN3bktKZEYtdXNvVy1TNHlMYk81eTZKTXFlOC1sUUJfVGlSdFpMaVk1SnEyV3BnZkJSeGN3?oc=5"
    }
   ],
   "kr-us-deal": [
@@ -35,14 +35,20 @@
     "source": "머니투데이",
     "date": "2026-11-26",
     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBkZ2xFaFFKWm9TYjhNMlBoWnNqV01tSHloWjNjMEFoWjZmZk5PY2YyWk01UnpvSndmTUZXQ2hBMFVjWDgyM25BZThuM3RaRjJENmxYVmhlNmxiSE9rWVYzUkR1b1BfVFFLanN3WE5JX1HSAXBBVV95cUxQZGdsRWhRSlpvU2I4TTJQaFpzaldNbUh5aFozYzBBaFo2ZmZOT2NmMlpNNVJ6b0p3Zk1GV0NoQTBVY1g4MjNuQWU4bjN0WkYyRDZsWFZoZTZsYkhPa1lWM1JEdW9QX1RRS2pzd1hOSV9R?oc=5"
+   },
+   {
+    "title": "관세 15∼25% 줄타기…내달 미국 G20 정상회의 분수령",
+    "source": "매일경제 마켓",
+    "date": "2026-11-28",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51eHozLXA3NElRMDdiZlZsdXJLZEVCTnVWTGw4cnUxclV5bTV4VFNzUi1qQWc2enVGcXFiQ3JwNzVxSk5hbGFja0hqVUFYYWdnbWc?oc=5"
    }
   ],
   "world-oil": [
    {
-    "title": "“호르무즈 충격 완화되지만 불안 여전”…내년 국제유가 하락 전망",
-    "source": "해사신문",
-    "date": "2026-11-26",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmcW9sYW1HN05GMGJVZzVQeGplTldBQjlfUTFUeTE4cy13RGNHRU9DLWhWR3pobHphUjBGcE1Oa3k0MVlTaWl6VTR4bkFGS2Z4Wm0zdjZyeXpsVjY5LU9WNlRuREJTVHNHSzR3?oc=5"
+    "title": "호르무즈 해협 선박 피격에 국제유가 상승 전환",
+    "source": "에너지플랫폼뉴스",
+    "date": "2026-11-25",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB4NngwNzVheFpzR0x0MXhyLUxvVXJQS3FyUWFUNl9zdTdwckRhWElEWGJNd3BJX2hXZnZSeVkwVmVGaHlrUkZfWVlmX2wzQXZ4bW03SXlMdFNjLVhNT2ZJQ0xpQ3pOUE1GOVgxetIBcEFVX3lxTE8zS1dnRllMbnprUk1aUmQzaHhfTFh3b2tLZG5lWUoxRDBDdGRURk4wSDRndHF5a3dZOWtXR2Fac1EzOVRySUR4TjllUkl1RTR0OXNTZkhpX090bnFWRWg4aTYzZTVscTlMN2dWM01qWnc?oc=5"
    },
    {
     "title": "OPEC, Allies Face Tough Choices as Surplus Builds, Hormuz Risks Persist",
@@ -53,10 +59,10 @@
   ],
   "world-us-china": [
    {
-    "title": "美 과잉생산 관세에 中 반발…미중 무역휴전 다시 '시험대'",
-    "source": "연합뉴스",
+    "title": "\"미국 '과잉 생산' 관세에 중국 반발...무역 휴전 다시 시험대\"",
+    "source": "YTN",
     "date": "2026-11-26",
-    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5YN3RzRmpXNm05NHQzVzd2YXEyc0VxU0x4R1lELVBiRFpPVDY2bnFHRXV3U0FTS3daTGZJUUtrRGVrUTQwTDZMZFpCRk93NFlNVEZZb3h0S1ZleUhOdHBXNtIBYEFVX3lxTE5YN3RzRmpXNm05NHQzVzd2YXEyc0VxU0x4R1lELVBiRFpPVDY2bnFHRXV3U0FTS3daTGZJUUtrRGVrUTQwTDZMZFpCRk93NFlNVEZZb3h0S1ZleUhOdHBXNg?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9pVllxbDJQNV9GV3Q2MU94Sjc4b0hiWXBBSjNZaFo4Nm5rTUpFQ1pDUHBxbmIyVzA0NkVjV0IwZXl2MzI3bjdVTGI0YU95VHJidUUwX3RiSlc4c2x0RFE?oc=5"
    },
    {
     "title": "China extends pause in controls on critical mineral exports to US",
@@ -67,16 +73,16 @@
   ],
   "kr-budget-ai": [
    {
-    "title": "경기도의회 미래과학협력위원회, 2027년도 예산안 수정가결",
-    "source": "뉴스파이어",
-    "date": "2026-11-27",
-    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9ZdGhROE5jWnRGWUpLQlAzOVIwSXFuRVJJSHpSSFVDb0d4VlBCZjQzU2NqdXFWYXFjei00M1VpdDJjYjg3T0pWSDFROTM1SHpKM2lOM1ljTllhTWRneHZVSXFjYWlhTEp1MHp0cWRQWQ?oc=5"
-   },
-   {
     "title": "[경기도의회 소식] AI·반도체 등 미래산업 예산 406억원 재조정",
     "source": "프레시안",
     "date": "2026-11-27",
     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9jeTNmaERsVFJXUU9aYjBycXN6Nmd5WEJucTZtYmFYN3l3YzJLV2pVR3RncXRHdzJfSE1XelpaWmhzZElfQjloMV9GSHZDc0UwYko3VFJybHR4dG51Rk9BNGhzcHdqMHgyRGY4?oc=5"
+   },
+   {
+    "title": "경기도의회 미래과학협력위원회, 2027년도 예산안 수정가결",
+    "source": "서프라이즈뉴스",
+    "date": "2026-11-27",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LVVB5N3pwRlZxZ3RnVDhfTUdWLWF1d1NLSENyRkh4YmU4b1FGVU1Hbjhjck9sUGExNjQtbW1rb2JraTdNOWlMeEpfSXFtN3pVUDRRbUZYcFNnYU52QXRQQ0hKdXlURFJWb1dyV3pYQQ?oc=5"
    }
   ],
   "kr-buyback": [
