@@ -1380,6 +1380,10 @@ a.more { text-decoration: none; }
 .ast-cd.on { fill: var(--ast-gl); stroke: var(--surface-1); stroke-width: 2; }
 .ast-mode { display: flex; width: max-content; margin: 10px auto 0; }
 .ast-mode button { min-width: 64px; }
+/* 추이|구성 옆 달별|날짜별 (2026-11-29) */
+.ast-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ast-tabs .ast-mode { margin: 10px 0 0; }
+.ast-tabs .ast-mode button { min-width: 56px; }
 .ast-mix { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 .ast-mix-t { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
 .ast-mix-t span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
