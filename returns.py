@@ -164,6 +164,15 @@ def build(market, rows, old=None, fetch=fetch, pause=1.0, divs=None, old_divs=No
     return out
 
 
+def dump_lines(head, s):
+    """JSON을 종목 하나에 한 줄씩 써요. 한 줄 3MB 파일은 grep 한 번에 통째로 나와서
+    Claude 토큰을 크게 먹어요 (2026-11-29). 내용·읽는 법은 그대로예요."""
+    j = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    top = [f"{j(k)}:{j(v)}" for k, v in head.items()]
+    rows = [f"{j(k)}:{j(v)}" for k, v in s.items()]
+    return "{" + ",\n".join(top) + ',\n"s":{\n' + ",\n".join(rows) + "\n}}\n"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--market", choices=["kr", "us"])
@@ -191,11 +200,9 @@ def main():
             raise SystemExit("절반도 못 받아서 지난번 파일을 그대로 둬요")
         idx = fetch([INDEXES[m]]).get(INDEXES[m])
         idx = crises(idx) if idx else prev.get("idx")
-        path.write_text(json.dumps(dict(updated=dt.datetime.now(KST).isoformat(timespec="minutes"), s=s, idx=idx,
-                                        crises=[c[0] for c in CRISES]),
-                                   ensure_ascii=False, separators=(",", ":")) + "\n")
-        dpath.write_text(json.dumps(dict(updated=dt.datetime.now(KST).isoformat(timespec="minutes"), s=divs),
-                                    ensure_ascii=False, separators=(",", ":")) + "\n")
+        now = dt.datetime.now(KST).isoformat(timespec="minutes")
+        path.write_text(dump_lines(dict(updated=now, idx=idx, crises=[c[0] for c in CRISES]), s))
+        dpath.write_text(dump_lines(dict(updated=now), divs))
 
 
 if __name__ == "__main__":

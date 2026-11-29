@@ -15,5 +15,6 @@ metadata:
 - 2026-11-02: daily(국장) 자료는 GitHub 일정 지연으로 다음 날 00:30 KST쯤 들어옴 → 18:43 정기 작업 때 그날 자료 없음(10.26~30 노트 0편). 11-02에 10.26~30 한 주 노트 써서 브랜치 claude/project-thread-177r8e에 저장, 검수 대기. 정기 작업을 다음 날 11:00(화~토)로 옮기자고 제안함.
 - 2026-11-03: 11.2 노트 추가 + learn_cases.py closed_days(장 마감 전 '오늘' 값 빼기; daily가 다음 날 10:45에 돌아 11.3 장중 값이 사례로 쌓였었음). 같은 브랜치, 검수 대기 (노트 13편 10.26~11.17).
 - 2026-11-18: 사용자 '올려'·'머지도 해' → PR #135 머지 (노트 13편 + closed_days). 다음 노트부터는 main에서 브랜치 새로 시작(같은 이름 claude/project-thread-177r8e를 main으로 다시).
-- 2026-11-18: 사용자 '요즘 변동성 커서 도움 될까' → '이런 상황' 꼬리표(노트 patterns, app.js NOTE_PATS 10개: priced·rate_fear·split·rebound·panic·overnight·event·flows·ai_money·breadth)와 사례집 '📝 상황별 공부 노트' 칸(같은 상황 노트 + 닮은 과거 사건). 브랜치 claude/project-thread-177r8e 푸시, 검수 대기. 정기 작업 지시문에 patterns 추가함.
+- 2026-11-18: 사용자 '요즘 변동성 커서 도움 될까' → '이런 상황' 꼬리표(노트 patterns, app.js NOTE_PATS 10개: priced·rate_fear·split·rebound·panic·overnight·event·flows·ai_money·breadth)와 사례집 '📝 상황별 공부 노트' 칸(같은 상황 노트 + 닮은 과거 사건). 사용자 '올리고 머지' → PR #138 머지(2026-11-18 23:4x KST, #137 로딩 빠르게 뒤). 정기 작업 지시문에 patterns 추가함. 11.18·11.19 노트 PR #143 머지(2026-11-20). 다음 노트는 main에서 브랜치 새로.
 **How to apply:** 검수 통과 전 PR 금지. 노트는 사실·후보 구분, 사고팔기 신호 금지. 관련 [[home-cleanup-pr64]], [[ui-no-jump-rule]], [[report-team]].
+- 2026-11-29 사용자 "지시문 고치기"(토큰 줄이기): 정기 작업 지시문 바꿈 → 검수 대기 노트 3편 이상이면 새로 안 쓰고 한 줄 알림만, 자료 JSON은 peek·오늘 날짜 부분만, NOTE_PATS 주소 site/js/learn.js, 미리보기는 check.py shots로 첨부만. 그때 대기 5편(11.20~11.26, 브랜치 claude/project-thread-177r8e). 전에는 회당 약 17만 토큰 추정.
