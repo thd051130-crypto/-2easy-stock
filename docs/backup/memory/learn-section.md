@@ -17,4 +17,5 @@ metadata:
 - 2026-11-18: 사용자 '올려'·'머지도 해' → PR #135 머지 (노트 13편 + closed_days). 다음 노트부터는 main에서 브랜치 새로 시작(같은 이름 claude/project-thread-177r8e를 main으로 다시).
 - 2026-11-18: 사용자 '요즘 변동성 커서 도움 될까' → '이런 상황' 꼬리표(노트 patterns, app.js NOTE_PATS 10개: priced·rate_fear·split·rebound·panic·overnight·event·flows·ai_money·breadth)와 사례집 '📝 상황별 공부 노트' 칸(같은 상황 노트 + 닮은 과거 사건). 사용자 '올리고 머지' → PR #138 머지(2026-11-18 23:4x KST, #137 로딩 빠르게 뒤). 정기 작업 지시문에 patterns 추가함. 11.18·11.19 노트 PR #143 머지(2026-11-20). 다음 노트는 main에서 브랜치 새로.
 **How to apply:** 검수 통과 전 PR 금지. 노트는 사실·후보 구분, 사고팔기 신호 금지. 관련 [[home-cleanup-pr64]], [[ui-no-jump-rule]], [[report-team]].
-- 2026-11-29 사용자 "지시문 고치기"(토큰 줄이기): 정기 작업 지시문 바꿈 → 검수 대기 노트 3편 이상이면 새로 안 쓰고 한 줄 알림만, 자료 JSON은 peek·오늘 날짜 부분만, NOTE_PATS 주소 site/js/learn.js, 미리보기는 check.py shots로 첨부만. 그때 대기 5편(11.20~11.26, 브랜치 claude/project-thread-177r8e). 전에는 회당 약 17만 토큰 추정.
+- 2026-11-29 사용자 "지시문 고치기"(토큰 줄이기): 정기 작업 지시문 바꿈 → 검수 대기 노트 3편 이상이면 새로 안 쓰고 한 줄 알림만, 자료 JSON은 peek·오늘 날짜 부분만(learn_cases.json 앱이 기록한 사건은 아예 안 읽음, 사용자 11-29), NOTE_PATS 주소 site/js/learn.js, 미리보기는 check.py shots로 첨부만. 그때 대기 5편(11.20~11.26, 브랜치 claude/project-thread-177r8e). 전에는 회당 약 17만 토큰 추정.
+- 2026-11-29 사용자 "없애 그냥": 공부 노트 정기 작업 끔(trig_01TgY2GtP5D7onJ7eKiVz78X, 지우진 않음 → 다시 켜기 가능). 스레드 "앱에 투자 공부 자료 넣기" 닫음. 검수 대기 노트 5편(11.20~11.26)은 브랜치 claude/project-thread-177r8e에 PR 없이 남음.

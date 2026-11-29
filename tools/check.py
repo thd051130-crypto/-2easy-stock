@@ -83,6 +83,46 @@ def js_defs():
     return defs
 
 
+def check_pymap(text, bad):
+    """CODEMAP '파이썬 함수' 블록: 적힌 이름이 그 파일에 있는지, (~줄)이 ±80줄 안인지, 12KB 넘는 파일이 다 있는지."""
+    block = re.search(r"## 파이썬 함수.*?```\n(.*?)```", text, re.S)
+    if not block:
+        bad.append("CODEMAP.md에 '파이썬 함수' 블록이 없어요")
+        return 0
+    n, listed = 0, set()
+    for ln in block.group(1).split("\n"):
+        m = re.match(r"^([a-z_]+)\.py\s+(.*)", ln)
+        if not m:
+            continue
+        f = ROOT / f"{m.group(1)}.py"
+        listed.add(f.name)
+        if not f.exists():
+            bad.append(f"CODEMAP 파이썬 {f.name}은 없는 파일이에요")
+            continue
+        src = f.read_text(encoding="utf-8").split("\n")
+        defs = {}
+        for i, l in enumerate(src, 1):
+            d = re.match(r"^(?:def|class) (\w+)", l)
+            if d:
+                defs.setdefault(d.group(1), i)
+        last = None
+        for tok in re.finditer(r"\(~(\d+)\)|·|[A-Za-z_]\w*", m.group(2)):
+            if tok.group(0) == "·":
+                last = None
+            elif tok.group(1):
+                if last and abs(defs[last] - int(tok.group(1))) > 80:
+                    bad.append(f"CODEMAP {f.name} {last}(~{tok.group(1)}) → 실제 {defs[last]}줄")
+            elif tok.group(0) in defs:
+                n += 1
+                last = last or tok.group(0)
+            elif "_" in tok.group(0) or re.search(r"[a-z][A-Z]", tok.group(0)):
+                bad.append(f"CODEMAP {f.name}에 {tok.group(0)}이 있다고 했는데 없어요")
+    for f in sorted(ROOT.glob("*.py")):
+        if f.stat().st_size > 12000 and f.name not in listed:
+            bad.append(f"CODEMAP '파이썬 함수'에 {f.name}({f.stat().st_size // 1000}KB)이 없어요")
+    return n
+
+
 def check_codemap(bad):
     text = (ROOT / "docs/CODEMAP.md").read_text(encoding="utf-8")
     block = re.search(r"## site/js/.*?```\n(.*?)```", text, re.S)
@@ -134,6 +174,7 @@ def check_codemap(bad):
     for num in re.findall(r"(?:^|· )(\d+)", sec.group(1) if sec else ""):
         if int(num) > len(css):
             bad.append(f"CODEMAP style.css {num}줄 > 파일 {len(css)}줄")
+    n += check_pymap(text, bad)
     for py in set(re.findall(r"\b([a-z_]+)\.py\b", text)):
         if not any((ROOT / d / f"{py}.py").exists() for d in (".", "tests", "tools")):
             bad.append(f"CODEMAP의 {py}.py는 없는 파일이에요")

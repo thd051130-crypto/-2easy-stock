@@ -45,4 +45,27 @@ main.js     서비스워커 등록 + 처음 그리기·자료 받기 (맨 마지
 - health.py 고장 감시 · keys.py 키 만료 09:00 · report_archive.py 지난 리포트 · themes.py 테마 사전 · all_stocks.py 종목 파일
 - ⏰ 정시 알람: GitHub 예약 실행이 몇 시간 늦어서 cloudflare/feedback-worker.js `JOBS` 표(5분마다)가 workflow_dispatch로 제시간에 돌림. 늦게 온 예약 실행은 sched-gate.yml이 건너뜀. cron 바꾸면 JOBS도 같이 (tests/test_alarm_worker.py)
 
+## 파이썬 함수 (큰 파일, 2026-11-29)
+리포트·뉴스·일정 고칠 때도 통째로 읽지 말고 여기서 함수 찾기 → `grep -n "^def 이름" <파일>.py` → 그 부분만. 12KB 넘는 파이썬 파일은 여기 꼭 적기(`check.py map`이 확인).
+```
+market_story.py  분석팀 연결 고리: 숫자 Board·사슬 make(~143) · 큰 발표 event_chains(~173) · 경로 rate_chain/chip_chain/fx_chain/oil_chain/fear_chain/overnight_chain/yen_chain/local_chain(~248) · 기대와 반영 expectations(~454) · 묶기 summary/build_market/leaders_of/spill_of(~520) · 원인 뉴스 news_pool/cause_of/causes_of(~698) · build/append_log/backfill(~772)
+analyst_view.py  분석가 시각 view(~199) · 오늘의 성격 nature(~77) · 확인할 것 checks · 시나리오·내일 upcoming · 성적표 track
+report_desks.py  리포트 5팀: load_inputs(~58) · 시장팀 market_desk(~92) · 일정·정책팀 policy_desk(~140) · 업종팀 sector_desk(~163) · 종목팀 stock_desk(~190) · 뉴스팀 news_desk(~251) · 편집팀 headline/chain/build/format_text(~288)
+weekly.py        주간 리포트 build(~166): index_desk/sector_week/event_desk/issue_desk/next_week · format_text/send
+news.py          장중 뉴스: fetch/merge(~108) · 악재 판정 bad(~140) · 핫 뉴스 묶기 hot/keep_hot(~165) · build(~211)
+big_events.py    큰 발표: 일정 parse_ff/fetch_ff/merge(~114) · 실제 값 fred/calc/surprise/find_actual(~168) · 지수 반응 reaction/shocks(~296) · 글 pre_text/post_text/shock_text(~367) · step/run(~445)
+econ_calendar.py 일정 달력: 연준·한은 parse_fomc/parse_bok(~81) · 휴장 closed/trading_days(~203) · 만기·지수 일정 expiries/index_events(~229) · 실적 stock_events/big_earn(~329) · 리스크 risk_events/risk_alert(~373) · build/week_text(~418)
+macro.py         경기·업종 국면 score/regime_of(~134) · 미국 경제 us_economy(~177) · format_report(~236)
+world.py         세계 지수 fetch(~72) · 국고채 ECOS ecos_rates(~180) · snapshot(~252)
+sectors.py       업종 classify(~103) · 업종 지도 update(~158) · 업종 흐름 compute/flow/section(~198)
+daily.py         국장·미장 하루 자료 main(~202) · index_candles(~96) · add_movers/add_sectors(~143)
+symbols.py       종목 이름 clean/kr_stock_name/korean_etf_name(~46) · 검색 query_tokens/score/search(~171) · 별명 with_nicknames(~380) · 받기 rows_kr/rows_us/build/save(~471)
+themes.py        테마 사전(큰 표, 통째로 X) · build/missing(~630)
+industry_map.py  산업 지도 members/download/sizes/flows/correlations(~223) · build/write(~343)
+dashboard.py     배포 build(~97) · split_learn/split_charts(~129) · stamp_assets(~171)
+bot.py           텔레그램 봇 Bot(~135) · 시세 yahoo_last_price(~395) · Telegram(~411) · run(~451)
+health.py        고장 감시 check_data(~60) · 실행 기록 runs_since/failure_message(~129) · weekly_message(~206)
+realtime_monitor.py 실시간 감시(키움 보류) format_tick(~166) · main(~236)
+```
+
 기능·구역·스크립트를 더하거나 옮기면 같은 PR에서 이 지도도 고치기.
