@@ -344,7 +344,14 @@ function astChartHtml(y, k = astChart, end) {
   const tabs = `<div class="ast-tabs">${k === "n" ? "" : `<div class="period ast-mode" role="group" aria-label="그래프 보기"><button type="button" data-ast-mode="trend" aria-pressed="${astMode === "trend"}">추이</button><button type="button" data-ast-mode="mix" aria-pressed="${astMode === "mix"}">구성</button></div>`}${byTabs}</div>`;
   const top = `<div class="ast-ch-top"><div><small>${esc(title)}</small><b class="${cfg.sign ? astCls(head) : ""}">${astFmt(k, head)}</b><span class="muted">${sub}</span></div>
     <div class="ast-leg"><span><i class="b${cfg.sign ? " sign" : ""}"></i>${cfg.bar}</span>${cfg.line ? `<span><i class="l"></i>${cfg.line}</span>` : ""}</div></div>`;
-  if (k === "n") { /* 종목 수는 추이만 */ } else if (astMode === "mix") return `<div class="ast-chart">${top}${k === "div" ? astDivMix(sel.key.slice(0, 7), sel.key, day) : astMix(sel.key)}${tabs}</div>`;
+  if (k === "n") { /* 종목 수는 추이만 */ } else if (astMode === "mix") {
+    // 구성은 한 시점만 보여서 ‹ 날짜 › 로 앞뒤 시점을 넘겨요 (달별 = 달, 날짜별 = 기록). 기록이 많아져도 한 줄 (사용자 2026-11-29)
+    const si = has.indexOf(sel), pv = has[si - 1], nx = has[si + 1];
+    const pick = `<div class="ast-pick"><button type="button" class="ast-nav" ${pv ? `data-ast-tip="${pv.ym}"` : "disabled"} aria-label="앞 ${day ? "기록" : "달"}">‹</button>
+      <b>${nm(sel)}</b><small class="muted">${si + 1} / ${has.length}</small>
+      <button type="button" class="ast-nav" ${nx ? `data-ast-tip="${nx.ym}"` : "disabled"} aria-label="다음 ${day ? "기록" : "달"}">›</button></div>`;
+    return `<div class="ast-chart">${top}${pick}${k === "div" ? astDivMix(sel.key.slice(0, 7), sel.key, day) : astMix(sel.key)}${tabs}</div>`;
+  }
   const n = pts.length, W = 340, H = 172, L = 6, Rr = 6, T = 16, B = 24, iw = W - L - Rr, ih = H - T - B;
   // 막대와 선은 같은 눈금 (현금 비중 %만 따로 0~100%)
   const vals = has.flatMap((p) => (cfg.pct || p.line == null ? [p.bar] : [p.bar, p.line]));
@@ -357,7 +364,9 @@ function astChartHtml(y, k = astChart, end) {
   const bars = pts.map((p, i) => {
     const on = p.ym === sel.ym;
     const lab = (i - lastI) % every === 0 || on ? `<text class="ast-ax${on ? " on" : ""}" x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${nm(p)}</text>` : "";
-    const hit = `<rect class="ast-hit" data-ast-tip="${p.ym}" x="${(L + cw * i).toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H}"/>`;
+    // 누르는 곳은 막대 둘레만 (사용자 2026-11-29 "파란 히트박스 조정해": 기록이 적으면 칸이 넓어서 반쪽을 덮었어요)
+    const hw = Math.min(cw, bw + 28);
+    const hit = `<rect class="ast-hit" data-ast-tip="${p.ym}" x="${(X(i) - hw / 2).toFixed(1)}" y="0" width="${hw.toFixed(1)}" height="${H}"/>`;
     if (p.bar == null) return lab + hit;
     const y0 = Y(0), y1 = Y(p.bar), h = Math.max(2, Math.abs(y1 - y0)), r = Math.min(bw / 2, 6, h / 2);
     const x0 = X(i) - bw / 2, up = p.bar >= 0, yt = up ? y0 - h : y0;
@@ -878,6 +887,10 @@ function bindAsset() {
 let dvOn = true, dvPick = null;
 try { dvOn = localStorage.getItem("divcal_off") !== "1"; } catch (e) { /* 처음 */ }
 const DV_TAX = { kr: 0.154, us: 0.15 };
+// 세제혜택 계좌: 자산 기록 계좌 이름으로 알아봐요 (사용자 2026-11-29 "세제혜택을 받는지 여부도"). ISA = 비과세 한도 안, 연금저축·IRP = 지금 안 떼고 연금 받을 때
+const dvTaxKind = (acct) => { const a = astA(acct), n = a ? a.name : String(acct || ""); return /ISA/i.test(n) ? "isa" : /연금|IRP|퇴직/i.test(n) ? "pen" : ""; };
+// 지금 떼는 세율: 국장(국내 상장 ETF 포함)은 혜택 계좌 몫만큼 0. 미장 직접 투자는 미국에서 15%를 먼저 떼서 그대로
+const dvTaxOf = (h) => DV_TAX[h.m] * (h.m === "kr" && h.qty ? 1 - Math.min(1, (h.free || 0) / h.qty) : 1);
 const dvFx = () => +DATA.fx || 1350;
 const dvEtf = (m, code, name) => {
   const r = symRow(m, code);
@@ -893,8 +906,11 @@ function dvHold() {
   if (ym) AST.months[ym].items.forEach((i) => {
     const q = +i.qty || 0;
     if (!q || !i.code) return;
-    const k = `${i.m}:${i.code}`, h = by.get(k) || { m: i.m, code: i.code, name: i.name || i.code, qty: 0 };
-    h.qty += q; by.set(k, h);
+    const k = `${i.m}:${i.code}`, h = by.get(k) || { m: i.m, code: i.code, name: i.name || i.code, qty: 0, free: 0, kinds: [] };
+    const t = dvTaxKind(i.acct);
+    h.qty += q;
+    if (t) { h.free += q; if (!h.kinds.includes(t)) h.kinds.push(t); }
+    by.set(k, h);
   });
   return { ym, list: [...by.values()] };
 }
@@ -939,7 +955,7 @@ function dvPlan(list) {
     const e = dvEv(h.m, h.code) || {};
     hist.forEach(({ ex, amt, fix }) => {
       const rm = ((ex - 1 + dvLag(h, ex)) % 12) + 1, slot = months.find((x) => +x.ym.slice(5) === rm);
-      const gross = amt * h.qty * (h.m === "us" ? dvFx() : 1), net = gross * (1 - DV_TAX[h.m]);
+      const gross = amt * h.qty * (h.m === "us" ? dvFx() : 1), net = gross * (1 - dvTaxOf(h));
       // 확정: 앞으로 올 지급일(미장)이 이 칸 달이거나, 앞으로 올 배당락일이 이 배당락 달이면
       let sure = "";
       if (e.paydiv && e.paydiv >= today && ymOf(dvDay(e.paydiv, 2)) === slot.ym) sure = `지급 ${dvMd(dvDay(e.paydiv))} 확정`;

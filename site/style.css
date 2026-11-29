@@ -1374,7 +1374,9 @@ a.more { text-decoration: none; }
 .ast-b.on { fill: var(--ast-g); }
 .ast-b.up { fill: color-mix(in srgb, var(--up) 60%, var(--surface-1)); } .ast-b.up.on { fill: var(--up); }
 .ast-b.neg { transform-origin: 50% 0; }
-.ast-hit { fill: transparent; cursor: pointer; }
+.ast-hit { fill: transparent; cursor: pointer; outline: none; }
+/* 폰에서 막대를 누르면 파란 칸·글자 선택이 생기지 않게 */
+.ast-chart svg { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .ast-cl { fill: none; stroke: var(--ast-gl); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
 .ast-cd { fill: var(--surface-1); stroke: var(--ast-gl); stroke-width: 2.5; pointer-events: none; }
 .ast-cd.on { fill: var(--ast-gl); stroke: var(--surface-1); stroke-width: 2; }
@@ -1409,6 +1411,10 @@ a.more { text-decoration: none; }
 .ast-cnt { font-size: 10px; font-weight: 600; color: var(--text-secondary); }
 .ast-date-msg { margin: 4px 0 0; font-size: 12px; min-height: 0; }
 .ast-date-msg:empty { display: none; }
+/* 구성 시점 넘기기 ‹ 11.10 › */
+.ast-pick { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+.ast-pick b { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.ast-pick small { font-size: 12px; }
 .ast-date { display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; }
 .ast-date label { display: grid; gap: 4px; flex: 1; min-width: 0; }
 .ast-date input { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface-0); color: var(--text-primary); font: inherit; padding: 8px 10px; min-height: 40px; color-scheme: light dark; }
@@ -1586,6 +1592,9 @@ details.help-sec .guide-body { padding: 0 0 12px; }
 .dc-row:first-child { border-top: 0; }
 .dc-row .dv-sub { margin-top: 0; }
 .dc-chg { font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+/* 배당 늘고 줄음: 빨강·파랑 대신 초록·주황 (2026-11-29) */
+.dc-chg.up { color: var(--good-fg); }
+.dc-chg.dn { color: var(--wait-fg); }
 .dc-qty { display: flex; align-items: center; gap: 6px; }
 .dc-qty .alert-input { flex: 1 1 0; min-width: 0; max-width: 200px; }
 .dc-qty .alert-input input { padding: 8px 0; text-align: right; }
@@ -1610,6 +1619,7 @@ details.help-sec .guide-body { padding: 0 0 12px; }
 .dc-name span { color: var(--text-muted); font-size: 18px; }
 .dc-freq { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: var(--surface-0); font-size: 12px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
 .dc-freq.f12 { background: var(--accent-bg); color: var(--accent-fg); }
+.dc-freq.dc-taxfree { background: var(--surface-1); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border); }
 .dc-freq.f4 { background: var(--good-bg, var(--surface-0)); color: var(--good-fg); }
 .dc-freq.none { opacity: .7; }
 /* 종목 창 (화면 위에 떠요, 뒤 화면 위치 그대로) */
@@ -1640,6 +1650,8 @@ details.help-sec .guide-body { padding: 0 0 12px; }
 .dc-bar { fill: var(--ast-g, var(--good-fg)); }
 .dc-bar.part { opacity: .35; }
 .dc-bar-g, .dc-bar-y { text-anchor: middle; font-size: 10px; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.dc-bar-g.up { fill: var(--good-fg); font-weight: 700; }
+.dc-bar-g.dn { fill: var(--wait-fg); font-weight: 700; }
 .dc-bar-y { fill: var(--text-muted); }
 .dc-pay { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .dc-pay li { display: grid; gap: 1px; padding: 7px 6px; border-radius: var(--radius-s); background: var(--surface-0); text-align: center; font-variant-numeric: tabular-nums; min-width: 0; }
