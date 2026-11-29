@@ -25,7 +25,7 @@ function dcSeries(m, code) {
 // 종목 하나: 최근 1회(1주, 원래 통화)·직전 1회·1년에 몇 번·1주 연 배당(원화, 세전/세후)·지금 가격
 function dcInfo(h) {
   const s = dcSeries(h.m, h.code), fx = h.m === "us" ? dvFx() : 1;
-  const tax = DC.net ? 1 - DV_TAX[h.m] : 1;
+  const tax = DC.net ? 1 - dvTaxOf(h) : 1;
   const hist = dvHist(h.m, h.code), freq = hist.length;
   const lastD = s[s.length - 1] || null, prevD = s.length > 1 ? s[s.length - 2] : null;
   const p = savPx(h);
@@ -50,6 +50,13 @@ function dcChg(x) {
 }
 // 1년에 몇 번 주는지 한눈에: 매달 📅 · 분기 🍀(잎 4장) · 반년 🌗(반달) · 1년 1번 🎁
 const DC_FREQ = { 12: ["📅", "매달"], 4: ["🍀", "분기"], 2: ["🌗", "반년"], 1: ["🎁", "1년 1번"] };
+// 세제혜택 꼬리표: 이 종목을 ISA·연금 계좌에 들고 있으면 (일부만이면 '일부')
+function dcTaxTag(h) {
+  if (!h.kinds || !h.kinds.length) return "";
+  const n = h.kinds.map((t) => (t === "isa" ? "ISA" : "연금")).join("·"), part = h.free < h.qty ? " 일부" : "";
+  const tip = h.m === "us" ? "미장 직접 투자는 미국에서 15%를 먼저 떼요" : h.kinds.includes("isa") && !h.kinds.includes("pen") ? "비과세 한도 안" : "지금 안 떼고 나중에";
+  return `<span class="dc-freq dc-taxfree" title="${esc(tip)}"><span aria-hidden="true">🛡</span> ${n}${part}</span>`;
+}
 function dcFreqTag(f) {
   if (!f) return `<span class="dc-freq none">배당 없음</span>`;
   const [e, t] = DC_FREQ[f >= 12 ? 12 : f] || ["🔹", `1년 ${f}번`];
@@ -131,13 +138,13 @@ function divCalcCard() {
   const row = (x) => {
     const k = dcKey(x.h);
     return `<li class="dc-row"><div class="dc-row-h"><button type="button" class="dc-name" data-dc-open="${k}"><b>${esc(x.h.name)}</b><span aria-hidden="true">›</span></button>
-        <span class="dc-tags">${dcBuyTag(dcDD(x))}${dcFreqTag(x.freq)}</span></div>
+        <span class="dc-tags">${dcBuyTag(dcDD(x))}${dcTaxTag(x.h)}${dcFreqTag(x.freq)}</span></div>
       ${x.lastD ? `<small class="dv-sub">최근 ${x.lastD.mo}월 1주 <b>${dcPer1(x.h, x.lastD.amt)}</b>${x.lastD.fix ? " (튀는 값이라 보통 크기로 봄)" : ""}${x.odd ? ` <span class="muted">(특별 배당일 수 있어 1년 계산은 평소 ${dcPer1(x.h, x.base)})</span>` : ""} ${dcChg(x)}${dcNextEx(x) ? ` · 배당락 <b>${dcNextEx(x).t}</b>` : ""}</small>` : ""}
       <div class="dc-qty"><button type="button" class="ast-btn dc-pm" data-dc-pm="${k}" data-d="-1" aria-label="1주 빼기">−</button>
         <span class="alert-input"><input data-dc-q="${k}" type="text" inputmode="decimal" value="${dcQty(x.h)}" aria-label="${esc(x.h.name)} 주 수"><span>주</span></span>
         <button type="button" class="ast-btn dc-pm" data-dc-pm="${k}" data-d="1" aria-label="1주 더하기">+</button></div>
       <small class="dc-out" data-dc-out="${k}">${dcOut(x)}</small>
-      <small class="muted dc-have">보유 ${astQty(x.h.qty)}</small></li>`;
+      <small class="muted dc-have">보유 ${astQty(x.h.qty)}${x.h.free && x.h.free < x.h.qty ? ` · 그중 세제혜택 계좌 ${astQty(x.h.free)}` : ""}</small></li>`;
   };
   // 국장·미장 구역을 나눠요 (구역 제목에 그 시장 1년 배당 합)
   const rows = [["kr", "🇰🇷 국장"], ["us", "🇺🇸 미장"]].map(([m, t]) => {
@@ -157,7 +164,7 @@ function divCalcCard() {
     <button type="button" class="alert-toggle dc-goal-sw" data-dc-goal aria-expanded="${DC.goal}"><span>🎯 목표 배당금으로 포트폴리오 짜기</span><b>${DC.goal ? "끄기" : "켜기"}</b></button>
     ${goal}
     <p class="muted note" style="margin:10px 0 0">${astDayName(ym)} 자산 기록 종목 기준. 1년 배당 = 가장 최근 1회 배당 × 1년에 주는 횟수 × 주 수예요. 회사가 배당을 바꾸면 달라지고, 받을 돈을 약속하는 숫자가 아니에요.
-      ${tx === "세후" ? "세후" : "세후로 바꾸면"} = 국장 15.4%(배당소득세 14% + 지방세 1.4%), 미장 15%(미국에서 먼저 뗌) 뺀 값. ISA·연금 계좌는 다르고, 1년 금융소득 2천만 원이 넘으면 종합과세돼요.
+      ${tx === "세후" ? "세후" : "세후로 바꾸면"} = 국장 15.4%(배당소득세 14% + 지방세 1.4%), 미장 15%(미국에서 먼저 뗌) 뺀 값. 🛡 ISA·연금저축·IRP 계좌(자산 기록 계좌 이름으로 알아봐요)에 든 국장 종목은 지금 떼는 세금 0으로 셌어요. ISA는 비과세 한도 안일 때, 연금 계좌는 나중에 연금 받을 때 세금을 내요. 미장 직접 투자는 미국에서 15%를 먼저 떼서 계좌와 상관없어요. 1년 금융소득 2천만 원이 넘으면 종합과세돼요.
       미장은 환율 ${num(dvFx())}원. 종목 이름을 누르면 가격·배당 내역·배당 성장률이 나와요. 직전 대비는 바로 앞 배당과 비교 (1년에 한 번 주는 종목은 작년). 자료: 야후 파이낸스(무료).</p></section>`;
 }
 function dcRefresh() {

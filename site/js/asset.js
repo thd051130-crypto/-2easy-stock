@@ -887,6 +887,10 @@ function bindAsset() {
 let dvOn = true, dvPick = null;
 try { dvOn = localStorage.getItem("divcal_off") !== "1"; } catch (e) { /* 처음 */ }
 const DV_TAX = { kr: 0.154, us: 0.15 };
+// 세제혜택 계좌: 자산 기록 계좌 이름으로 알아봐요 (사용자 2026-11-29 "세제혜택을 받는지 여부도"). ISA = 비과세 한도 안, 연금저축·IRP = 지금 안 떼고 연금 받을 때
+const dvTaxKind = (acct) => { const a = astA(acct), n = a ? a.name : String(acct || ""); return /ISA/i.test(n) ? "isa" : /연금|IRP|퇴직/i.test(n) ? "pen" : ""; };
+// 지금 떼는 세율: 국장(국내 상장 ETF 포함)은 혜택 계좌 몫만큼 0. 미장 직접 투자는 미국에서 15%를 먼저 떼서 그대로
+const dvTaxOf = (h) => DV_TAX[h.m] * (h.m === "kr" && h.qty ? 1 - Math.min(1, (h.free || 0) / h.qty) : 1);
 const dvFx = () => +DATA.fx || 1350;
 const dvEtf = (m, code, name) => {
   const r = symRow(m, code);
@@ -902,8 +906,11 @@ function dvHold() {
   if (ym) AST.months[ym].items.forEach((i) => {
     const q = +i.qty || 0;
     if (!q || !i.code) return;
-    const k = `${i.m}:${i.code}`, h = by.get(k) || { m: i.m, code: i.code, name: i.name || i.code, qty: 0 };
-    h.qty += q; by.set(k, h);
+    const k = `${i.m}:${i.code}`, h = by.get(k) || { m: i.m, code: i.code, name: i.name || i.code, qty: 0, free: 0, kinds: [] };
+    const t = dvTaxKind(i.acct);
+    h.qty += q;
+    if (t) { h.free += q; if (!h.kinds.includes(t)) h.kinds.push(t); }
+    by.set(k, h);
   });
   return { ym, list: [...by.values()] };
 }
@@ -948,7 +955,7 @@ function dvPlan(list) {
     const e = dvEv(h.m, h.code) || {};
     hist.forEach(({ ex, amt, fix }) => {
       const rm = ((ex - 1 + dvLag(h, ex)) % 12) + 1, slot = months.find((x) => +x.ym.slice(5) === rm);
-      const gross = amt * h.qty * (h.m === "us" ? dvFx() : 1), net = gross * (1 - DV_TAX[h.m]);
+      const gross = amt * h.qty * (h.m === "us" ? dvFx() : 1), net = gross * (1 - dvTaxOf(h));
       // 확정: 앞으로 올 지급일(미장)이 이 칸 달이거나, 앞으로 올 배당락일이 이 배당락 달이면
       let sure = "";
       if (e.paydiv && e.paydiv >= today && ymOf(dvDay(e.paydiv, 2)) === slot.ym) sure = `지급 ${dvMd(dvDay(e.paydiv))} 확정`;
