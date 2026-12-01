@@ -1,5 +1,5 @@
 {
- "day": "2026-12-01",
+ "day": "2026-12-02",
  "items": {
   "us-fed": [
    {
@@ -31,30 +31,30 @@
   ],
   "kr-us-deal": [
    {
-    "title": "K-조선 기자재, MASGA로 기회 연다…'한-미 조선해양 파트너십 위크'",
-    "source": "뉴스1",
-    "date": "2026-11-30",
-    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9hOWtwbFlZTDlwaTR5ZFJSakVzQ292THFFcXJDbVQ0STJSN1BjQVlGcjhtcEV1d01FblRsTlNnWUxMdDhrRUM3WXYxU3NQLWptN1FJbFAydU4zYjhZeE5R?oc=5"
+    "title": "‘미국 관세 15%’ 사수 총력전… 무역법 301조 대응 민관회의",
+    "source": "문화일보",
+    "date": "2026-12-01",
+    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5b2FkUUxzd2JLVTFHOFFQcmI5Y0x3cUtxNjQ5R2N5WnE5Si15X1JhazB5OUVtOTg5YmZIV2ZKQXNUOFZXNFJway0zVWF2cnp1?oc=5"
    },
    {
-    "title": "관세 15∼25% 줄타기…내달 미국 G20 정상회의 분수령",
-    "source": "매일경제 마켓",
-    "date": "2026-11-28",
-    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51eHozLXA3NElRMDdiZlZsdXJLZEVCTnVWTGw4cnUxclV5bTV4VFNzUi1qQWc2enVGcXFiQ3JwNzVxSk5hbGFja0hqVUFYYWdnbWc?oc=5"
+    "title": "K-조선 기자재, 미국 시장 정조준…마스가 협력 확대",
+    "source": "신아일보",
+    "date": "2026-12-01",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43bUdJLUl4dk1vZ0tVN0hxa0ktOFZtQV9lUnVqMlFFSjFMLXhuMEMyTi1mVzRSVnZFOEJFMVhSbm5Yc2NwYmp5Q0dJZHdjdk5wX0RiWHA0MVMzbk51Ui1BZWE3b1JNelNfeXZIVkdMdXo?oc=5"
    }
   ],
   "world-oil": [
    {
-    "title": "“호르무즈 충격 완화되지만 불안 여전”…내년 국제유가 하락 전망",
-    "source": "해사신문",
-    "date": "2026-11-26",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmcW9sYW1HN05GMGJVZzVQeGplTldBQjlfUTFUeTE4cy13RGNHRU9DLWhWR3pobHphUjBGcE1Oa3k0MVlTaWl6VTR4bkFGS2Z4Wm0zdjZyeXpsVjY5LU9WNlRuREJTVHNHSzR3?oc=5"
+    "title": "[뉴욕유가] 공급 과잉 우려·이라크 탈퇴설 여진에 강세 후 반락",
+    "source": "연합인포맥스",
+    "date": "2026-11-30",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBaaDJZTzJFSkFZS1RseVZmVU5LY3kzcWl5NnZlY2w5NXpXbzZ5NDBoZnpmcXRwb1I3NUUtaG5kaF9wSGxuRnp6NFlYZE0yZGllTF93YUxmeGtfTUdLaDlfTXdXQzAxTHpGUnBFd3Azc1TSAXRBVV95cUxONV9oTzRHdTdyckgtRXV6cUM1SWNrdjduSF8zRDFZT0hRZXc4WjRFcnBCNVVyM3dOMkM3ckVPUnBkLXBGZ1RtZGFLT292UktRSlhXbE9OUEItcTh5U1RERkZTTzJQamlqbnZyVWtIanhXWEV0VA?oc=5"
    },
    {
-    "title": "Oil prices set for first monthly decline since June as rifts emerge at OPEC+ meeting",
-    "source": "CNBC",
-    "date": "2026-11-30",
-    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1Ed0lSVFh4Q21ZQ2xQVW5KWkdYcGVPaFNCSkdySWRHZk04SGNJY1V2VFhOMjh3LXVZREJmQjNZRVh4ZnZDd0w1OEpnUVkwUnNMaG8yS082THpWSjZEcm00Mk5WU3lDaUV0YUxhVlVZZVZHY0Q4aWk0M3d0Y9IBgAFBVV95cUxNYnFuOUJRYmQ0SWYyc0NydlN6S0NsUGt1ZmVoNUdOc2FtQzRzSWFfYjM1SDc2cTk2U2tFUC0yYi1HTm5IUnB3YWoyUDlzdGNfVGZnWGJIRXRUUW9RM1hJdkxza3M4bEdESnlGdzM5eS01anJRVWdqMWROZTdIUU9TZA?oc=5"
+    "title": "Hormuz Reopening Could be OPEC’s Undoing: Bousso",
+    "source": "EnergyNow.com",
+    "date": "2026-11-28",
+    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNU1BTkRDTWgwMEJBYkYwNzZ2c2NyZHEtaldfdlZzNjdUbS0zZEFmWW9zYzZma1pFc1FtclZTUnZSYnhRd1FwZTRIYXgtcUpEQzBwM1MxY1pyek9ZOXBSbzF1dmYzNGdRMmphWlNqc2RqLTBSTWgyV0dZWTFhOGJJaE13aw?oc=5"
    }
   ],
   "world-us-china": [
@@ -73,32 +73,19 @@
   ],
   "kr-budget-ai": [
    {
-    "title": "[경기도의회 소식] AI·반도체 등 미래산업 예산 406억원 재조정",
-    "source": "프레시안",
-    "date": "2026-11-27",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9jeTNmaERsVFJXUU9aYjBycXN6Nmd5WEJucTZtYmFYN3l3YzJLV2pVR3RncXRHdzJfSE1XelpaWmhzZElfQjloMV9GSHZDc0UwYko3VFJybHR4dG51Rk9BNGhzcHdqMHgyRGY4?oc=5"
-   },
-   {
-    "title": "경기도의회 미래과학협력위원회, 2027년도 예산안 수정가결",
-    "source": "서프라이즈뉴스",
-    "date": "2026-11-27",
-    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LVVB5N3pwRlZxZ3RnVDhfTUdWLWF1d1NLSENyRkh4YmU4b1FGVU1Hbjhjck9sUGExNjQtbW1rb2JraTdNOWlMeEpfSXFtN3pVUDRRbUZYcFNnYU52QXRQQ0hKdXlURFJWb1dyV3pYQQ?oc=5"
-   }
-  ],
-  "kr-buyback": [
-   {
-    "title": "[리걸인사이트] 자사주 소각 의무화 이후, 분쟁의 무대는 주주총회로",
-    "source": "연합인포맥스",
-    "date": "2026-11-24",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9mSFB6a0djOWxwZnRrSlRBUUVEYUxTUUh3SGQtMTdyRnhTTE5kOEhROHNrcXhMV1c5azFaX2xHejR2a2JtVzdmSzg4N3ZFREllNjBTdk52SjI3eVhWNE5UQ2g4THNJaFNLSWFzSHFhNWzSAXRBVV95cUxPUUl1ZlNQV3YxR3lFbms3TjZGbVZBRmluQ0F6MHdmYmo1MVRyOHZHTi1MYVhxbzJpMi1JdjBzdXZSUUZTOUZnZ3MyRXNFWDhwWEltdHlVbkdVUHBGZjdxbmREbjFYQWEtd2VxcUI1VGlrSHliYw?oc=5"
-   },
-   {
-    "title": "자사주 소각 의무화, 달라지는 시장 평가 [베스트 애널리스트 추천 전략]",
-    "source": "한경매거진",
+    "title": "정부 R&D 39.5조 '역대 최대'…나라장터 연구장비·위탁용역 계약 급증 예고",
+    "source": "조달경제신문",
     "date": "2026-11-30",
-    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9RRm1zR3pJektnS3JlSFJaRUVTdFFpZ1o3SVNsWG5VM3VCRDhob0xVeWJTbzVCZWxMbjZzVVFkZDVPZFE2MmRWbWpienpZekV0aDRJV3dtLU9nSnFEaHVWaE83RzRjY3BMVnI1Ug?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5HRmlGQ3NfMmJKdklxaG95QmJZSTAtRkN3ekVrbFdNaGZBNEkxLW5QUFlpanBIOWpVT0tQd3NyZW9McHVpYlBtQjlLLXBQaURpa09jbmhKQUUzb1d2U19vZWdsTDRhUHdSbjVWX0dn?oc=5"
+   },
+   {
+    "title": "경기도의회 미래과학협력위원회, 2027년 예산 사업별 조정해 수정 의결",
+    "source": "매일일보",
+    "date": "2026-11-28",
+    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBDSzVFbVB5X1oyZS1Ca1I3V1NPVkF5OUhwcldyNUR2VENfNFVDZ3JmSy1MRXdIaUI5anBxczlKWTVKUFV1dnRtemZJTVZrZmMxb2lJTEV2a01mMHRSWFg1QmgyQmo?oc=5"
    }
   ],
+  "kr-buyback": [],
   "us-chip-tariff": [
    {
     "title": "美 새 관세, 자동차·반도체 예외 추진…품목별 부담 달라진다",
@@ -143,10 +130,10 @@
     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQcF9NSTNEd1NoMFFjOEpKZHNYUi02bmw1QkhwSS1hNXNRN0VOTnNmY0tuZjQ5bU1KYmFXU0l2WlVBTXF3M2hCRW5PLXFja2FxbEhjanNESy05c1pQZ1IyWUszS0pPQTYwSDRnYlM2UGR5SVoxVTNQM2lGQy0wUUJ6UQ?oc=5"
    },
    {
-    "title": "[지배구조 리포트][롯데지주] 대규모 순손실에도 고배당기업…신동빈 회장 분리과세 '수혜' : 네이버 블로그",
-    "source": "Naver Blog",
-    "date": "2026-11-24",
-    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTHNsUFJaeXU0RVpKRkFRaUNjaW1Gbm5nRDFNSU5JS2VjYWh1MUlZRTBWTHJWOHJROEtyZ0xTSnZhYWtCZG14Rnk5WFRUQUc0VHhPR2lMUC1JTW9oU3JnNkFQR3RBVV9BTlJmTnFsa2VDSm4yZ0ZPejNSdDlmZkhPaW1FSUdFWC13TWt1bmw1bw?oc=5"
+    "title": "고배당기업은 분리과세, 일반기업은 배당회피…한화 고배당주랩 눈길",
+    "source": "파이낸셜뉴스",
+    "date": "2026-12-01",
+    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE92a0IxOVBOVTU1eDc4TjBPMWsxR2lyOU5JcjUwdWg2TjRxSW1EblotRXB2SDROVWtFZjlhZUxpajQzU0Zya0lPWlBOc3k5dUdCVXN0UDFBX2l4QQ?oc=5"
    }
   ],
   "kr-budget-future": [],
@@ -158,10 +145,10 @@
     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oQ2FjelhlandYVVFHOFZUa2VSbzRyQ25GN3lORjEtbG9iNnpXcTVUX0NTR1Q5a0JyYjlqZlZQT2stV2N1ek02OXlLX2ItRWd2UjhFUEdUSTZmTXPSAWBBVV95cUxNZ2NDYjYwaDdqcE9FajVXQ1g4Wm82QWUtaG5aYmN3aVBiRllvWm1jckQ0YVRZQXFhSDhvMHZKaHRuNWduOWVqQlo5VEJYMTBfNzFFMkdadTJYdFhPNmpqUDI?oc=5"
    },
    {
-    "title": "BOJ chief signals strong chance of December rate hike",
+    "title": "BOJ likely to raise rates in December, may reach 2.25% next year, Maeda says",
     "source": "Reuters",
-    "date": "2026-11-30",
-    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSjhTY21VMDNRY3c3N2NlZGZRMkZ5UW0weldRM2g3Ukt0YjVEV2RDdFFiV3hFa0FSRC0tWTJMX1pLYVlIcEtxMjVYdG53MTBOaUM5bUhmV3NNbENUZGxCOEtFNl9nS2pRekpNdnJnT2I3R0RSdmhlT05wVDN3TUdJMGNncTVha3B2eHl1bk9Kd0NjZkNNc2gyUnRXLW16NGdrbEJxU3dfNEpNVzh4VGRoOTNnb2N5WDFYbGN3?oc=5"
+    "date": "2026-11-29",
+    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMU5fM1QtNjJheGFlakk3SkhaRTVmSldNcGJsNWRvSWtkcWgwUEVpbWtFQ0FlNGRvRXRZSDN0cVh6SHl4RkVZQTVqTXJCVUlmUkN0NkJCcE5RMDJYb0lPZ1VIN2lQTmU4Ujc0d1lMTzBwME9FdC1hSTc1Z1B4RmRTSUVrVllub3dNUUVRQmJGa2xTeVRpRld4TnBoNVhFTmNSSlg1Sy0yTnRJTkppeHBRRw?oc=5"
    }
   ]
  }
