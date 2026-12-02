@@ -1,18 +1,18 @@
 {
- "day": "2026-12-02",
+ "day": "2026-12-03",
  "items": {
   "us-fed": [
    {
-    "title": "BNP파리바 \"연준, 12월부터 세 차례 연속 금리 인상 전망\"",
-    "source": "연합인포맥스",
-    "date": "2026-11-25",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE84a3JlM2NXd2ludmg5dmlNYWJ5cnA2V2ZwTWE3QzNKakp4NTR3QnZRUXR1Wjg3SHVnVkxjdHlrOGptcVVzMUM5MUdaT1gzclFUM211U2dfX0hVRWV1S2RyVlZ1ZFR0dFFIQTNYdTA5Rl8?oc=5"
+    "title": "[기획] \"한은 다음은 연준\"…12월 美 금리인상 예고에 '긴축 도미노'",
+    "source": "매일일보",
+    "date": "2026-11-26",
+    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9sMUcxYllJSkpPNlp5SGxvbkx6UVUteVdwTlhzTmFaYW4tc2lUYzZJVDNhZEJtT211Qk5KbUFkaTZUQWxsb0JmZktLMnVnZ0R1d2FYSnhMSEZxZTBnaWY5cDBYeGc?oc=5"
    },
    {
-    "title": "The Fed is likely to raise rates in December. What it means for your holiday spending",
-    "source": "CNBC",
-    "date": "2026-11-25",
-    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQc0h0TTRUOFV1ZTFHUWNqN1NsaFprZ1g4MFpBQjlMbWtoSUhqOWdoZnVqd0JycGNhblNYQjFBR2VHNEZXWm54cW5DTllHM1dGZFB4V3FJZm9GQWZfOHBfdTRKelVsZUx0NFFKZERLbmpsUDhJYkdEMDdIWWxmdlFFTdIBhgFBVV95cUxNcUNWNGtHTEVhRzVaSy0yajdKRl9yQ1Q5Y1JqR0VMRE9hd19rUUIxdDBBWFQ1a3lMYlc2dkhwV0dmSUpWOXUzMi1vQXlEVjk2ZU9NMnFiN3RncThRWk9zT0ltNXdEZnlxMHpscXVhbGhCU1FuT3BUWTVZWG9Td0dxUklwazNndw?oc=5"
+    "title": "Fed to raise interest rates this month and again early next year",
+    "source": "Reuters",
+    "date": "2026-12-02",
+    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNnhKS25mWWg1TEpHZXVWN2hkRDdaQk55R0hyM1Baa1hpVW1QZ2Rnak1TNVVOWk8zUGZYdzhGU1BoVWRKbFJ5SUg5WnpzUExSWlBDSVUxRlFoXzFMU2JzLVlTLTNSQ3VMbXhCb2hLU0VnVU1jX1JodU9QbkVFMmhnOGFQMjFidzZ1ZklDX2lhN1MyVVpSQU1lLURSMW5RRzM0QTlvNA?oc=5"
    }
   ],
   "kr-rate": [
@@ -37,10 +37,10 @@
     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5b2FkUUxzd2JLVTFHOFFQcmI5Y0x3cUtxNjQ5R2N5WnE5Si15X1JhazB5OUVtOTg5YmZIV2ZKQXNUOFZXNFJway0zVWF2cnp1?oc=5"
    },
    {
-    "title": "K-조선 기자재, 미국 시장 정조준…마스가 협력 확대",
-    "source": "신아일보",
-    "date": "2026-12-01",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43bUdJLUl4dk1vZ0tVN0hxa0ktOFZtQV9lUnVqMlFFSjFMLXhuMEMyTi1mVzRSVnZFOEJFMVhSbm5Yc2NwYmp5Q0dJZHdjdk5wX0RiWHA0MVMzbk51Ui1BZWE3b1JNelNfeXZIVkdMdXo?oc=5"
+    "title": "마스가 ‘실탄’ 한미전략투자공사 내년도 예산 감액 가닥 …업계 “투자 동력 상실 우려” [비즈360]",
+    "source": "헤럴드경제",
+    "date": "2026-12-02",
+    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB3LXRfN05yRGZNUEl3ZjJwMGY2WjI4QUpoc1drWWdBdTdsQ1J6VmV5c25KX2F2dUFsYl9YTUd4Tkdyblc3MlRfWnlLX3JyYUwyZUtCMDB3?oc=5"
    }
   ],
   "world-oil": [
@@ -73,19 +73,32 @@
   ],
   "kr-budget-ai": [
    {
+    "title": "[경기도의회 소식] AI·반도체 등 미래산업 예산 406억원 재조정",
+    "source": "프레시안",
+    "date": "2026-11-27",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9jeTNmaERsVFJXUU9aYjBycXN6Nmd5WEJucTZtYmFYN3l3YzJLV2pVR3RncXRHdzJfSE1XelpaWmhzZElfQjloMV9GSHZDc0UwYko3VFJybHR4dG51Rk9BNGhzcHdqMHgyRGY4?oc=5"
+   },
+   {
     "title": "정부 R&D 39.5조 '역대 최대'…나라장터 연구장비·위탁용역 계약 급증 예고",
     "source": "조달경제신문",
     "date": "2026-11-30",
     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5HRmlGQ3NfMmJKdklxaG95QmJZSTAtRkN3ekVrbFdNaGZBNEkxLW5QUFlpanBIOWpVT0tQd3NyZW9McHVpYlBtQjlLLXBQaURpa09jbmhKQUUzb1d2U19vZWdsTDRhUHdSbjVWX0dn?oc=5"
-   },
-   {
-    "title": "경기도의회 미래과학협력위원회, 2027년 예산 사업별 조정해 수정 의결",
-    "source": "매일일보",
-    "date": "2026-11-28",
-    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBDSzVFbVB5X1oyZS1Ca1I3V1NPVkF5OUhwcldyNUR2VENfNFVDZ3JmSy1MRXdIaUI5anBxczlKWTVKUFV1dnRtemZJTVZrZmMxb2lJTEV2a01mMHRSWFg1QmgyQmo?oc=5"
    }
   ],
-  "kr-buyback": [],
+  "kr-buyback": [
+   {
+    "title": "이사 충실의무 확대·자사주 소각 의무화…법무부, 상법 개정 성과 국제사회에 소개",
+    "source": "피앤피뉴스",
+    "date": "2026-12-01",
+    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE15YWRmTHJUWmwzcUFUR2E2TVViY0J0ekd3V01LUzJOeTZwMlUyNzVNbE41WGpILUtDdWIyNEVySkl4NGZHdXV5MXoyY0F0S1dhQ1ZZMV9R?oc=5"
+   },
+   {
+    "title": "자사주 소각 의무화, 달라지는 시장 평가 [베스트 애널리스트 추천 전략]",
+    "source": "한경매거진",
+    "date": "2026-11-30",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9RRm1zR3pJektnS3JlSFJaRUVTdFFpZ1o3SVNsWG5VM3VCRDhob0xVeWJTbzVCZWxMbjZzVVFkZDVPZFE2MmRWbWpienpZekV0aDRJV3dtLU9nSnFEaHVWaE83RzRjY3BMVnI1Ug?oc=5"
+   }
+  ],
   "us-chip-tariff": [
    {
     "title": "美 새 관세, 자동차·반도체 예외 추진…품목별 부담 달라진다",
@@ -94,49 +107,56 @@
     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPR1pmY0I4VERERTdHa0NhTFF4X3FEQ1l3YUY0OGkwdFBFaFAycVJtLXF5OGtfWXdQazJGWnJaeW02ZEdqWTdfUzJUUG5zTGpmTzJhdkFWcmFtUC1GdEZEX3BMdUJuRlFsSlBWTUhSSjQzQVYxOXFacHA5UTRDQ0RzUXF1VF9GM1Zj?oc=5"
    },
    {
-    "title": "Trump Administration Tariff Tracker",
-    "source": "Wiley Rein",
+    "title": "Taiwan says it is confident of keeping previously agreed tariffs with US",
+    "source": "Reuters",
     "date": "2026-11-25",
-    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmOHhPR2NIU2JYTmJnT251UXkyUlNwTFNqWlJtZjFadl84QWdGazFTOExtMk1GQzV4dzVMbTFJbWlzalZUZW9ZT0V5VGZ2YXBib1pJcEpIak9fd1dIaFp1WDNtWTJ6NnNx?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcG1xdFN1WlF6MWxzVDZhdVZhOUpVMGprdUVpSE1hbUxZRjB2Q0RuTE9JOVRmX1pJYlVDUDJYdW1hVGk2UmRJVWxwbVNYOUlSOWlJb2NpRnRsSlppc1RoUUpONl9ndEQzTVYwY3RKdm1RZFNGX2xEemFBcVN1M2dWSUU3cXB6UWRZU1l3eWp2dTZQQ25Lcm8tX0hObGVneWFZR3V1ZlJoOXctQUZmdGREb1hjS3htWlhNRHN6UjRXTkxQUQ?oc=5"
    }
   ],
   "us-301": [
    {
-    "title": "美, ‘과잉 생산’ 관세 추가... “한국엔 15% 상한 유지”",
-    "source": "조선일보",
-    "date": "2026-11-25",
-    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMUlKVjBiYmt3X0FQUEIyXzFmVzBfUTVsWGRxTmNXZHBEQUZvX1RheDM5NW1iYVAzZk8temN1NnY2MzlYeG1zRk5WelF3Vm5IZjdEU1FiRmY5QWFZdUpfUzgxZXN1dXhleFI4NUluS19qN0ZMaWI1WDAzcmNOQnV2UHRmNnE?oc=5"
+    "title": "미국 무역법 제301조, 새로운 관세 전략의 중심에 서다(중)",
+    "source": "한국세정신문",
+    "date": "2026-11-29",
+    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBNbjBYd0tnQzgxZFNpSlpfMjhYZGhBTU5XSnEwcW9zUUJrNVZBMi1rckprbS10NjNSNGFIVVdnSUV2WEh4ZzF2RC1hR2d3alJFZXktXzJFUy0xS3dIRDBwWFlwWjI?oc=5"
    },
    {
-    "title": "USTR Announces Affirmative Section 301 Determinations and Proposes New Tariffs on 14 Trading Partners to Address Structural Excess Capacity",
-    "source": "Wiley Rein",
+    "title": "USTR Proposes Section 301 Tariffs on 14 Economies in Structural Excess Capacity Investigations",
+    "source": "Global Trade & Sanctions Law",
     "date": "2026-11-25",
-    "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQMk5kTElfNzJrdXRxYWxJVTFIQ2xLcE5VNFB1aGZHei1NTERyVW9EY0JFZXdjbV93dU5POGNHaWpOa1RPY3IzVHZBSjFKb2hMa0kwbEYzcXNocEJFYW01bXAyZmswNDdaY3NiNzJXZUVaVHZrRUhid21BUHowU0I3TVJkTjFfNEJvMHJyVnFEMThlek13T1dMeGJBcDdrMXA0VzlxV0ZsMlNDb3BLemhVLWEzc043c3FmS2RjZkI3RnFIenpGTk9NNkpwX3l2M3RyaHFRdGxkbjdrQ014WU9Melk2c3JUVEpSNW9jeXZGVzdGWVJYWnZxT0wxNA?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUjhaNGpwTFRXdmxqdTR6SnZ2WGp4VG5LUW9fQkhXU2h5MnJGQTcyMnBnN2FkWG1XcnFNR1NMbU4xNXZZeERnVk5qb054RXU4VDkzMV83RWxqUTNZMC1oX0I5TndydXBLX1RLdUktOUdyZTg5TVNZTVhLbVZtbFRvSm9NbjFDNkxGcXRtRDV5Zk1RNUJFM3RjR292anFRdUR5ZW9MdWpPSF9xZ1ljaHZIamR0LWQwNXNJeFk3ejVWcHdRNHhiTS1HRzlqbi1RLXlCSkg1Nw?oc=5"
    }
   ],
   "us-pharma": [
    {
-    "title": "Trump Administration Tariff Tracker",
-    "source": "Wiley Rein",
-    "date": "2026-11-25",
-    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmOHhPR2NIU2JYTmJnT251UXkyUlNwTFNqWlJtZjFadl84QWdGazFTOExtMk1GQzV4dzVMbTFJbWlzalZUZW9ZT0V5VGZ2YXBib1pJcEpIak9fd1dIaFp1WDNtWTJ6NnNx?oc=5"
+    "title": "Mexico Specialty Drug Launches: Budgeting for COFEPRIS, Tariffs",
+    "source": "Mexico Business News",
+    "date": "2026-11-27",
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQLUYwMVphZ3JiU3cxRHcxR1lIM09vTnZlWDBISUFDc3VkT2hUTE9XdUx2MlRyTGdkQTJLT3ZEQ2hUcC1JNDJRbEg4VXF6anBRY0NWZWZUakRHeDZad2R1eDBqMlVESWZCUlI1X2hwMGJ1RkppNXlzSExPNm1pNW5oVGxuNHYxMXFwSFQybVc3MENUZkttSzkyRzk3ZnV4dw?oc=5"
    }
   ],
   "kr-dividend-tax": [
+   {
+    "title": "삼성전자 '자사주 소각' 여력 커지나…배당 분리과세 문턱 낮춘 국회",
+    "source": "연합인포맥스",
+    "date": "2026-12-02",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9kQ0o4Yk5jd0dNRkNBVVBzYTNQR2lMMVdCYkJPYklRRGRSUUNnODh1QjZubFM4akxfWHdndFZmalZ2dGJTYTF0cXhWMzhnYWlManhFb054Y0wwaUU5WkJfaThUMlg5M1FETTdFbERockU?oc=5"
+   },
    {
     "title": "분리과세 혜택 없는 ‘배당 ETF’, IRP 계좌에 담아야",
     "source": "조선일보",
     "date": "2026-11-30",
     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQcF9NSTNEd1NoMFFjOEpKZHNYUi02bmw1QkhwSS1hNXNRN0VOTnNmY0tuZjQ5bU1KYmFXU0l2WlVBTXF3M2hCRW5PLXFja2FxbEhjanNESy05c1pQZ1IyWUszS0pPQTYwSDRnYlM2UGR5SVoxVTNQM2lGQy0wUUJ6UQ?oc=5"
-   },
-   {
-    "title": "고배당기업은 분리과세, 일반기업은 배당회피…한화 고배당주랩 눈길",
-    "source": "파이낸셜뉴스",
-    "date": "2026-12-01",
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE92a0IxOVBOVTU1eDc4TjBPMWsxR2lyOU5JcjUwdWg2TjRxSW1EblotRXB2SDROVWtFZjlhZUxpajQzU0Zya0lPWlBOc3k5dUdCVXN0UDFBX2l4QQ?oc=5"
    }
   ],
-  "kr-budget-future": [],
+  "kr-budget-future": [
+   {
+    "title": "'예산안 뇌관' 미래기금 한발씩 양보…정부 재량범위 20%로 축소",
+    "source": "한국경제",
+    "date": "2026-12-02",
+    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PLXh3Y2NxRnY4ZGNuS0owRWxZSkFiYXljcUI5bkxFc0RIVTVMcm0xTHlkWXRZQmRMMUhlRlVJNGpJOFJxVjNGYWhlcFdnMmh6bmZFOTI3TFp0QQ?oc=5"
+   }
+  ],
   "world-boj": [
    {
     "title": "일본은행 총재 \"금융환경 완화적\"…12월 日금리인상 전망 탄력",
