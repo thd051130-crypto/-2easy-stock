@@ -37,13 +37,14 @@ async function shoot(browser, base, sc, m, scheme = 'light', scale = 1) {
   };
   await settle(1500);
   await page.waitForFunction(() => typeof DATA !== 'undefined' && DATA, null, { polling: 50 });
-  const [s, arg] = sc.split(':');
-  await page.evaluate(([s, arg, m]) => {
+  const [s, arg, sub] = sc.split(':');  // more:learn:cases → 투자 공부 '사례집' 탭
+  await page.evaluate(([s, arg, m, sub]) => {
     if (market !== m) selectMarket(m);
+    if (s === 'more' && arg === 'learn' && sub) learnTab = sub;
     if (s === 'tools' && arg) perfTabKey = arg;
     if (s === 'report' && arg) rpTab = arg;
     if (s === 'stock') openStock(arg); else if (s === 'more') openMore(arg); else { if (screen === s) { lastView = ''; render(); } else go(s); }
-  }, [s, arg, m]);
+  }, [s, arg, m, sub]);
   await settle(s === 'stock' ? 4000 : 2500);
   await page.evaluate(() => window.scrollTo(0, 0));
   const png = await page.screenshot({ fullPage: true });

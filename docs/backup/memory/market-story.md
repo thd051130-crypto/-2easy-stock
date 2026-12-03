@@ -12,5 +12,5 @@ metadata:
 - analyst_view.py: 쉽게 말하면·오늘의 성격·해석·확인할 것·시나리오 2개·내일 볼 것·성적표 track(story_log 같은 nature 날 뒤 5거래일).
 - 🔎 원인 뉴스 causes_of: 사슬마다 같은 주제·같은 방향 뉴스 제목(news.json, 전날 정오~다음 날 정오), 앱 📰 '확정 원인 아님'. 없으면 '원인 뉴스 못 찾음'. 지어내기 금지. 다른 나라 돈 기사 뺌.
 - paper/story_log.json 시장마다 250일, `python market_story.py --backfill 60`.
-- 앱: 리포트·투자 공부 '오늘 왜' 맨 위 🧠 카드(flowHtml), '사례집' 탭(site/casebook.js 과거 사건 14개 + 앱 기록, 오늘과 닮은 사례 먼저).
+- 앱: 리포트·투자 공부 '오늘 왜' 맨 위 🧠 카드(flowHtml), '사례집' 탭(site/casebook.js 과거 사건 14개, 오늘과 닮은 사례 먼저). '앱이 기록한 최근 사건' 칸은 2026-12-03 사용자 요청으로 없앰 — 다시 넣지 말 것(story_log는 성적표용으로만 남김).
 **How to apply:** 검수 통과 전 PR 금지. 사고팔기 신호 금지, '✓는 원인 증명 아님' 문구 유지. 관련 [[learn-section]], [[report-desks]], [[bad-news-rule]].

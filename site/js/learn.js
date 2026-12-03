@@ -647,41 +647,15 @@ document.addEventListener("click", (e) => {
   requestAnimationFrame(() => { const x = document.getElementById(`case-${id}`); if (x) { x.scrollIntoView(); window.scrollBy(0, -70); } });
 });
 
-// ── 사례집: 큰 사건을 '사건 → 연결 → 결과 → 그 뒤 → 배운 점'으로 (site/casebook.js) + 앱이 날마다 기록한 최근 사건 (paper/story_log.json)
+// ── 사례집: 큰 사건을 '사건 → 연결 → 결과 → 그 뒤 → 배운 점'으로 (site/casebook.js)  — 앱이 기록한 최근 사건 칸은 2026-12-03 사용자 요청으로 없앰
 let caseKind = "all";
-const KIND_OF_CHAIN = { infl: "rate", jobs: "rate", cb: "rate", rate: "rate", chip: "chip", fx: "fx", oil: "fear", fear: "fear", global: "fear", local: "policy", expect: "expect" };
-function afterMove(day) {  // 그날 종가 → 5거래일 뒤, 지금까지 지수 변화
-  const r = wItem(OWN_IDX[market]);
-  if (!r || !r.dates) return null;
-  const i = r.dates.indexOf(day);
-  if (i < 0) return null;
-  const c0 = r.closes[i], c5 = r.closes[i + 5], cl = r.closes[r.closes.length - 1];
-  return { d5: c5 != null && c0 ? c5 / c0 - 1 : null, now: i < r.closes.length - 1 && c0 ? cl / c0 - 1 : null, name: r.name };
-}
 function learnCaseCards() {
   const todaySim = new Set((((DATA.report || {}).story || {})[market] || {}).similar || []);
   const kindOk = (ks) => caseKind === "all" || ks.includes(caseKind);
   const chips = `<nav class="chips idx-chips case-kinds" aria-label="사례 묶음 고르기">${CASE_KINDS.map(([k, label]) =>
     `<button type="button" data-case-kind="${k}" aria-pressed="${k === caseKind}">${esc(label)}</button>`).join("")}</nav>`;
   const head = `<section class="card"><h2>🗂 사례집 <small>사건별 공부 자료</small></h2>
-    <p class="muted" style="margin:0 0 8px">시장을 크게 움직인 사건을 <b>사건 → 연결 → 결과 → 그 뒤 → 배운 점</b> 순서로 정리했어요.
-      위에는 앱이 장 마감마다 기록한 최근 사건, 아래는 꼭 알아 둘 과거 사건이에요.</p>${chips}</section>`;
-  // 앱이 기록한 최근 사건: 지수가 1% 넘게 움직였거나 '기대 반영'이 나온 날
-  const log = ((DATA.story_log || {})[market] || []).filter((r) => Math.abs(r.d1 || 0) >= 0.01 || (r.expect || []).length)
-    .filter((r) => kindOk([...r.chains.map((c) => KIND_OF_CHAIN[c.kind]), ...((r.expect || []).length ? ["expect"] : [])])).slice(0, 12);
-  const logRow = (r) => {
-    const key = `log:${r.day}`, aft = afterMove(r.day);
-    return `<details class="lesson" data-story-open="${esc(key)}"${STORY_OPEN.has(key) ? " open" : ""}><summary><span class="learn-case-d">${md(r.day)}</span>
-      <span class="hm-t"><b>${esc(r.title)}</b></span></summary><div class="lesson-body">
-      <ul class="brief">${r.chains.map((c) => `<li><span class="badge ${(STORY_VERDICT[c.verdict] || [])[1] || ""}">${esc((STORY_VERDICT[c.verdict] || [c.verdict])[0])}</span> ${esc(c.text.replace(/ \[[^\]]+\]$/, ""))}</li>`).join("")}</ul>
-      ${r.plain ? `<p class="learn-p"><b>쉽게 말하면</b> ${esc(r.plain)}</p>` : ""}
-      ${(r.expect || []).length ? `<p class="learn-why1">🎯 ${r.expect.map((x) => `${esc(x.name)} ${pct(x.r1)} ${esc(x.title)}`).join(" · ")}</p>` : ""}
-      ${aft && (aft.d5 != null || aft.now != null) ? `<p class="learn-tip">⏩ 그 뒤: ${esc(aft.name)} ${aft.d5 != null ? `5거래일 뒤 <b class="${sign(aft.d5)}">${pct(aft.d5)}</b>` : "5거래일이 아직 안 지났어요"}${aft.now != null ? ` · 지금까지 <b class="${sign(aft.now)}">${pct(aft.now)}</b>` : ""}</p>` : ""}
-      ${r.chains[0] ? `<p class="learn-why1">📌 ${esc(r.chains[0].lesson)}</p>` : ""}</div></details>`;
-  };
-  const logCard = `<section class="card" id="case-log"><h2>📒 앱이 기록한 최근 사건 <small>장 마감마다 늘어요</small></h2>
-    ${log.length ? log.map(logRow).join("") : `<p class="empty">아직 기록된 사건이 없어요. 장 마감 뒤 분석팀이 하루씩 쌓아요.</p>`}
-    <p class="muted note" style="margin:10px 0 0">'그 뒤'는 그날 종가에서 지수가 얼마나 더 움직였는지예요. 같은 사슬이 다시 나오면 지난번엔 어떻게 됐는지 비교해 보세요.</p></section>`;
+    <p class="muted" style="margin:0 0 8px">시장을 크게 움직인 사건을 <b>사건 → 연결 → 결과 → 그 뒤 → 배운 점</b> 순서로 정리했어요.</p>${chips}</section>`;
   // 과거 큰 사건: 오늘과 닮은 사례를 먼저
   const book = (typeof CASEBOOK !== "undefined" ? CASEBOOK : []).filter((c) => kindOk(c.kind))
     .sort((a, b) => (todaySim.has(b.id) ? 1 : 0) - (todaySim.has(a.id) ? 1 : 0));
@@ -702,7 +676,7 @@ function learnCaseCards() {
   const bookCard = `<section class="card" id="case-book"><h2>📜 꼭 알아 둘 과거 사건 <small>${book.length}개 · 대략값</small></h2>
     ${book.length ? book.map(caseBox).join("") : `<p class="empty">이 묶음엔 아직 사례가 없어요.</p>`}
     <p class="muted note" style="margin:10px 0 0">숫자는 널리 알려진 대략값(종가 기준)이에요. 사건을 외우기보다 '무엇이 무엇으로 이어졌나'를 보세요. 다음에 비슷한 출발점이 보이면 같은 길을 떠올릴 수 있어요.</p></section>`;
-  return [head, noteCaseCard(), logCard, bookCard];
+  return [head, noteCaseCard(), bookCard];
 }
 // 사례집 '상황별 공부 노트': 같은 상황의 노트끼리 모아 보고, 닮은 과거 큰 사건으로 이어져요
 function noteCaseCard() {
