@@ -324,9 +324,9 @@ function undoBar(ids) {
   undoBar.t = setTimeout(() => { hotUndo = null; bar.remove(); }, 6000);
 }
 
-// 투자 공부 화면에서만 쓰는 큰 자료(사례 일지·리포트 목록·사례집 기록)는 learn.json으로 따로 와요.
+// 투자 공부 화면에서만 쓰는 큰 자료(사례 일지·리포트 목록)는 learn.json으로 따로 와요.
 // 홈을 그린 뒤 뒤에서 받아 두고, 공부 화면을 먼저 열면 받는 동안 '불러오는 중'을 보여요 (2026-11-18 로딩 빠르게)
-const LEARN_KEYS = ["learn_cases", "reading", "story_log"];
+const LEARN_KEYS = ["learn_cases", "reading"];
 let LEARN = null, learnP = null;
 // 주소의 v=는 내용 해시(learn_v)라서, 내용이 그대로면 배포가 몇 번 돼도 폰에 받아 둔 걸 써요 (2026-11-21)
 const learnV = () => DATA && (DATA.learn_v || DATA.built);

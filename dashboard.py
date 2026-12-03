@@ -8,7 +8,6 @@ paper/<시장>/ 에 쌓인 기록만 읽어요 (네트워크·pandas 필요 없�
   - paper/reports/ : 지난 리포트 보관함 → _site/reports/ (report_archive.py, 앱 '📅 지난 리포트' 달력)
   - paper/learn_cases.json, reading.json : 투자 공부 사례 일지·증권사 무료 리포트 목록 (learn_cases.py, reading.py)
   - paper/learn_notes.json : 투자 공부 '공부 노트' (평일 장 마감 뒤 한 편씩 손으로 더해요, 새 용어는 용어집에)
-  - paper/story_log.json : 투자 공부 사례집 '앱이 기록한 최근 사건' (분석팀 market_story.py)
     → 사례 일지·리포트 목록·사례집 기록은 <out>/learn.json으로 따로 (홈에 안 써서, 앱이 홈을 그린 뒤 받아요)
     → 지수 5년 일봉은 <out>/charts.json으로 따로 (차트 화면·실험실만 써서)
   - paper/watch.json, alerts.json, bot.json : 텔레그램으로 넣은 관심종목·가격 알림 (bot.py)
@@ -117,13 +116,11 @@ def build(paper_dir):
                 # 투자 공부: 날마다 쌓는 사례 일지(learn_cases.py)와 증권사 무료 리포트 목록(reading.py)
                 learn_cases=read_json(paper_dir / "learn_cases.json"), reading=read_json(paper_dir / "reading.json"),
                 learn_notes=(read_json(paper_dir / "learn_notes.json") or {}).get("notes"),
-                # 사례집 '앱이 기록한 최근 사건': 분석팀(market_story.py)이 날마다 쌓은 해설, 시장마다 최근 60거래일만
-                story_log={mk: rows[:60] for mk, rows in (read_json(paper_dir / "story_log.json") or {}).items()},
                 # 30분마다 news 워크플로가 live 브랜치에 올리는 장중 뉴스 (앱이 바로 읽어요)
                 news_url=f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY') or REPO}/live/news.json")
 
 
-LEARN_KEYS = ("learn_cases", "reading", "story_log")
+LEARN_KEYS = ("learn_cases", "reading")
 
 
 def split_learn(data):
