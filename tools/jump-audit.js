@@ -131,7 +131,7 @@ function changedScreens() {
 //   ERR  화면 코드 오류(pageerror) · 콘솔 오류(console.error) · 앱 파일이 안 받아짐(404 등)
 //   TEXT 화면 글자에 NaN·undefined·null·[object Object]·Infinity가 보임
 //   DEAD 눌렀는데 아무 반응 없음(화면·주소·스크롤·포커스·새 창 전부 그대로) — 허용 목록에 없으면 실패
-//   LINK 밖으로 나가는 링크 주소가 비었거나 이상함
+//   LINK 밖으로 나가는 링크 주소가 비었거나 이상함 (undefined·null·NaN은 주소 한 칸 통째일 때만, 구글 뉴스 기사 id 속 'NaN' 글자는 괜찮음 2026-12-03)
 // 빠르게: 가짜 시계(page.clock)로 앱의 setTimeout·requestAnimationFrame을 바로 돌려요 (0.25초 뒤 keepTap, 1.5초 뒤 holdHeight 등)
 //   → 진짜로 기다리는 건 파일 받는 동안만. 밖으로 나가는 주소(뉴스 원문·텔레그램 등)는 받지 않고 막아요.
 const NO_FILE_OK = /^\/(stocks|indexes)\//;
@@ -191,7 +191,7 @@ async function auditInner(browser, sc, m, res) {
           found.push(t.slice(at, mm.index + 22).replace(/\s+/g, ' ').trim());
         }
         // 링크 주소도 봐요: 비었거나 undefined·null·NaN이 들어간 주소
-        (root.matches && root.matches('a[href]') ? [root] : []).concat([...root.querySelectorAll('a[href]')]).forEach((a) => { const h = a.getAttribute('href'); if (!h || /undefined|null|NaN/.test(h) || (h.startsWith('http') && !/^https?:\/\/[^\s/]+\.[^\s/]+/.test(h))) found.push('LINK ' + (a.textContent || '').trim().slice(0, 20) + ' → ' + h); });
+        (root.matches && root.matches('a[href]') ? [root] : []).concat([...root.querySelectorAll('a[href]')]).forEach((a) => { const h = a.getAttribute('href'); if (!h || /(^|[/=?&#.:])(undefined|null|NaN)([/&?#.]|$)/.test(h) || (h.startsWith('http') && !/^https?:\/\/[^\s/]+\.[^\s/]+/.test(h))) found.push('LINK ' + (a.textContent || '').trim().slice(0, 20) + ' → ' + h); });
       }
       return [...new Set(found)];
     };
