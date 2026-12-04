@@ -1,5 +1,5 @@
 {
- "day": "2026-12-04",
+ "day": "2026-12-05",
  "items": {
   "us-fed": [
    {
@@ -15,20 +15,7 @@
     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNeHBOQ2lWZlFzc1MyMnZsUmpMbzFyd2tHVUVnZFhvcm02bnhWcnBYRVdWQUc3VXE2MG9xV0dhS0JKX19UdlE5S1pDNVBrNEN5WEtzc2V4a0J3V0dsUXhFM05FR0VLOHhQSHhXUjhkVGE2WWs4d0UzM2FfVDE4dWpDTkpGYzhrWF9PUHZ5V0l3YmtBSG5tLTZkM1pkdEFjNVJZbXRxQmRtSG5NczdITUlxQjFWYmtwOWhad1BJTDBhRTZRZGRaa3hYN3loLTk1d0lfdGpXcw?oc=5"
    }
   ],
-  "kr-rate": [
-   {
-    "title": "노무라 \"한은 금리 인상 사이클 사실상 끝났다\"",
-    "source": "연합뉴스",
-    "date": "2026-11-27",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5lemRJc0I3T1FjYzBOSnZUTFNUMjZDRWoyYkhHMEIyZ1NhVUYxenVpWWdUX1lNTV81c1VZd3FuVng3aXp1eFhlbFUyVVZrbk5SUHRhLWNheXJHa1nSAWBBVV95cUxQcTVleWxNT2hGUUg1d0FaNEIwc1pITWtFd0lWVFl6b1M5UlZpRy1FbWdacXowZF81SnZfalBHZlRTY3VjdDRNQ2lSNU13aVd6Nkl5NVFlTjZMbzFtWUVpSlg?oc=5"
-   },
-   {
-    "title": "한국은행, 기준금리 3.25% 인상…올해 세 번째 인상",
-    "source": "https://www.thedailyeconomy.kr/",
-    "date": "2026-11-29",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5RazZRZl9DaTJMalZ1OEZxblFRTWNJSmxxdW0wNmVjRUdKLWVSd0FJUEZfUlNneU1wZDFZSXZhTExyOFZ4N3hSLWhDUWNVWmNFRy0xRmhtbXVIaVd1UFBrVHZWN3Y3OW9oOUhSNV85MWU?oc=5"
-   }
-  ],
+  "kr-rate": [],
   "kr-us-deal": [
    {
     "title": "‘미국 관세 15%’ 사수 총력전… 무역법 301조 대응 민관회의",
@@ -37,10 +24,10 @@
     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5b2FkUUxzd2JLVTFHOFFQcmI5Y0x3cUtxNjQ5R2N5WnE5Si15X1JhazB5OUVtOTg5YmZIV2ZKQXNUOFZXNFJway0zVWF2cnp1?oc=5"
    },
    {
-    "title": "마스가 ‘실탄’ 한미전략투자공사 내년도 예산 감액 가닥 …업계 “투자 동력 상실 우려” [비즈360]",
-    "source": "헤럴드경제",
-    "date": "2026-12-02",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB3LXRfN05yRGZNUEl3ZjJwMGY2WjI4QUpoc1drWWdBdTdsQ1J6VmV5c25KX2F2dUFsYl9YTUd4Tkdyblc3MlRfWnlLX3JyYUwyZUtCMDB3?oc=5"
+    "title": "트럼프 “韓에 관세 낮추려면 대가 지불해야 한다고 말했다”",
+    "source": "서울Pn",
+    "date": "2026-11-30",
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14NGVScTNxOVRNWVg2VFJfQXJYMDB2ckZlUFN2OUJUOElSenVPT20yQjhIelhvbjhVZ25vNkVNN2UtQm0tMk4zTFBDRC1Dcjc4ZnZHSlZKZ3BuRF81OXppV3lqV2VjYk9OaG4yQ3h3?oc=5"
    }
   ],
   "world-oil": [
@@ -59,10 +46,10 @@
   ],
   "world-us-china": [
    {
-    "title": "美, 미중정상회담 2주 앞두고 자국 기업에 '중국 주의보' 발령",
-    "source": "연합뉴스",
-    "date": "2026-11-30",
-    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5KeEJqX1JudE55cjB4ckN0R2hnMW5jOWdjSElwOG56OEVSalRrbkNfNGxVMW5BX3lWTEhtUjY2X3N2dDdBUG5rbnlMUU1HSWgxbkhFdEVpM1psc1NjN1d5bdIBYEFVX3lxTE5KeEJqX1JudE55cjB4ckN0R2hnMW5jOWdjSElwOG56OEVSalRrbkNfNGxVMW5BX3lWTEhtUjY2X3N2dDdBUG5rbnlMUU1HSWgxbkhFdEVpM1psc1NjN1d5bQ?oc=5"
+    "title": "미중 '관세 휴전' 만료 한 달여 앞…韓, 희토류·中 저가공세 이중고 우려",
+    "source": "뉴시스",
+    "date": "2026-12-04",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hSGpfbzZkaml6dlpoMmhZbnFGYzNoVE4zSkJ4NnBGOFF4Yy1MRVYtTjRQaUtEQlNDa0NJY2FaWWs5TEs4VThwSDRVUU9nS2N1SzBPbG1LWVQ0V2lfR3QyRdIBeEFVX3lxTFBUblczMXN6eVlmb0J5VmYxU1lyTExrVWZDME1LWnlvRFRfQ2g1Mmk4ekJSNEM2cmVJbTJGMWlwM0h2WnBNcTRZcVA3QmM4UU0yNFdtWl82Z1N6elU3TGxRSlh4cXpfYUYxdkhVSEdXTTF3bFpCMUVIaw?oc=5"
    },
    {
     "title": "US Warns of Growing Risks for American Firms in China",
@@ -81,8 +68,8 @@
    {
     "title": "피지컬AI·반도체·AIDC '3대 메가' 본격 추진…미래기술 투자 확대",
     "source": "대한민국 정책브리핑",
-    "date": "2026-12-03",
-    "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxQeklITUhOOVltd3lGV3V6Z2h3VlJmMVBlWEZaX0VPZi1udzRTS1VEZmFHU2xRVG93WUhWdlNhdGg5VWFpNmJaNFF1UWtHeTFZSi1kbWhQd1JBbmRyLUJxd0VRRlUyck5hXy1KUmxXX05SQm5IbmdWUmpRQ1VYVVR1OElDcWFESFNDdEtKWEtvaDc3ZlVLM0M2TXJEUWpzbUlHM1Y3LUpWemU4b25mSEFyVnM0bl9PbjFuZ2ctdHdDbVpuZGlJalFPamRramZQSGs3MlFkWDQxNGpaMl96clc4OTVrRmp3QUpjVk1RWF80ZUVKVGhtVUhUR1JpbHJtdFAyNnI5bzBudDZIcVM1RDFkNnlGd2Y2Y01ZRS1rYzlLb0lyT19MWTdWdFY5Vm5RTEJhZXlzNEpHS2hXOU94aGMxdURn?oc=5"
+    "date": "2026-12-04",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5lQXJ3VnNJRDZ3cnpnWTdLenpqRjdiRzhDQm84SVEzWjE5Z1JnZ2xjUjR4QzQ3czNpM1QtOV9FWEhUcEJMOGVGenlZVmo3Ykw3RlUtc3dzeVZKOUxmTnVySldOVWNUNTFYYm5FOA?oc=5"
    }
   ],
   "kr-buyback": [
@@ -93,10 +80,10 @@
     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE15YWRmTHJUWmwzcUFUR2E2TVViY0J0ekd3V01LUzJOeTZwMlUyNzVNbE41WGpILUtDdWIyNEVySkl4NGZHdXV5MXoyY0F0S1dhQ1ZZMV9R?oc=5"
    },
    {
-    "title": "‘자사주 소각’ 속도 내는 삼성 계열사들···수십년 묵혀둔 물량까지 소각",
-    "source": "시사저널e",
-    "date": "2026-12-01",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4wWVQyVGN4ZFZISUV2SXU2WFJvRGV0WENtSU9sdzFOam8yR0pNQ280b01FMzNDYWg0aVF3clpLbUNDbVVoQ1hxeUdrX2RjLWRZWXFDaXpRZEJLcnNmTHZRZlB2YVdSZHBvVjVuVG41cjhvbGhRVGfSAXZBVV95cUxOMFlUMlRjeGRWSElFdkl1NlhSb0RldFhDbUlPbHcxTmpvMkdKTUNvNG9NRTMzQ2FoNGlRd3JaS21DQ21VaENYcXlHa19kYy1kWVlxQ2l6UWRCS3JzZkx2UWZQdmFXUmRwb1Y1blRuNXI4b2xoUVRn?oc=5"
+    "title": "조광피혁, ‘46.57%’ 자사주 숙제 언제 풀까",
+    "source": "시사위크",
+    "date": "2026-12-03",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9RTUN1QVJKVzBQR2FlVG1XZl8zaVFQY3oyR1IxUWZiQXZCUFFHMXlkR1YtUmozMG9oYTFtUno1OWZONFpreFhkMGxidC10YTdmY194MDhlVGJXVTlkRGJqbkhhZmMta1o2X1I40gFvQVVfeXFMT0laQUljYkNfQjA3amEySnFGT0k0b204YkRUTVFyNjZxbUhZU0tRQjZYV0dMdFhXS0FGaWRXWDJ3RGUzMHdjTm1NLWcxX2ZMb0tpdm13RU9zZThIRE1DMGlwS3BLNjNjSVI4cnU5UTdn?oc=5"
    }
   ],
   "us-chip-tariff": [
@@ -121,18 +108,18 @@
     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBNbjBYd0tnQzgxZFNpSlpfMjhYZGhBTU5XSnEwcW9zUUJrNVZBMi1rckprbS10NjNSNGFIVVdnSUV2WEh4ZzF2RC1hR2d3alJFZXktXzJFUy0xS3dIRDBwWFlwWjI?oc=5"
    },
    {
-    "title": "Proposed Section 301 Tariffs on 14 Economies: Assessing Potential Import Costs",
-    "source": "JD Supra",
+    "title": "USTR’s Overcapacity Findings: What They Are and What They Mean",
+    "source": "CSIS | Center for Strategic and International Studies",
     "date": "2026-12-02",
-    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNZzNXZENGVjVXLWZXaFRsdWZPSkxVUWJJX25mc0hxazdvTlhEUjZTUEVsLVdfVXJ4Rzhpd29GOEJ2NkJpc0k5N1lXTkYxTnk1ZS1WUWhsTFkyS3NvRjJNR29KbTdMeFhNM0M3LUJ3NzNUS1NRa2NHenFCbHNDMVNOdjl3VQ?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdXpmS1QwS04yNFBOYXdrajNVRUpnUWtqWXlLTWZqeG9XZmdrekY3Y3lUREIybTQxcjc3UUI2VWdGbFhGM0g2NWc2YXRWLXpRSjN3dkNXUEt4LVQxSlZRV0pnMlN4ODFWVXlickx4alFnTGNYRmppOTVVcWVDc3VENHFSemoxYjFQWGxRUW56bXZFT2l2?oc=5"
    }
   ],
   "us-pharma": [
    {
-    "title": "Mexico Specialty Drug Launches: Budgeting for COFEPRIS, Tariffs",
-    "source": "Mexico Business News",
-    "date": "2026-11-27",
-    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQLUYwMVphZ3JiU3cxRHcxR1lIM09vTnZlWDBISUFDc3VkT2hUTE9XdUx2MlRyTGdkQTJLT3ZEQ2hUcC1JNDJRbEg4VXF6anBRY0NWZWZUakRHeDZad2R1eDBqMlVESWZCUlI1X2hwMGJ1RkppNXlzSExPNm1pNW5oVGxuNHYxMXFwSFQybVc3MENUZkttSzkyRzk3ZnV4dw?oc=5"
+    "title": "The new geography of pharmaceutical manufacturing in the USA",
+    "source": "The Pharma Letter",
+    "date": "2026-12-02",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOa0lSWTZZWkF0RWRVZy1RQVl4eC1ORlEwTzZiSVhHenVjWkhuTnBwbG9NSFpmOW9CMUtweWV2WWRiVGMyTWl5R3FveEE1YnFfYVhlTDdYQm9rYzFMNERsYll2VFBYMFhHRDlrWkdaY0pER0ctczZQWi15OG5SSUJzLXo5UmVfdE9BMTBSVEFRNWc4ajRaWUR4YUFfR2wzeUhVQXcw?oc=5"
    }
   ],
   "kr-dividend-tax": [
@@ -153,7 +140,7 @@
    {
     "title": "피지컬AI·반도체·AIDC '3대 메가' 본격 추진…미래기술 투자 확대",
     "source": "대한민국 정책브리핑",
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5lQXJ3VnNJRDZ3cnpnWTdLenpqRjdiRzhDQm84SVEzWjE5Z1JnZ2xjUjR4QzQ3czNpM1QtOV9FWEhUcEJMOGVGenlZVmo3Ykw3RlUtc3dzeVZKOUxmTnVySldOVWNUNTFYYm5FOA?oc=5"
    },
    {
@@ -171,10 +158,10 @@
     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oQ2FjelhlandYVVFHOFZUa2VSbzRyQ25GN3lORjEtbG9iNnpXcTVUX0NTR1Q5a0JyYjlqZlZQT2stV2N1ek02OXlLX2ItRWd2UjhFUEdUSTZmTXPSAWBBVV95cUxNZ2NDYjYwaDdqcE9FajVXQ1g4Wm82QWUtaG5aYmN3aVBiRllvWm1jckQ0YVRZQXFhSDhvMHZKaHRuNWduOWVqQlo5VEJYMTBfNzFFMkdadTJYdFhPNmpqUDI?oc=5"
    },
    {
-    "title": "BOJ chief signals strong chance of December rate hike",
+    "title": "Bank of Japan faces pressure on messaging, rate-hike plans from hawkish Fed and strong dollar",
     "source": "Reuters",
-    "date": "2026-11-30",
-    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSjhTY21VMDNRY3c3N2NlZGZRMkZ5UW0weldRM2g3Ukt0YjVEV2RDdFFiV3hFa0FSRC0tWTJMX1pLYVlIcEtxMjVYdG53MTBOaUM5bUhmV3NNbENUZGxCOEtFNl9nS2pRekpNdnJnT2I3R0RSdmhlT05wVDN3TUdJMGNncTVha3B2eHl1bk9Kd0NjZkNNc2gyUnRXLW16NGdrbEJxU3dfNEpNVzh4VGRoOTNnb2N5WDFYbGN3?oc=5"
+    "date": "2026-12-02",
+    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNWWFQMmNPWjNacU16TzdJMDZCcUtSV25NQW9IVXhkS0tkM0x5Tk9DZUFiY2FHYVdHN1RES2N1TWpRYWtNWUVWM1BiRWZaQnhDdnpXRVpWSU4ycm5iYnZkc29CQlZnc1BSNDRlTUVlaEN1NDRSakdrcUxTWWUydHdST25qbmtMazZ3THhMUUV0ejZYUE00SS1GMlVyY3NFRU51Q0RudXFIYk9GR3BFNmdVT0ZEenZnZmZRVmV2WlpsUQ?oc=5"
    }
   ]
  }
