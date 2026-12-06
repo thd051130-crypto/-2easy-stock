@@ -1,5 +1,5 @@
 {
- "day": "2026-12-05",
+ "day": "2026-12-07",
  "items": {
   "us-fed": [
    {
@@ -9,13 +9,26 @@
     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB3X0dYUG5YNlRuaXdaMVR4YlZ4VHFOZXlENENQcjJSd25ITnJBWUQ2cGVjZ01jWDZFampqaTJ5YlVzZnpuUnBuQ29WMmxEWDNMZ0dMaXhSQmk4b1RtbVNIczFCNk9QdGpHQTVOdm9nVGg?oc=5"
    },
    {
-    "title": "Will the Fed ‘shock people’ at its December 2026 meeting? Fed’s Waller thinks a half-point hike may be needed",
-    "source": "Chase Bank",
-    "date": "2026-12-02",
-    "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNeHBOQ2lWZlFzc1MyMnZsUmpMbzFyd2tHVUVnZFhvcm02bnhWcnBYRVdWQUc3VXE2MG9xV0dhS0JKX19UdlE5S1pDNVBrNEN5WEtzc2V4a0J3V0dsUXhFM05FR0VLOHhQSHhXUjhkVGE2WWs4d0UzM2FfVDE4dWpDTkpGYzhrWF9PUHZ5V0l3YmtBSG5tLTZkM1pkdEFjNVJZbXRxQmRtSG5NczdITUlxQjFWYmtwOWhad1BJTDBhRTZRZGRaa3hYN3loLTk1d0lfdGpXcw?oc=5"
+    "title": "Fed rate hike seen next week, with two on tap in 2027",
+    "source": "Reuters",
+    "date": "2026-12-04",
+    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbmR0bU1XcFhZTEdVbG1mMU9JSlJieDRSR3VHVUs5X2tQYXNBM2JXS0FLdk5mVDBpRklrRnFpcVFUcDdQY1lwMEo0WGpyeGZiSmFpZWkxd2JKM084QUdnd3gzUnVoNWFoVE1Xdjd1MTJIR2tHcUUtNlFsQlUyYlVUWktOY25BRTNDNHc?oc=5"
    }
   ],
-  "kr-rate": [],
+  "kr-rate": [
+   {
+    "title": "이재명 대통령, 한국은행 기준금리 인상에 “불가피하지만 부정적 파장 최소화 대책 적극 강구해야”",
+    "source": "시사뉴스",
+    "date": "2026-12-01",
+    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAxOXRQamc2ZkZOVks5UENWbjBMelQxb0hhbWZYOHhzNVlPcUt4S0ZCa1Q2M3N0LW1iejUteE51bVdBOERqUS1rXy1wZEd3Zy1NR3Npblg3VHhiN0pUNTZ5enNSMA?oc=5"
+   },
+   {
+    "title": "기준금리 인상에 은행 예금금리 줄줄이 오른다, 연 4%대 상품 속속 등장 💰",
+    "source": "뉴닉",
+    "date": "2026-11-30",
+    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBRdlNsZXh2dE42OFlCNko5azFOZHNDNFNHV1VFQzVmZS1pcGlvZGdkSGNoMWRXWkJLWDdEcmpWM0tCNjZsR3h3ZWpjSm82a2ZfRHBr?oc=5"
+   }
+  ],
   "kr-us-deal": [
    {
     "title": "‘미국 관세 15%’ 사수 총력전… 무역법 301조 대응 민관회의",
@@ -32,16 +45,16 @@
   ],
   "world-oil": [
    {
-    "title": "호르무즈 수송 불안·후티 사우디 공격에 국제유가 상승",
-    "source": "에너지플랫폼뉴스",
-    "date": "2026-12-02",
-    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9NMGJKdksyV1JYS25iWjVJcVFKRTlPeC04S21nU1RibEFLWVdvdVBESHdQa0pTbGw1cTNXTnlWZjIyeGpYZU0xaU9MclhibHJTOVVlc0VQcTNMVjBjQmpZNGtmNWZKNGtXLU5XdNIBcEFVX3lxTE5pWmpKYWlhS1MxTklaM09iazZaWUsza3RaeDBQQzhqMlRBRzBvbF9uekFDd1VBY0FNQUQzWW5wTUdXUmd6Qm1XMlhrTDFkSzBtU2NKb3ZiU1U0OWZHakwxUnZfTVpid19kTWVGaThFMTI?oc=5"
+    "title": "[뉴욕유가] 공급 과잉 우려·이라크 탈퇴설 여진에 강세 후 반락",
+    "source": "연합인포맥스",
+    "date": "2026-11-30",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBaaDJZTzJFSkFZS1RseVZmVU5LY3kzcWl5NnZlY2w5NXpXbzZ5NDBoZnpmcXRwb1I3NUUtaG5kaF9wSGxuRnp6NFlYZE0yZGllTF93YUxmeGtfTUdLaDlfTXdXQzAxTHpGUnBFd3Azc1TSAXRBVV95cUxONV9oTzRHdTdyckgtRXV6cUM1SWNrdjduSF8zRDFZT0hRZXc4WjRFcnBCNVVyM3dOMkM3ckVPUnBkLXBGZ1RtZGFLT292UktRSlhXbE9OUEItcTh5U1RERkZTTzJQamlqbnZyVWtIanhXWEV0VA?oc=5"
    },
    {
-    "title": "Hormuz Reopening Could be OPEC’s Undoing: Bousso",
-    "source": "EnergyNow.com",
-    "date": "2026-11-28",
-    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNU1BTkRDTWgwMEJBYkYwNzZ2c2NyZHEtaldfdlZzNjdUbS0zZEFmWW9zYzZma1pFc1FtclZTUnZSYnhRd1FwZTRIYXgtcUpEQzBwM1MxY1pyek9ZOXBSbzF1dmYzNGdRMmphWlNqc2RqLTBSTWgyV0dZWTFhOGJJaE13aw?oc=5"
+    "title": "Oil falls and marks first monthly loss since June on Middle East exports",
+    "source": "Reuters",
+    "date": "2026-11-30",
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOaDBBUkQwaXVlNW5GMmZqOVZBWWZDX1pKNnBTdWRDSVA4RWtWUkQ5ZEZyU3ZsOWVSdlVIZkVnb2pFQ2Y0U3NVLU1SNzBPdWxFd1d2aXg4M1BZTUREYlBHTUhQVzg0U0hoRUtlcmd1OGtWeVBjRGJBMXNsTG1oM1N4Y1gwUl9LVV9FSVV1ekVmZzBmNWV3OUdzVGVERl9nTThVQmhvaFNLODg?oc=5"
    }
   ],
   "world-us-china": [
@@ -53,7 +66,7 @@
    },
    {
     "title": "US Warns of Growing Risks for American Firms in China",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "date": "2026-12-01",
     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb1RWX1VFX2t2UXZKNWVWZWpOeTNCR1BmdEJpRldxVW1NSkpoWGo4ZHlDZ1dlc0VRZGZRV1p5a29KTHpHbmRreVpMVUlRVHJGaml3Qm1tb0RTU0RiNkRyc3djLWROSFZSeFpxMzlDbVlUWElCTkFTb0tYZmRpekluNVBIbUVhSHRhNUU4TnVoQkR5NHpUQVR2Y2RPcWxJR3JSZnJIMkNiZ1kza3hLWnVZOTBybVkxdw?oc=5"
    }
@@ -63,7 +76,7 @@
     "title": "산업부 내년 예산 13.4조 '역대 최대'…제조 AI·반도체·지역성장에 집중 투자",
     "source": "전기신문",
     "date": "2026-12-02",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1JTnZIQmNOZUw0eWljV1dOMGFlcVdtR2Q0OGNKNWpKM0FHaDJBTE1rcmsydUpzWGNza0l4VW1kT0U1ejcwOWtjOEg2djQzM1d0M3NyWjdOcXFYa3k2a2N4OGpJVWhhem0waUIzMUx5QmXSAXBBVV95cUxNSU52SEJjTmVMNHlpY1dXTjBhZXFXbUdkNDhjSjVqSjNBR2gyQUxNa3JrMnVKc1hjc2tJeFVtZE9FNXo3MDlrYzhINnY0MzNXdDNzclo3TnFxWGt5NmtjeDhqSVVoYXptMGlCMzFMeUJl?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wVWQ0RTNtM0tkcFRrcFpQSHlrcTJPNENFb2xPUEsxQnV1TGNaZDMtZjZua1M2azVNVEpJVFd3a1lrR3NlNkYxdWNQX2J4TEFIb3RUaklxZjF2NEp2TXRaei1lcVNNMXZ4bTd0T9IBcEFVX3lxTE1JTnZIQmNOZUw0eWljV1dOMGFlcVdtR2Q0OGNKNWpKM0FHaDJBTE1rcmsydUpzWGNza0l4VW1kT0U1ejcwOWtjOEg2djQzM1d0M3NyWjdOcXFYa3k2a2N4OGpJVWhhem0waUIzMUx5QmU?oc=5"
    },
    {
     "title": "피지컬AI·반도체·AIDC '3대 메가' 본격 추진…미래기술 투자 확대",
@@ -74,10 +87,10 @@
   ],
   "kr-buyback": [
    {
-    "title": "이사 충실의무 확대·자사주 소각 의무화…법무부, 상법 개정 성과 국제사회에 소개",
-    "source": "피앤피뉴스",
-    "date": "2026-12-01",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE15YWRmTHJUWmwzcUFUR2E2TVViY0J0ekd3V01LUzJOeTZwMlUyNzVNbE41WGpILUtDdWIyNEVySkl4NGZHdXV5MXoyY0F0S1dhQ1ZZMV9R?oc=5"
+    "title": "'상법 개정' 첫해 자사주 소각 3.9배로…취득도 5.8배",
+    "source": "전자신문",
+    "date": "2026-12-06",
+    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1haGcxekNLVE5DV0FMSlBnWTZLdmFlUHNsLWw2Ty16aFJ3UFV2NWp1Q1ZFZWdCUzRaQjZRVjFEU1p0OXQ2VVpxWWRMa24xQQ?oc=5"
    },
    {
     "title": "조광피혁, ‘46.57%’ 자사주 숙제 언제 풀까",
@@ -147,7 +160,7 @@
     "title": "AI 대전환에 9조, 첨단기술 확보에 12조… R&D 예산 11% 증가",
     "source": "한국일보",
     "date": "2026-12-03",
-    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9RNmcycy1xMUxkQll6UjJLMjVPTEdweERQVVNETFRNX1kxTm11UEhWWlAxQ0d3VFV0bjlzWkJGX0k3bVZzME9ZWVZQWThNWVVIUUZUX2Q5MUFSOURBSUtJS1pORXFadDliZmxackNxRVNrcEHSAXNBVV95cUxPUTZnMnMtcTFMZEJZelIySzI1T0xHcHhEUFVTRExUTV9ZMU5tdVBIVlpQMUNHd1RVdG45c1pCRl9JN21WczBPWVlWUFk4TVlVSFFGVF9kOTFBUjlEQUlLSUtaTkVxWnQ5YmZsWnJDcUVTa3BB?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14Y1gwWWk4RFZ4V3I5ZzZGMnZGa3N0UzhZWVlvbG40RG9KTVBua04zOUNRaE5tc0NVc0kyaTd6Y3dxbmhoT1IzNGh2TkgwWTFWdkhnamRvalMxeWlHcWtPRURPOGxqUUx4OTNxeUZB0gFzQVVfeXFMT1E2ZzJzLXExTGRCWXpSMksyNU9MR3B4RFBVU0RMVE1fWTFObXVQSFZaUDFDR3dUVXRuOXNaQkZfSTdtVnMwT1lZVlBZOE1ZVUhRRlRfZDkxQVI5REFJS0lLWk5FcVp0OWJmbFpyQ3FFU2twQQ?oc=5"
    }
   ],
   "world-boj": [
