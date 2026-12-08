@@ -282,7 +282,9 @@ function stashHot(x) {
     // 같은 사건은 새로 받은 것으로 바꿔요 (핵심 낱말 2개 이상 겹치면 같은 사건, 서버와 같은 규칙)
     const same = (a, b) => (a.key || []).filter((w) => (b.key || []).includes(w)).length >= 2;
     const old = HOT[m].filter((o) => !fresh.some((n) => hotId(n) === hotId(o) || same(n, o)));
-    HOT[m] = [...fresh, ...old].filter((n) => Date.parse(n.at || n.since) > cut && !(HOT_READ.get(hotId(n)) < readCut)).slice(0, HOT_MAX);
+    // 큰 뉴스 점수(score)가 없는 안 읽은 것은 예전 기준(언론 수만)으로 뽑힌 거라 정리해요 (사용자 2026-12-08 "핫뉴스가 핫뉴스가 아니야")
+    const keep = (n) => n.score != null || HOT_READ.has(hotId(n));
+    HOT[m] = [...fresh, ...old].filter((n) => keep(n) && Date.parse(n.at || n.since) > cut && !(HOT_READ.get(hotId(n)) < readCut)).slice(0, HOT_MAX);
   }
   saveHot();
 }
@@ -295,8 +297,9 @@ const badTitle = (t) => BAD_NEWS.test(t) && (!GOOD_NEWS.test(t) || NOT_GOOD_NEWS
 // 서버가 정한 악재(핫 뉴스는 같은 사건 기사 절반 이상이 악재일 때)를 먼저 믿고, 없을 때만 제목으로
 const isBad = (n) => (typeof n.bad === "boolean" && n.bads != null ? n.bad : badTitle(n.title || ""));
 const badTag = (n) => (isBad(n) ? `<span class="badge bad">⚠️ 악재</span> ` : "");
-// 안 읽은 핫 뉴스: 악재 먼저 (그 안에선 원래 순서)
-const hotOf = (m) => { const H = HOT[m].filter((n) => !HOT_READ.has(hotId(n))); return [...H.filter(isBad), ...H.filter((n) => !isBad(n))]; };
+// 안 읽은 핫 뉴스: 큰 뉴스(score)부터, 하루 지날 때마다 1점 낮춰요 (news.py keep_hot과 같게). 같은 점수면 악재 먼저
+const hotRank = (n) => (n.score || 0) - Math.max(0, (Date.now() - Date.parse(n.at || n.since)) / 864e5 || 0);
+const hotOf = (m) => HOT[m].filter((n) => !HOT_READ.has(hotId(n))).sort((a, b) => hotRank(b) - hotRank(a) || isBad(b) - isBad(a));
 const hotReadOf = (m) => HOT[m].filter((n) => HOT_READ.has(hotId(n))).sort((a, b) => HOT_READ.get(hotId(b)) - HOT_READ.get(hotId(a)));
 let hotUndo = null;  // 방금 읽음 처리한 id들 (되돌리기)
 let hotReadOpen = false;  // '읽은 핫 뉴스' 칸을 펼쳤는지 (다시 그려도 그대로)

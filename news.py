@@ -3,7 +3,8 @@
   - 국장·미장마다 금리·환율·관세·유가·전쟁·수출 같은 검색어로 최근 하루 제목을 모아 새 것부터 15개
   - 제목 낱말로 금리·환율·무역·유가 같은 주제를 붙여요
   - 종목 하나하나 뉴스는 안 받아요 (사용자 2026-10-24: 증시 전체에 영향 줄 사건만)
-  - 🔥 핫 뉴스: 여러 언론이 같은 사건을 다루면(제목 핵심 낱말 2개 이상 겹치는 기사가 언론 3곳 이상) 따로 묶어요.
+  - 🔥 핫 뉴스: 여러 언론이 같은 사건을 다루면(제목 핵심 낱말 2개 이상 겹치는 기사가 언론 3곳 이상) 따로 묶고,
+    big_score(언론 수 + 지수 급변·대형주·거시·큰 사건 − 홍보성)가 HOT_MIN을 넘는 것만 큰 것부터 남겨요.
     24시간이 지나도 HOT_DAYS일 동안 남겨요 (지난 news.json을 --prev로 받아 이어 붙여요).
     앱은 읽기(기사 누르기) 전까지 이 폰에 따로 남겨 둬요 (사용자 2026-10-24 "핫 뉴스는 따로, 읽기 전까지")
 결과는 news.json 하나. news 워크플로가 이 파일만 담은 `live` 브랜치로 올리고,
@@ -28,10 +29,13 @@ KST = dt.timezone(dt.timedelta(hours=9))
 MARKET_QUERIES = {
     "kr": [("코스피 증시", "ko"), ("한국은행 기준금리", "ko"), ("원달러 환율", "ko"), ("반도체 수출", "ko"),
            ("외국인 순매도 증시", "ko"), ("정부 증시 대책", "ko"),
-           ("오너 리스크 주가", "ko")],  # 경영자 개인 일(사임·수사·스캔들)이 증시를 흔들 때 (사용자 2026-11-15)
+           ("오너 리스크 주가", "ko"),
+           # 시가총액 큰 회사·지수가 크게 움직인 일 (사용자 2026-12-08 "핫뉴스가 핫뉴스가 아니야": 큰 사건이 검색어에 안 걸려 빠졌어요)
+           ("삼성전자 OR SK하이닉스 OR 현대차 OR 대형주 주가 급락 OR 급등", "ko"), ("인수 OR 합병 OR 무산 OR 상장폐지 주가", "ko")],  # 경영자 개인 일(사임·수사·스캔들)이 증시를 흔들 때 (사용자 2026-11-15)
     "us": [("뉴욕증시", "ko"), ("연준 금리", "ko"), ("미국 물가 고용 지표", "ko"), ("관세 무역", "ko"),
            ("국제유가", "ko"), ("S&P500 나스닥 마감", "ko"),
-           ("CEO 사임 주가 급락", "ko")],  # 영어 검색은 종목 하나 기사('X stock trades down')가 많아서 뺐어요
+           ("CEO 사임 주가 급락", "ko"),
+           ("엔비디아 OR 테슬라 OR 애플 OR 빅테크 주가 급락 OR 급등", "ko"), ("미국 기업 인수 OR 합병 OR 무산 주가", "ko")],  # 영어 검색은 종목 하나 기사('X stock trades down')가 많아서 뺐어요
 }
 QUERY_N = 15    # 검색어마다 몇 개 (핫 뉴스를 세려고 넉넉히 받아요)
 MARKET_N = 15   # 시장마다 남길 개수
@@ -40,6 +44,7 @@ MAX_HOURS = 24  # 이보다 오래된 기사는 빼요 (구글 조건이 가끔 
 HOT_SOURCES = 3  # 같은 사건을 다룬 언론이 이만큼 넘으면 핫 뉴스
 HOT_SHARE = 2    # 제목 핵심 낱말이 이만큼 겹치면 같은 사건
 HOT_N = 8        # 시장마다 핫 뉴스 몇 개까지
+HOT_MIN = 4      # 이 점수(big_score)를 넘어야 핫 뉴스. 언론 3곳짜리 이벤트·표창 기사는 못 넘어요
 HOT_DAYS = 7     # 핫 뉴스를 며칠 남길지
 WEEK_DAYS = 8    # 주간 리포트 '이번 주 이슈'용 핫 뉴스 기록은 며칠 (월~금 + 주말)
 WEEK_N = 20      # 그 기록에 시장마다 몇 개까지 (×2)
@@ -76,6 +81,27 @@ GOOD = (r"완화|해소|진정|반등|회복|벗어나|벗어난|안도|불식|�
 NOT_GOOD = (r"(완화|해소|진정|반등|회복|안도|타결|휴전|극복)[^,.…·]{0,6}"
             r"(실패|무산|불발|지연|좌절|결렬|난망|어려|못|멀어|제한적|역부족|불투명|에도)")
 BAD_SHARE = 0.5  # 핫 뉴스 묶음에서 악재 기사가 이 비율 이상이면 악재 (대표 제목 하나로만 정하지 않게)
+# 🔥 핫 뉴스 '얼마나 큰 뉴스인지' (사용자 2026-12-08 "핫뉴스가 핫뉴스가 아니야… 테슬라만 찾지 말고").
+# 예전엔 언론 수만 셌어요 → 언론 3곳짜리 이벤트·표창·ETF 홍보가 올라오고, 큰 사건은 묻혔어요.
+# 이제 언론 수 + 시장을 움직이는 신호(지수 크게 움직임·대형주·거시·큰 사건) − 홍보성 기사로 점수를 매겨 큰 것부터.
+INDEX = r"코스피|코스닥|나스닥|S&P|다우|뉴욕증시|닛케이|니케이|필라델피아|증시"
+MOVE = (r"\d+(\.\d+)?\s*[%％]|\d+%대|급락|폭락|급등|폭등|추락|붕괴|상한가|하한가|사상 최|역대 최|최고치|최저치|신고가|"
+        r"서킷|사이드카|쇼크|서프라이즈|\d+선 (붕괴|회복|탈환|돌파|마감)|crash|plunge|soar|surge|record")
+BIG_CO = (r"삼성전자|SK하이닉스|하이닉스|삼전닉스|LG에너지|현대차|셀트리온|삼성바이오|네이버|카카오|포스코|한화에어로|HD현대|"
+          r"엔비디아|테슬라|애플|마이크로소프트|아마존|구글|알파벳|메타\b|브로드컴|TSMC|AMD|인텔|넷플릭스|오픈AI|OpenAI|팔란티어|"
+          r"빅테크|매그니피센트|nvidia|tesla|apple|microsoft|amazon|alphabet|broadcom")
+MACRO = (r"기준금리|금리 ?(인상|인하|동결)|FOMC|연준|파월|한은|CPI|PCE|물가|고용|실업률|GDP|성장률|관세|환율|국채|유가|"
+         r"경상수지|수출|외국인.{0,6}(순매도|순매수|팔|샀)|Fed|inflation|tariff")
+EVENT = (r"합병|인수|M&A|무산|결렬|파산|부도|상장폐지|분할|유상증자|실적|가이던스|어닝|사임|퇴진|사퇴|기소|구속|압수수색|"
+         r"제재|전쟁|공습|휴전|셧다운|탄핵|대선|merger|acquisition|bankrupt")
+# 시장 전체보다 회사 홍보·행사·사람 소식에 가까운 기사
+NOISE = (r"이벤트|표창|수상|시상|출시|기념|캠페인|세미나|포럼|설명회|업무협약|MOU|협약 체결|선임|칼럼|기고|기자수첩|사설|"
+         r"로펌|라운지|인터뷰|순자산.{0,12}돌파|신상품|사회공헌|봉사|기부|후원|채용|맞혀라|퀴즈|경품|\d종 (출시|상장)|"
+         r"의원[,，]? |방안 제시|토론회|간담회")
+# 지수 하루 시황 (코스피 마감·개장, 뉴욕증시 마감): 언론마다 제목이 달라 여러 묶음으로 갈라져서 하나로 합쳐요
+WRAP = (r"(코스피|코스닥|나스닥|S&P|다우|뉴욕증시|미국증시|국내증시).{0,30}"
+        r"(마감|개장|출발|반등|하락|상승|급락|급등|\d+선|[%％]|강세|약세|혼조)")
+SIGNALS = [(None, 3), (BIG_CO, 2), (MOVE, 2), (MACRO, 2), (EVENT, 2)]  # None = 지수가 크게 움직임 (INDEX와 MOVE가 같이)
 ROUNDS = 2      # 한 번도 못 받으면 전체를 다시 받는 횟수
 ROUND_WAIT = 90  # 다시 받기 전에 쉬는 초 (워크플로 제한 10분 안)
 WORKERS = 6     # 동시에 받을 개수 (너무 많으면 구글이 막아요)
@@ -162,6 +188,42 @@ def words(title):
     return out
 
 
+def big_score(titles, sources):
+    """같은 사건 기사 제목들 + 언론 수 → 얼마나 큰 뉴스인지. 신호는 기사 셋 중 하나 이상에 있어야 쳐요."""
+    titles = [t for t in titles if t] or [""]
+    has = lambda f: sum(bool(f(t)) for t in titles) * 3 >= len(titles)  # noqa: E731
+    s = min(sources, 12) / 2
+    for pat, w in SIGNALS:
+        if pat is None:
+            hit = has(lambda t: re.search(INDEX, t, re.I) and re.search(MOVE, t, re.I))
+        else:
+            hit = has(lambda t, p=pat: re.search(p, t, re.I))
+        s += w if hit else 0
+    if has(lambda t: re.search(NOISE, t, re.I)):
+        s -= 6
+    return round(s, 1)
+
+
+def _merge_groups(groups, ws, items):
+    """갈라진 같은 사건 묶음을 하나로: 지수 시황끼리, 또는 묶음 핵심 낱말이 2개 이상 겹칠 때."""
+    def core(g):
+        c = {}
+        for i in g:
+            for w in ws[i]:
+                c[w] = c.get(w, 0) + 1
+        return set(sorted(c, key=lambda w: (-c[w], w))[:4])
+    wrap = lambda g: sum(bool(re.search(WRAP, items[i]["title"], re.I)) for i in g) * 2 >= len(g)  # noqa: E731
+    out = []
+    for g in groups:
+        for o in out:
+            if (wrap(g) and wrap(o)) or len(core(g) & core(o)) >= HOT_SHARE:
+                o.extend(g)
+                break
+        else:
+            out.append(list(g))
+    return out
+
+
 def hot(items, n=HOT_N):
     """같은 사건을 다룬 기사 묶음 중 언론이 HOT_SOURCES곳 넘는 것 → [{대표 기사, sources(언론 수), key(핵심 낱말)}], 큰 묶음부터."""
     ws = [words(x["title"]) for x in items]
@@ -173,6 +235,8 @@ def hot(items, n=HOT_N):
                 break
         else:
             groups.append([i])
+    # 언론 2곳짜리 조각도 합치면 같은 사건일 수 있어서, 거르기 전에 합쳐요
+    groups = _merge_groups(groups, ws, items)
     out = []
     for g in groups:
         srcs = {items[i].get("source") or items[i]["title"] for i in g}
@@ -185,10 +249,15 @@ def hot(items, n=HOT_N):
         key = sorted(common, key=lambda w: (-common[w], w))[:4]
         best = max(g, key=lambda i: (len(ws[i] & set(key)), items[i]["at"] or ""))  # 핵심 낱말이 가장 많이 든 최신 기사
         first = min(items[i]["at"] or "9" for i in g)
+        if any(re.search(WRAP, items[i]["title"], re.I) for i in g):  # 시황은 가장 새 기사가 대표 (오전 급락 → 오후 반등)
+            best = max(g, key=lambda i: items[i]["at"] or "")
+        score = big_score([items[i]["title"] for i in g], len(srcs))
+        if score < HOT_MIN:
+            continue
         bads = sum(bad(items[i]["title"]) for i in g)  # 같은 사건 기사 중 악재로 쓴 기사 수
-        out.append(dict(items[best], sources=len(srcs), key=key, since=first,
+        out.append(dict(items[best], sources=len(srcs), key=key, since=first, score=score,
                         bad=bads >= len(g) * BAD_SHARE, bads=bads, n=len(g)))
-    out.sort(key=lambda x: (x["sources"], x["at"] or ""), reverse=True)  # 언론 많은 것, 같으면 새 것부터
+    out.sort(key=lambda x: (x["score"], x["sources"], x["at"] or ""), reverse=True)  # 큰 뉴스부터, 같으면 언론 많은 것
     return out[:n]
 
 
@@ -199,13 +268,21 @@ def keep_hot(new, prev, now, days=HOT_DAYS, n=HOT_N):
     for p in prev or []:
         if (p.get("at") or "") < cut:  # 마지막 기사가 HOT_DAYS일 넘게 지났으면 빼요
             continue
+        if "score" not in p:  # 예전 기준(언론 수만)으로 뽑힌 것도 같은 점수로 다시 봐요
+            p = dict(p, score=big_score([p.get("title")], p.get("sources") or 0))
+            if p["score"] < HOT_MIN:
+                continue
         same = next((x for x in out if len(set(x.get("key") or []) & set(p.get("key") or [])) >= HOT_SHARE), None)
         if same:
             same["since"] = min(same["since"], p["since"])
             same["sources"] = max(same["sources"], p.get("sources") or 0)
+            same["score"] = max(same.get("score") or 0, p["score"])
         else:
             out.append(p)
-    return out[: n * 2]  # 이번 것 먼저, 지난 것은 뒤에
+    # 큰 뉴스부터. 지난 것은 하루 지날 때마다 1점씩 낮춰 새 큰 뉴스가 위로 와요
+    age = lambda x: max(0.0, (now - dt.datetime.fromisoformat(x["at"])).total_seconds() / 86400) if x.get("at") else 0  # noqa: E731
+    out.sort(key=lambda x: ((x.get("score") or 0) - age(x), x.get("at") or ""), reverse=True)
+    return out[: n * 2]
 
 
 def build(fetch=fetch, now=None, prev=None):

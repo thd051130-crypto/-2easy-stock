@@ -140,3 +140,36 @@ def test_main_stops_after_last_round(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         news.main()
     assert not out.exists()
+
+
+def test_big_score_picks_market_movers_not_promo():
+    """핫 뉴스는 언론 수만이 아니라 큰 뉴스인지로 (사용자 2026-12-08 '핫뉴스가 핫뉴스가 아니야')."""
+    s = news.big_score
+    assert s(["머스크 제국 합병 무산…테슬라 주가 10%대 급락"], 5) >= news.HOT_MIN
+    assert s(["美 고용 쇼크…연준, 금리 인상 속도 늦추나"], 15) >= news.HOT_MIN
+    assert s(["“코스피 연말 종가 맞혀라”…한양증권, ‘하이 시그널’ 이벤트"], 7) < news.HOT_MIN
+    assert s(["[로펌라운지] 무역구제 자문 27년…광장 진성백 회계사, 국무총리 표창"], 3) < news.HOT_MIN
+    assert s(["삼성자산운용, 만기매칭형 회사채 ETF 2종 순자산 1조4000억원 돌파"], 3) < news.HOT_MIN
+    assert s(["민주당 안도걸 의원, 대미 통상 압박 대응 3대 방안 제시"], 3) < news.HOT_MIN
+    assert s(["코스피 2% 급락"], 3) > s(["코스피 2% 급락"], 3) - 1 > s(["반도체 수출 늘어"], 3)
+
+
+def test_hot_drops_promo_and_merges_index_wraps():
+    mk = lambda t, src: dict(title=t, source=src, at="2026-12-08T17:00+09:00", link="https://x/" + src + t[:3])  # noqa: E731
+    items = ([mk("한양증권 코스피 연말 종가 맞혀라 이벤트", f"a{i}") for i in range(5)]
+             + [mk("코스피 2% 반등 5300선 회복 외국인 순매도", f"b{i}") for i in range(3)]
+             + [mk("클로징벨 코스피 2% 반등 배터리 철강 강세", f"c{i}") for i in range(3)]
+             + [mk("머스크 합병 무산 테슬라 주가 10%대 급락", f"d{i}") for i in range(4)])
+    h = news.hot(items)
+    titles = [x["title"] for x in h]
+    assert not any("이벤트" in t for t in titles)
+    assert sum("코스피" in t for t in titles) == 1 and h[0]["sources"] == 6  # 시황 두 묶음 → 하나
+    assert any("테슬라" in t for t in titles) and all("score" in x for x in h)
+
+
+def test_keep_hot_rescores_old_and_sorts_big_first():
+    now = dt.datetime(2026, 12, 8, 18, 0, tzinfo=news.KST)
+    promo = dict(title="한양증권 코스피 종가 맞혀라 이벤트", sources=7, key=["한양증권"], since="2026-12-08T10:00+09:00", at="2026-12-08T15:00+09:00")
+    big = dict(title="테슬라 합병 무산 주가 10% 급락", sources=4, key=["테슬라"], since="2026-12-08T02:00+09:00", at="2026-12-08T02:00+09:00")
+    out = news.keep_hot([], [promo, big], now)
+    assert [x["title"] for x in out] == [big["title"]]

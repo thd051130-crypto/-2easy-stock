@@ -256,7 +256,7 @@ function hotCard() {
     ${H.length > 1 ? `<button type="button" class="more" data-hot-all><b class="hot-all-t">모두 읽음</b><span aria-hidden="true">✓</span></button>` : ""}
     ${R.length ? `<details class="more-list hot-read-list"${hotReadOpen ? " open" : ""}><summary>읽은 핫 뉴스 ${R.length}건 <small>7일 동안 남아요</small></summary>
       <ul class="list">${R.map((n) => hotLi(n, true)).join("")}</ul></details>` : ""}
-    <p class="muted note" style="margin:10px 0 0">여러 언론이 같이 다루는 사건이에요. 같은 주제는 한 줄로 묶고, 누르면 펼쳐요. 기사를 누르거나 '읽음'을 누를 때까지 위에 남아요. 읽은 건 아래 '읽은 핫 뉴스'에서 '안 읽음'으로 되돌릴 수 있어요. 제목을 누르면 칸을 접어요.</p></div></section>`;
+    <p class="muted note" style="margin:10px 0 0">여러 언론이 다루고 지수·대형주·금리·정책을 크게 움직일 만한 사건만, 큰 것부터 보여요. 같은 주제는 한 줄로 묶고, 누르면 펼쳐요. 기사를 누르거나 '읽음'을 누를 때까지 위에 남아요. 읽은 건 아래 '읽은 핫 뉴스'에서 '안 읽음'으로 되돌릴 수 있어요. 제목을 누르면 칸을 접어요.</p></div></section>`;
 }
 function newsCard() {
   const N = newsOf(market);
