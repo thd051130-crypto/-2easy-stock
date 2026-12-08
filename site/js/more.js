@@ -40,10 +40,12 @@ function homeMoreRows(d, only) {
     if (h) rows.push({ key, icon, title, sum, html: h });
   };
   // 지금 뉴스: 안 읽은 🔥 핫 뉴스가 있으면 그걸, 없으면 가장 최근 뉴스 한 줄 (30분마다 따로 받아요)
-  const N = newsOf(market), n1 = N && N[0], hot = hotOf(market);
-  const nBad = hot.filter(isBad).length;  // 악재가 있으면 요약 줄에 먼저 (hotOf가 악재를 앞에 둬요)
-  add("news", "📰", "지금 뉴스", hot.length ? `${nBad ? `⚠️ <b>악재 ${nBad}건</b> · ` : ""}🔥 <b>${hot.length}건</b> · ${esc(hot[0].title)}`
-    : n1 ? `${esc(n1.title)} · ${ago(n1.at)}` : NEWS ? "최근 뉴스 없음" : "받는 중", () => newsCard());
+  const N = newsOf(market), n1 = N && N[0], hot = hotAll();
+  const nBad = hot.filter(isBad).length;  // 악재가 있으면 요약 줄에 먼저 (핫 뉴스는 국장·미장 합쳐서, 큰 뉴스부터)
+  // 🔥 핫 뉴스는 따로 한 화면 (사용자 2026-12-08 "핫뉴스도 화면 따로 만들고 초기화면에는 1위에서 3위까지만")
+  add("hot", "🔥", "핫 뉴스", hot.length ? `${nBad ? `⚠️ <b>악재 ${nBad}건</b> · ` : ""}<b>${hot.length}건</b> · ${esc(hot[0].title)}`
+    : hotReadAll().length ? "안 읽은 핫 뉴스 없음" : NEWS ? "지금은 없음" : "받는 중", () => hotCard());
+  add("news", "📰", "지금 뉴스", n1 ? `${esc(n1.title)} · ${ago(n1.at)}` : NEWS ? "최근 뉴스 없음" : "받는 중", () => newsCard());
   // 투자 공부: 용어집·움직이는 이유·대처법, '오늘 왜?'는 앱 자료로 매일 새로 (사용자 2026-10-24)
   add("learn", "📚", "투자 공부", learnSummary(), () => learnView(d));
   const dn = dropNow(d);
@@ -95,12 +97,13 @@ function homeMoreCard(d, rows) {
 // [키, 아이콘, 이름, 고를 수 있는 자리, 홈에 그릴 칸(맨 위 칸만), 국장만]
 // 더 보기 줄의 아이콘·이름은 homeMoreRows의 add()와 같게 맞춰 두기
 const HOME_ITEMS = [
+  ["hottop", "🔥", "핫 뉴스 1~3위", "home off", () => hotTopCard(), false],
   ["big", "🚨", "큰 발표·지수 급변", "home off", () => bigEventsCard(), false],
   ["status", "🕒", "장 상황", "home off", () => marketStatusCard(), false],
   ["world", "🌏", "세계 지수·환율", "home off", () => worldHomeCard(), false],
   ["more", "📂", "더 보기 칸", "home", null, false],
   ["report", "📰", "오늘의 리포트", "home off", () => homeReportCard(), false],
-  ["news", "📰", "지금 뉴스"], ["learn", "📚", "투자 공부"], ["drop", "⚠️", "급락 점검"], ["cal", "📅", "다가오는 일정"],
+  ["hot", "🔥", "핫 뉴스"], ["news", "📰", "지금 뉴스"], ["learn", "📚", "투자 공부"], ["drop", "⚠️", "급락 점검"], ["cal", "📅", "다가오는 일정"],
   ["earn", "📢", "실적·배당 발표"], ["watch", "⭐", "관심종목"], ["movers", "❓", "왜 움직였나"], ["heat", "🟥", "시장 히트맵"],
   ["sectors", "🏭", "업종별 호재·악재"], ["policy", "🏛️", "정부 정책"], ["flows", "🏦", "외국인·기관 수급", "home more off", null, true],
   ["disclose", "📄", "최근 공시", "home more off", null, true], ["quiet", "🔍", "주가 그대로·거래량 급증"], ["macro", "🌡️", "경기 국면"],
@@ -219,7 +222,7 @@ const newsOf = (m) => (NEWS && Array.isArray(NEWS[m]) ? NEWS[m].filter((n) => Da
 function hotLi(n, read) {
   const id = esc(hotId(n));
   const t = /^https:\/\//.test(n.link || "") ? `<a href="${esc(n.link)}" target="_blank" rel="noopener"${read ? "" : ` data-hot-read="${id}"`}>${esc(n.title)}</a>` : esc(n.title);
-  return `<li data-hot="${id}"${isBad(n) ? ` class="news-bad"` : ""}><div class="l"><div class="name news-t">${badTag(n)}${n.topic ? `<span class="badge">${esc(n.topic)}</span> ` : ""}${t}</div>
+  return `<li data-hot="${id}"${isBad(n) ? ` class="news-bad"` : ""}><div class="l"><div class="name news-t">${mkTag(n)}${badTag(n)}${n.topic ? `<span class="badge">${esc(n.topic)}</span> ` : ""}${t}</div>
     <div class="meta">언론 ${n.sources || "여러"}곳 · ${n.since ? `처음 ${md(n.since.slice(0, 10))} ${hm(n.since)}` : ""}${n.at ? ` · 최근 기사 ${ago(n.at)}` : ""}</div></div>
     ${read ? `<button type="button" class="hot-ok" data-hot-undo="${id}" aria-label="안 읽음으로 되돌리기">안 읽음</button>`
       : `<button type="button" class="hot-ok" data-hot-ok="${id}" aria-label="읽음으로 표시">읽음</button>`}</li>`;
@@ -227,6 +230,7 @@ function hotLi(n, read) {
 // 같은 주제 핫 뉴스는 한 줄로 묶고, 누르면 펼쳐요 (사용자 2026-10-25 "겹치는 주제 있으면 하나로 합쳐서 접기기능처럼 공간확보").
 // 주제가 없거나 그 주제가 1건이면 그대로 한 줄. 묶음 자리는 그 주제의 가장 앞 기사 자리예요
 const HOT_GRP_OPEN = new Set();  // 펼친 주제 (아래 메뉴를 누르면 접혀요)
+const mkTag = (n) => (n.mk ? `<span class="badge hot-mk">${n.mk === "kr" ? "국장" : "미장"}</span> ` : "");
 function hotGroups(H) {
   const out = [], at = new Map();
   for (const n of H) {
@@ -239,17 +243,17 @@ function hotGroups(H) {
 function hotGrpLi(g) {
   const k = esc(g[0].topic), src = g.reduce((a, n) => a + (n.sources || 0), 0);
   return `<li class="hot-grp"><details class="hot-grp-d" data-hot-grp="${k}"${HOT_GRP_OPEN.has(g[0].topic) ? " open" : ""}>
-    <summary><div class="l"><div class="name news-t">${g.some(isBad) ? `<span class="badge bad">⚠️ 악재</span> ` : ""}<span class="badge">${k}</span> ${esc(g[0].title)}</div>
+    <summary><div class="l"><div class="name news-t">${mkTag(g[0])}${g.some(isBad) ? `<span class="badge bad">⚠️ 악재</span> ` : ""}<span class="badge">${k}</span> ${esc(g[0].title)}</div>
       <div class="meta">같은 주제 ${g.length}건${src ? ` · 언론 ${src}곳` : ""}${g[0].at ? ` · 최근 기사 ${ago(g[0].at)}` : ""}</div></div>
       <span class="hot-grp-n"><span class="fold-more">${g.length}건</span><span class="fold-less">접기</span></span></summary>
     <ul class="list">${g.map((n) => hotLi(n)).join("")}</ul></details></li>`;
 }
 function hotCard() {
-  const H = hotOf(market), R = hotReadOf(market);
-  if (!H.length && !R.length) return "";
+  const H = hotAll(), R = hotReadAll();  // 국장·미장 한 화면 (사용자 2026-12-08)
+  if (!H.length && !R.length) return `<section class="card"><h2>🔥 핫 뉴스</h2><p class="empty">${NEWS ? "지금은 핫 뉴스가 없어요." : "뉴스를 받는 중이에요."}</p></section>`;
   return `<section class="card hot-card${H.length ? "" : " all-read"}${hotFold ? " folded" : ""}" id="hot-card">
     <h2 class="hot-h"><button type="button" class="hot-fold" data-hot-fold aria-expanded="${!hotFold}" aria-controls="hot-body">
-      <span class="hot-h-t">🔥 핫 뉴스 <small>안 읽은 ${H.length}건</small></span><span class="hot-fold-t"><span class="fold-less">접기</span><span class="fold-more">펼치기</span></span></button></h2>
+      <span class="hot-h-t">🔥 핫 뉴스 <small>국장·미장 · 안 읽은 ${H.length}건</small></span><span class="hot-fold-t"><span class="fold-less">접기</span><span class="fold-more">펼치기</span></span></button></h2>
     ${H.length ? `<p class="hot-peek">${esc(H[0].title)}</p>` : ""}
     <div class="hot-body" id="hot-body">
     ${H.length ? `<ul class="list">${hotGroups(H).map((g) => (g.length > 1 ? hotGrpLi(g) : hotLi(g[0]))).join("")}</ul>` : `<p class="empty">안 읽은 핫 뉴스가 없어요.</p>`}
@@ -258,10 +262,20 @@ function hotCard() {
       <ul class="list">${R.map((n) => hotLi(n, true)).join("")}</ul></details>` : ""}
     <p class="muted note" style="margin:10px 0 0">여러 언론이 다루고 지수·대형주·금리·정책을 크게 움직일 만한 사건만, 큰 것부터 보여요. 같은 주제는 한 줄로 묶고, 누르면 펼쳐요. 기사를 누르거나 '읽음'을 누를 때까지 위에 남아요. 읽은 건 아래 '읽은 핫 뉴스'에서 '안 읽음'으로 되돌릴 수 있어요. 제목을 누르면 칸을 접어요.</p></div></section>`;
 }
+// 홈 첫 화면: 핫 뉴스 1~3위만 (국장·미장 합쳐 큰 뉴스부터). 나머지는 '핫 뉴스' 화면(#kr/more/hot)에서
+const HOT_TOP = 3;
+function hotTopCard() {
+  const H = hotAll();
+  if (!H.length && !hotReadAll().length) return "";
+  const li = (n, i) => hotLi(n).replace(`<div class="l">`, `<span class="hot-rank" aria-label="${i + 1}위">${i + 1}</span><div class="l">`);
+  return `<section class="card hot-top" id="hot-top"><h2>🔥 핫 뉴스 <small>국장·미장 · 큰 뉴스 1~${HOT_TOP}위</small></h2>
+    ${H.length ? `<ul class="list">${H.slice(0, HOT_TOP).map(li).join("")}</ul>` : `<p class="empty">안 읽은 핫 뉴스가 없어요.</p>`}
+    <button type="button" class="more" data-more="hot"><b>핫 뉴스 전체 보기${H.length > HOT_TOP ? ` · ${H.length}건` : ""}</b><span aria-hidden="true">›</span></button></section>`;
+}
 function newsCard() {
   const N = newsOf(market);
-  if (!N) return DATA.news_url ? `${hotCard()}<section class="card"><h2>지금 뉴스</h2><p class="empty">뉴스를 아직 못 받았어요. 잠시 뒤 다시 열어 주세요.</p></section>` : "";
-  return `${hotCard()}<section class="card" id="news-card"><h2>지금 뉴스 <small>${ago(NEWS.updated)} 받음 · 30분마다</small></h2>
+  if (!N) return DATA.news_url ? `<section class="card"><h2>지금 뉴스</h2><p class="empty">뉴스를 아직 못 받았어요. 잠시 뒤 다시 열어 주세요.</p></section>` : "";
+  return `<section class="card" id="news-card"><h2>지금 뉴스 <small>${ago(NEWS.updated)} 받음 · 30분마다</small></h2>
     ${N.length ? `<ul class="list">${N.map(newsLi).join("")}</ul>` : `<p class="empty">최근 24시간 큰 뉴스가 없어요.</p>`}
     <p class="muted note" style="margin:10px 0 0">금리·환율·관세·유가·전쟁처럼 ${market === "kr" ? "국장" : "미장"} 전체에 영향 줄 만한 뉴스 제목을 30분마다 새로 받아 바꿔요 (GitHub 사정으로 더 늦을 때도 있어요). 24시간 지난 기사는 빼요. 주제 표시는 제목 낱말로 짐작한 거예요. 기사 원문을 꼭 확인하세요.</p></section>`;
 }
