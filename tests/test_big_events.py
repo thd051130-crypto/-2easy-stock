@@ -148,3 +148,22 @@ def test_run_writes_and_calendar_shows_big(tmp_path, monkeypatch):
     assert big[0]["date"] == "2026-10-14" and big[0]["big"] and "CPI" in big[0]["title"] and "21:30" in big[0]["note"]
     text = ec.week_text(ev, dt.date(2026, 10, 12))
     assert "🚨" in text and "21:30" in text
+
+
+def test_fed_rate_waits_for_next_day_value():
+    # 2026-12-09(미국) 발표 → FRED 12-09 값은 아직 옛 금리 4.00, 12-10부터 4.25
+    e = dict(title="Federal Funds Rate", date="2026-12-10", base="2026-12-08")
+    old = pd.Series([4.0, 4.0], index=pd.to_datetime(["2026-12-08", "2026-12-09"]))
+    assert be.find_actual(e, get=lambda s: old) is None
+    new = pd.Series([4.0, 4.0, 4.25], index=pd.to_datetime(["2026-12-08", "2026-12-09", "2026-12-10"]))
+    assert be.find_actual(e, get=lambda s: new) == "4.25%"
+
+
+def test_late_actual_fills_after_result_sent():
+    at = dt.datetime(2026, 12, 10, 4, 0, tzinfo=be.KST)
+    e = dict(id="x", at=at.isoformat(timespec="minutes"), date="2026-12-10", title="Federal Funds Rate",
+             base="2026-12-08", post="2026-12-10T07:00+09:00", actual=None)
+    s = pd.Series([4.0, 4.25], index=pd.to_datetime(["2026-12-09", "2026-12-10"]))
+    out, data = be.step(dict(events=[e]), at + dt.timedelta(hours=8), get=lambda x: s,
+                        bars_of=lambda x: None, news=lambda *a, **k: [])
+    assert data["events"][0]["actual"] == "4.25%" and not out
