@@ -19,7 +19,7 @@
 ## 앱 구조
 - 아래 메뉴 홈·리포트·관심·도구·차트. 매매 신호·가상계좌 없음.
 - 리포트 5팀(앱 메시지함만) → [[report-desks]], [[report-archive]], [[inbox-report]], [[report-team]]; 분석팀 연결 고리·사례집 → [[market-story]].
-- 홈 편집 → [[home-edit]]. 홈 칸: [[world-glance]], [[big-events-pr63]], [[drop-check-pr61]], [[macro-regime-pr22]], [[policies-pr44]], 일정 [[calendar-split-pr72]]·[[fed-calendar-sync]]·[[market-events-calendar]].
+- 홈 편집 → [[home-edit]]. 홈 칸: [[world-glance]], [[big-events-pr63]], [[drop-check-pr61]], [[macro-regime-pr22]], [[policies-pr44]](손 자료, 금리 결정 뒤 고치기 → [[fed-rate-actual]]), 일정 [[calendar-split-pr72]]·[[fed-calendar-sync]]·[[market-events-calendar]].
 - 뉴스 30분마다·핫 뉴스 → [[live-news]], 악재 판정 → [[bad-news-rule]].
 - 차트 → [[compare-search-pr39]], [[ma-settings-pr65]], [[graph-draw-motion]], [[stock-chart-top]]. 검색 → [[search-forgiving]], [[pr18-stock-search-bot]]. 테마 → [[themes-added-2026-10-24]]. 산업 지도 → [[industry-map-pr50]], [[map-spot-mode]], [[industry-map-size]].
 - 도구: 자산 기록 → [[asset-record]], [[asset-daily]], [[backup-file]], [[asset-live]], [[dividend-calendar]]; 배당 계산기 → [[dividend-calc]]; 목표 → [[goal-card]]; 적립식 → [[savings-per-stock-pr79]]; 주간·실험실 → [[weekly-lab]]; 없앤 탭 → [[perf-cleanup]]. 백테스트 PR #153 닫음 → [[backtest-tool]].
