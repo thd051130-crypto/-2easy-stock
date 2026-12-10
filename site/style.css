@@ -324,6 +324,7 @@ details li { margin: 4px 0; }
 .badge { margin-left: 6px; vertical-align: 2px; white-space: nowrap; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--surface-0); color: var(--accent); }
 .badge.good { background: var(--good-bg); color: var(--good-fg); }
 .badge.bad { background: var(--wait-bg); color: var(--wait-fg); }
+.badge.hot-mk { margin-left: 0; color: var(--text-secondary); border: 1px solid var(--border); background: transparent; }
 /* 추천 종목 한 줄: 이름 | 수익률 / 날짜·가격 | 작은 그래프 */
 .list li.pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; }
 .pick .ret { text-align: right; font-variant-numeric: tabular-nums; }
@@ -920,6 +921,10 @@ button.hm:active .hm-t > b { color: var(--accent); }
 .hot-card li { align-items: center; }
 .hot-card li.read { opacity: .45; }
 .hot-card.all-read { border-color: var(--border); }
+.hot-top li { align-items: center; gap: 10px; }
+.hot-top li.read { opacity: .45; }
+.hot-rank { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: var(--accent-bg); color: var(--accent-fg); }
+.hot-top .more { margin-top: 10px; }
 .hot-read-list li { opacity: .7; }
 .card h2.hot-h { display: block; margin: 0; }
 .hot-fold { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; margin: -6px 0 6px; padding: 0;

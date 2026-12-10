@@ -253,7 +253,7 @@ def news_desk(news, now=None, hours=NEWS_HOURS, top=NEWS_TOP):
     out = {}
     for mk in ("kr", "us"):
         rows = []
-        for h in sorted((news.get("hot") or {}).get(mk) or [], key=lambda h: -(h.get("sources") or 0)):
+        for h in sorted((news.get("hot") or {}).get(mk) or [], key=lambda h: (-(h.get("score") or 0), -(h.get("sources") or 0))):
             t = _at(h.get("at"))
             if not h.get("title") or not t or (now - t).total_seconds() > hours * 3600:
                 continue

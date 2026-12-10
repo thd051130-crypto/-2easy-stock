@@ -248,13 +248,7 @@ function render() {
     if (b.dataset.learnSet) learnTab = b.dataset.learnSet;  // 검색 화면 용어 사전 → 투자 공부 용어집
     openMore(b.dataset.more);
   }));
-  // 핫 뉴스: 기사를 누르면 읽음 (화면은 그대로, 연하게만 — 다음에 그릴 때 빠져요). '읽음'·'모두 읽음'은 바로 빼요
-  app.querySelectorAll("[data-hot-read]").forEach((a) => a.addEventListener("click", () => {
-    readHot([a.dataset.hotRead]);
-    const li = a.closest("li");
-    if (li) li.classList.add("read");
-  }));
-  app.querySelectorAll("[data-hot-ok]").forEach((b) => b.addEventListener("click", () => { readHot([b.dataset.hotOk], true); holdHeight(); render(); }));
+  bindHotTop(app, true);
   // 접기·펼치기는 제목 아래만 바뀌어서 다시 그리지 않아요 (누른 제목 줄은 제자리)
   app.querySelectorAll("[data-hot-fold]").forEach((b) => b.addEventListener("click", () => {
     hotFold = !hotFold;
@@ -282,7 +276,7 @@ function render() {
     // 위 목록이 통째로 빠져서 그대로 두면 아래 '지금 뉴스'·빈칸이 올라와 맨 밑으로 간 것처럼 보여요 (사용자 2026-11-15).
     // 누른 버튼 자리에 '안 읽은 핫 뉴스가 없어요' 줄이 오게 맞추고, 붙잡은 높이(빈칸)는 바로 놓아요
     const top = b.getBoundingClientRect().top;
-    readHot(hotOf(market).map(hotId), true); render();
+    readHot(hotAll().map(hotId), true); render();
     lastTap = null;
     clearTimeout(holdH); holdReady = false; $("#app").style.minHeight = "";
     const a = $("#hot-card .hot-body > .empty") || $("#hot-card");
@@ -446,4 +440,16 @@ function render() {
   }));
   bindMa(app);
   playMotion(app);
+}
+
+// 핫 뉴스: 기사를 누르면 읽음 (화면은 그대로, 연하게만 — 다음에 그릴 때 빠져요). '읽음'·'모두 읽음'은 바로 빼요.
+// 늦게 온 뉴스로 홈 1~3위 칸만 다시 그렸을 때(core.js paintNews)도 이걸로 버튼을 다시 이어요
+function bindHotTop(root, all) {
+  if (!all) root.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => openMore(b.dataset.more)));
+  root.querySelectorAll("[data-hot-read]").forEach((a) => a.addEventListener("click", () => {
+    readHot([a.dataset.hotRead]);
+    const li = a.closest("li");
+    if (li) li.classList.add("read");
+  }));
+  root.querySelectorAll("[data-hot-ok]").forEach((b) => b.addEventListener("click", () => { readHot([b.dataset.hotOk], true); holdHeight(); render(); }));
 }

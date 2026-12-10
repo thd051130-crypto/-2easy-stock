@@ -282,7 +282,9 @@ function stashHot(x) {
     // 같은 사건은 새로 받은 것으로 바꿔요 (핵심 낱말 2개 이상 겹치면 같은 사건, 서버와 같은 규칙)
     const same = (a, b) => (a.key || []).filter((w) => (b.key || []).includes(w)).length >= 2;
     const old = HOT[m].filter((o) => !fresh.some((n) => hotId(n) === hotId(o) || same(n, o)));
-    HOT[m] = [...fresh, ...old].filter((n) => Date.parse(n.at || n.since) > cut && !(HOT_READ.get(hotId(n)) < readCut)).slice(0, HOT_MAX);
+    // 큰 뉴스 점수(score)가 없는 안 읽은 것은 예전 기준(언론 수만)으로 뽑힌 거라 정리해요 (사용자 2026-12-08 "핫뉴스가 핫뉴스가 아니야")
+    const keep = (n) => n.score != null || HOT_READ.has(hotId(n));
+    HOT[m] = [...fresh, ...old].filter((n) => keep(n) && Date.parse(n.at || n.since) > cut && !(HOT_READ.get(hotId(n)) < readCut)).slice(0, HOT_MAX);
   }
   saveHot();
 }
@@ -295,8 +297,17 @@ const badTitle = (t) => BAD_NEWS.test(t) && (!GOOD_NEWS.test(t) || NOT_GOOD_NEWS
 // 서버가 정한 악재(핫 뉴스는 같은 사건 기사 절반 이상이 악재일 때)를 먼저 믿고, 없을 때만 제목으로
 const isBad = (n) => (typeof n.bad === "boolean" && n.bads != null ? n.bad : badTitle(n.title || ""));
 const badTag = (n) => (isBad(n) ? `<span class="badge bad">⚠️ 악재</span> ` : "");
-// 안 읽은 핫 뉴스: 악재 먼저 (그 안에선 원래 순서)
-const hotOf = (m) => { const H = HOT[m].filter((n) => !HOT_READ.has(hotId(n))); return [...H.filter(isBad), ...H.filter((n) => !isBad(n))]; };
+// 안 읽은 핫 뉴스: 큰 뉴스(score)부터, 하루 지날 때마다 1점 낮춰요 (news.py keep_hot과 같게). 같은 점수면 악재 먼저
+const hotRank = (n) => (n.score || 0) - Math.max(0, (Date.now() - Date.parse(n.at || n.since)) / 864e5 || 0);
+const hotOf = (m) => HOT[m].filter((n) => !HOT_READ.has(hotId(n))).sort((a, b) => hotRank(b) - hotRank(a) || isBad(b) - isBad(a));
+// 핫 뉴스 칸은 국장·미장을 한 화면에 (사용자 2026-12-08 "미장 국장 가릴거 없이 한 화면에서"). mk = 어느 시장 뉴스인지.
+// 두 시장에 같은 사건이 있으면(같은 기사이거나 핵심 낱말 2개 이상 겹침) 점수 높은 하나만
+const hotSame = (a, b) => hotId(a) === hotId(b) || (a.key || []).filter((w) => (b.key || []).includes(w)).length >= 2;
+const hotBoth = (f) => ["kr", "us"].flatMap((m) => f(m).map((n) => ({ ...n, mk: m })));
+const hotAll = () => hotBoth(hotOf).sort((a, b) => hotRank(b) - hotRank(a) || isBad(b) - isBad(a))
+  .filter((n, i, all) => all.findIndex((o) => hotSame(o, n)) === i);
+const hotReadAll = () => hotBoth(hotReadOf).sort((a, b) => HOT_READ.get(hotId(b)) - HOT_READ.get(hotId(a)))
+  .filter((n, i, all) => all.findIndex((o) => hotId(o) === hotId(n)) === i);
 const hotReadOf = (m) => HOT[m].filter((n) => HOT_READ.has(hotId(n))).sort((a, b) => HOT_READ.get(hotId(b)) - HOT_READ.get(hotId(a)));
 let hotUndo = null;  // 방금 읽음 처리한 id들 (되돌리기)
 let hotReadOpen = false;  // '읽은 핫 뉴스' 칸을 펼쳤는지 (다시 그려도 그대로)
@@ -412,9 +423,19 @@ async function load() {
 // 늦게 도착한 뉴스: 홈 '더 보기'의 지금 뉴스 한 줄만 바꿔요 (칸 화면은 다음에 그릴 때. 보던 화면이 튀지 않게)
 function paintNews() {
   if (screen !== "home" || !DATA) return;
-  const row = homeMoreRows(DATA.markets[market], "news")[0];
-  const sum = document.querySelector('[data-more="news"] .hm-s');
-  if (row && sum) sum.innerHTML = row.sum;
+  for (const row of homeMoreRows(DATA.markets[market], new Set(["news", "hot"]))) {
+    const sum = document.querySelector(`[data-more="${row.key}"] .hm-s`);
+    if (sum) sum.innerHTML = row.sum;
+  }
+  // 홈 핫 뉴스 1~3위 칸: 새로 그리고, 그 칸이 화면 위로 지나갔으면 늘어난 높이만큼 스크롤을 맞춰요
+  const top = $("#hot-top");
+  if (top) {
+    const h = top.offsetHeight, above = top.getBoundingClientRect().bottom < 0, html = hotTopCard();
+    if (html) top.outerHTML = html;
+    const now = $("#hot-top");
+    if (above && now) window.scrollBy(0, now.offsetHeight - h);
+    if (now) bindHotTop(now);
+  }
 }
 
 function selectMarket(m) {

@@ -17,7 +17,7 @@ view.js     움직임 drawIn/countUp·칸 오류 막기 paintCards/cardFail·VIE
 watch.js    관심·전체 종목·조건 검색 watchCard/screenerCard/bindWatch
 search.js   종목 이름 검색 scoreOf/loadSymbols(~108) · 문장 검색·테마 searchCard/findStocks/themeCard(~160)
 inbox.js    메시지함·리포트·지난 리포트·주간 reportCards/pastCards/weeklyCards/inboxCard · 주간 점검 한 줄 healthLine
-more.js     도구 탭 PERF_TABS · 홈 더 보기 homeMoreRows/moreView · 홈 화면 편집 HOME_ITEMS/homeCards/homeEditCard(주소 끝 edit) · 지금 뉴스·핫 뉴스 newsCard/hotCard
+more.js     도구 탭 PERF_TABS · 홈 더 보기 homeMoreRows/moreView · 홈 화면 편집 HOME_ITEMS/homeCards/homeEditCard(주소 끝 edit) · 지금 뉴스 newsCard · 핫 뉴스 화면 hotCard(국장·미장 한 칸) · 홈 핫 뉴스 1~3위 hotTopCard
 learn.js    투자 공부 learnView/learn*Cards/storyCard/bindLearn
 chart.js    지수 차트 drawTrend/smaOf/rsiOf · 비교 차트 compareCard(~251) · 지수 칸 trendCard/maPanel(~559)
 home.js     급락 점검 dropCard · 세계 지수 worldTicker/worldCard(~187) · 경기 macroCard·정책 policyCard · 공시 · 장 상황
@@ -52,7 +52,7 @@ market_story.py  분석팀 연결 고리: 숫자 Board·사슬 make(~143) · 큰
 analyst_view.py  분석가 시각 view(~199) · 오늘의 성격 nature(~77) · 확인할 것 checks · 시나리오·내일 upcoming · 성적표 track
 report_desks.py  리포트 5팀: load_inputs(~58) · 시장팀 market_desk(~92) · 일정·정책팀 policy_desk(~140) · 업종팀 sector_desk(~163) · 종목팀 stock_desk(~190) · 뉴스팀 news_desk(~251) · 편집팀 headline/chain/build/format_text(~288)
 weekly.py        주간 리포트 build(~166): index_desk/sector_week/event_desk/issue_desk/next_week · format_text/send
-news.py          장중 뉴스: fetch/merge(~108) · 악재 판정 bad(~140) · 핫 뉴스 묶기 hot/keep_hot(~165) · build(~211)
+news.py          장중 뉴스: fetch/merge(~134) · 악재 판정 bad(~166) · 큰 뉴스 점수 big_score(~191) · 핫 뉴스 묶기 hot/keep_hot(~227) · build(~288)
 big_events.py    큰 발표: 일정 parse_ff/fetch_ff/merge(~114) · 실제 값 fred/calc/surprise/find_actual(~168) · 지수 반응 reaction/shocks(~296) · 글 pre_text/post_text/shock_text(~367) · step/run(~445)
 econ_calendar.py 일정 달력: 연준·한은 parse_fomc/parse_bok(~81) · 휴장 closed/trading_days(~203) · 만기·지수 일정 expiries/index_events(~229) · 실적 stock_events/big_earn(~329) · 리스크 risk_events/risk_alert(~373) · build/week_text(~418)
 macro.py         경기·업종 국면 score/regime_of(~134) · 미국 경제 us_economy(~177) · format_report(~236)

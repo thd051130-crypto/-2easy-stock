@@ -108,7 +108,7 @@ def issue_desk(news, mon, fri):
     out = {}
     for mk in ("kr", "us"):
         items = [x for x in log.get(mk) or [] if (x.get("at") or "") >= start and (x.get("since") or x.get("at") or "") <= end]
-        items.sort(key=lambda x: (x.get("sources") or 0, x.get("at") or ""), reverse=True)
+        items.sort(key=lambda x: (x.get("score") or 0, x.get("sources") or 0, x.get("at") or ""), reverse=True)
         keep = []
         for x in items:
             k = set(x.get("key") or [])
