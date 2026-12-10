@@ -247,6 +247,10 @@ def find_actual(e, get=fred, cache=None):
     if not got:
         return None
     last, v = got
+    if how == "l2" and last < e["date"]:
+        # 금리 목표(DFEDTARU)는 날마다 값이 있어서 발표 날(미국)에도 옛 금리가 찍혀요.
+        # 새 금리는 다음 날부터라 한국 날짜(= 미국 발표 다음 날) 관측이 나와야 이번 값이에요 (2026-12 4.00% 오류)
+        return None
     base = e.get("base")
     if base:
         if last <= base:
@@ -478,6 +482,10 @@ def step(data, now, ff=None, get=fred, bars_of=intraday, news=None):
                 bars_cache[sym] = None
         return bars_cache[sym]
 
+    for e in events:  # 결과는 먼저 보냈지만 실제 값이 늦게 나온 건 하루 안에 앱에만 채워요
+        if (e.get("post") and e.get("post") != "skip" and not e.get("actual") and e["title"] in FRED_OF
+                and now - dt.datetime.fromisoformat(e["at"]) < dt.timedelta(days=1)):
+            e["actual"] = find_actual(e, get, cache)
     for g in groups_of(due):
         late = now - dt.datetime.fromisoformat(g[0]["at"])
         if late > dt.timedelta(days=1):  # 너무 지난 건 조용히 끝 표시만
