@@ -118,7 +118,8 @@ def upcoming(events, calendar, today, days=EVENT_DAYS):
     start = today.isoformat()
     big = [dict(date=e["date"], time=(e.get("at") or "")[11:16], flag=e.get("flag") or "", title=e.get("ko") or e.get("title"),
                 forecast=e.get("forecast"))
-           for e in events if e.get("tier1") and start <= e.get("date", "") <= end]
+           for e in events if e.get("tier1") and start <= e.get("date", "") <= end
+           and not e.get("post")]  # 이미 결과가 나온 발표는 '다음 큰 발표'가 아니에요 (저녁 리포트에 새벽 FOMC가 남던 것)
     earn = [dict(date=c["date"], market=c.get("market"), title=c.get("title"), code=c.get("code"), mine=bool(c.get("mine")))
             for c in calendar if c.get("kind") == "earn" and start <= c.get("date", "") <= end
             and (c.get("mine") or (c.get("cap") or 0) >= BIG_CAP.get(c.get("market"), 1e99))]

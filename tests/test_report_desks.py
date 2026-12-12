@@ -118,3 +118,12 @@ def test_fact_text_marks_old_close():
     f = dict(name="코스피", kind="idx", last=4708.5, d1=-0.0331, m1=-0.15, day="2026-11-23")
     assert rd.fact_text(f, "2026-11-24").endswith("· 11-23 종가")
     assert "종가" not in rd.fact_text(f, "2026-11-23")
+
+
+def test_upcoming_skips_events_already_out():
+    import datetime as dt
+    import report_desks as rd
+    ev = [dict(date="2026-12-10", at="2026-12-10T04:00+09:00", tier1=True, ko="FOMC", post="2026-12-10T04:20+09:00"),
+          dict(date="2026-12-11", at="2026-12-11T22:30+09:00", tier1=True, ko="PPI")]
+    big, _ = rd.upcoming(ev, [], dt.date(2026, 12, 10))
+    assert [b["title"] for b in big] == ["PPI"]
