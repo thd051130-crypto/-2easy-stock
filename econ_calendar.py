@@ -56,6 +56,9 @@ FRED_RELEASES = {
 EASTERN = ZoneInfo("America/New_York")
 # MSCI 분기 리뷰 발표일 (미국 날짜, 장 마감 뒤라 한국시간 다음 날 아침). MSCI가 미리 알린 날만 적어요
 MSCI_ANNOUNCE = ("2026-11-11", "2027-02-09")
+# 금통위 다음 해 일정: 한은 홈페이지 표는 올해만 보여서, 한은이 미리 의결한 다음 해 날짜를 적어 둬요
+# (2027년: 2026-10-29 금통위 의결, 해마다 10월쯤 새로 나오면 추가)
+BOK_KNOWN = ("2027-01-14", "2027-02-25", "2027-04-09", "2027-05-27", "2027-07-15", "2027-08-26", "2027-10-15", "2027-11-25")
 # 수능 날은 국장이 1시간 늦게(10시) 열어요. 교육부가 발표한 날만
 SUNEUNG = ("2025-11-13", "2026-11-19")
 US_HOLIDAY_KO = {"New Year's Day": "새해 첫날", "Martin Luther King Jr. Day": "마틴 루서 킹 데이", "Washington's Birthday": "대통령의 날",
@@ -483,6 +486,7 @@ def main():
         bok = sorted(set(got) | {d for d in bok if d[:4] != (got[0][:4] if got else "")}) if got else bok
     except Exception as e:
         print(f"금통위 일정을 못 받았어요 (지난번 날짜를 써요): {e!r}")
+    bok = sorted(set(bok) | set(BOK_KNOWN))
     releases = old.get("releases") or []
     try:
         releases = fetch_fred(today) or releases
