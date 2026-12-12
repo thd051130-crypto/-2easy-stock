@@ -177,6 +177,8 @@ function bindHomeEdit(app) {
   }));
   app.querySelectorAll("[data-he-move]").forEach((b) => b.addEventListener("click", () => {
     const [k, dir] = b.dataset.heMove.split(":");
+    // ▲▼는 목록 안에서 그 줄만 한 칸 옮기고 화면은 그대로예요 (사용자 2026-12-12 "편집 버튼 누르면 화면이 움직여")
+    lastTap = null;
     change((L) => {
       const i = L.order.indexOf(k), j = i + Number(dir);
       if (i < 0 || j < 0 || j >= L.order.length) return;

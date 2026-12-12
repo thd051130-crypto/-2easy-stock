@@ -12,5 +12,5 @@ metadata:
 - 새 더 보기 줄을 homeMoreRows에 넣을 땐 HOME_ITEMS에도 [키, 아이콘, 이름] 추가해야 편집에 나와요(안 넣으면 홈에 안 보임).
 - 한 칸 = 한 줄(아이콘·이름 · 홈|더보기|숨김 · ▲▼), 사용자 "작고 콤팩트하게, 한 기능을 한 줄로"(11-22).
 - 백업 파일(asset.js BK_KEYS/BK_JSON)에 home_layout 들어감, 사용자가 "폰 저장 + 백업 파일" 고름(11-22). 옛 파일(설정 없음)은 지금 설정 그대로.
-- 버튼 점검: more:edit 추가, ▲▼는 줄을 따라가서 허용 목록에 넣음.
+- ▲▼: 화면(스크롤)은 그대로, 줄만 한 칸 이동(핸들러에서 lastTap=null). 사용자 12-12 "편집 버튼 누르면 화면이 움직여" → 줄 따라가기 없앰. 버튼 점검 허용 목록에 있음.
 - 미리보기 /mnt/project-files/home-edit-preview/. 검수 통과 전 PR 금지 → [[review-before-pr]]. 관련 [[home-cleanup-pr64]], [[ui-no-jump-rule]].
