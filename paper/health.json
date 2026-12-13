@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-06T10:00+09:00",
+ "checked": "2026-12-13T10:00+09:00",
  "ok": false,
  "workflows": [
   {
    "workflow": "daily",
    "label": "매일 시세·오늘의 리포트",
-   "success": 19,
+   "success": 20,
    "failure": 0,
    "expected": 10,
    "github_skipped": 0,
@@ -16,16 +16,16 @@
    "workflow": "telegram-bot",
    "label": "텔레그램 봇",
    "success": 686,
-   "failure": 1,
+   "failure": 0,
    "expected": null,
    "github_skipped": 0,
-   "ok": false,
-   "last_failure": "2026-11-29T18:05:24Z"
+   "ok": true,
+   "last_failure": null
   },
   {
    "workflow": "pages",
    "label": "대시보드 배포",
-   "success": 106,
+   "success": 119,
    "failure": 0,
    "expected": null,
    "github_skipped": 0,
@@ -65,7 +65,7 @@
   {
    "workflow": "world",
    "label": "세계 지수·환율",
-   "success": 19,
+   "success": 20,
    "failure": 0,
    "expected": 5,
    "github_skipped": 0,
@@ -75,7 +75,7 @@
   {
    "workflow": "all-stocks",
    "label": "전 종목 차트",
-   "success": 19,
+   "success": 20,
    "failure": 0,
    "expected": 10,
    "github_skipped": 0,
@@ -95,12 +95,12 @@
   {
    "workflow": "news",
    "label": "장중 뉴스",
-   "success": 343,
-   "failure": 5,
+   "success": 337,
+   "failure": 11,
    "expected": null,
    "github_skipped": 0,
    "ok": false,
-   "last_failure": "2026-12-03T18:45:24Z"
+   "last_failure": "2026-12-11T17:15:24Z"
   },
   {
    "workflow": "keys",
