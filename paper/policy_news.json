@@ -1,26 +1,26 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "items": {
   "us-fed": [
    {
-    "title": "미국 연준(Fed), 1월 금리 인상 가능성 80.4%…10년물 국채금리 4.91%까지 상승",
-    "source": "제민일보",
-    "date": "2026-12-17",
-    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9NV05PdXRrSUpfYVNmbmUycmpCZWhfWXBBM25KdHdTR0k0ay1OekpPRHdIZjliakhLT1Zzb0VhSEVzSENFZHNsM1lsTXl5b1FoM05nY2dwZ0dFTEM2NGZUeUdQZjRUSEE?oc=5"
+    "title": "[2027년 美 통화정책·금리·달러] 모든 건 연준에 달렸다",
+    "source": "연합인포맥스",
+    "date": "2026-12-14",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1YVGU4UjJMY1ZFMmdfb2hPeHF2aXZFUHFRMzZfWHphb3NoVkZHSkhoY0FPZ2R2dkNUT1FaQnJkNUl4bjhJSXU2dU91ZUlEeGRic21NVVNVdzRMaUhQdXFNTlBiZlNqclpucW5BcWF0Nl8?oc=5"
    },
    {
-    "title": "Goldman Sachs shifts Fed rate hike forecast to January after Williams' remarks",
-    "source": "Reuters",
-    "date": "2026-12-16",
-    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeURPNUxiNVk5YlRyY3BjWFc1eXdCektHcERlOXZpUnhxa3piWm00VFRjcHZEd09JRXNUdkhNdUdtWXlQTk5VZWtZUmt2WlFrS2hKY3dVMTR0XzB0OVc5ZnRJaU1na2twSnVWZGg1VXNSN2RwclotQldmWEhkLWUwZUFhLUNZeGV3SHZxRm5qbDdwNy12YXhUX2d2Sy1wd2ZwSmw3eG1NMkFSOExNYlA1a1RXajZUaVlmZ3lZ?oc=5"
+    "title": "Federal Reserve raises rates again, with 2 more hikes expected in 2027",
+    "source": "ABC News - Breaking News, Latest News and Videos",
+    "date": "2026-12-20",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOemRqUWpIMHhHVjNBVVJ0QVViRm5qWEJKWnBCWDZGNWdNRGhHVnQ2Snp2T2hpS3ZTLWoyVS03eUNjZGM2YnV6V05lcm1icm5RZ1ZnT2hBUXVkU0tDZ1VYTVYxekFzV1N1LXZ3MU5GZnBwbU5pdnVqcVhUVXUxS1ZucjlxVFpkLXpJSzktei1Ha1pZUF9PN0prc19IOWJGVmt4QnJuU1NlY0NyOXNtQWZCSlVnNTjSAboBQVVfeXFMTmlqX2NPWnU3TlNWOUU0MlkzR2FmUzZ4eGo2VDFJSXljSnRvTFhlSnJQUUl4aVdEdjM1NEtyclVFa1dCZS1YTXFGcTNpWDZnYmFjRl9wc3Y5bU1fejNPcGpIZGhudDhTY3RGRlBEdU1ZcWRYeWh3Q2toUUNCQ0ZrM2FLRjJWcFl0a0FOUUJyN1hWM2pTcGFNUEQ5b0hXLXNFcHNUdF9LZHFuTnNqYk5NOGJoTWpmY050Tlln?oc=5"
    }
   ],
   "kr-rate": [
    {
-    "title": "은행 예대금리차 0.9%p ‘4년 만에 최저’…기준금리 올라도 대출금리 왜 내리나",
-    "source": "한겨레",
-    "date": "2026-12-16",
-    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBpa01qV1FMVmMtc1FPSVBqYjhWek5PejUxMXpXSEFNd0VrNEVRRWNmLTE5ZVdXTUlWN2U5VHdhR1RZbzgxek5MZUVqcGVFbGNQcFEtNEJJNHVwS1pQSGl3bUJodGNuOW8?oc=5"
+    "title": "한은 내년 기준금리 가늠자 공개…'긴축'으로 시작할까?",
+    "source": "비즈워치",
+    "date": "2026-12-20",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBkQm9lWjZSbTZsQld4SFhhTXRQTXhsejBYMThVZEc3Qk5YWkdUUE00ajlJeVFQRnhJeGlmNHYxcE0wV0hlWFAtNWtyT0JvSVZLallPNFZrdEdoN1B2UFREUGdSR0s2bGFyN0tr?oc=5"
    },
    {
     "title": "기준금리 인상에도 은행주 약세…\"경제성장에 대한 우려 과도\"(종합)",
@@ -45,10 +45,10 @@
   ],
   "world-oil": [
    {
-    "title": "국제유가, 폭락 뒤 안정세…공급과잉 우려가 호르무즈 눌러",
+    "title": "국제유가, 중동 긴장에도 공급과잉 전망에 강보합…WTI 0.4%↑",
     "source": "연합뉴스",
     "date": "2026-12-14",
-    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1rOVFuRjYwS0FSaDJjZUpWY01rWm51MF8zSUpJeXJxTm9OekpsUllqLV9oTXRFM2xGVl9Zdk9NU0tYUEo4MGpaMFlUWERSYVZWdXAyT3VGZm9WWkxvSHk1WdIBYEFVX3lxTE1rOVFuRjYwS0FSaDJjZUpWY01rWm51MF8zSUpJeXJxTm9OekpsUllqLV9oTXRFM2xGVl9Zdk9NU0tYUEo4MGpaMFlUWERSYVZWdXAyT3VGZm9WWkxvSHk1WQ?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBpWE1QWXhPWlg2QkMwdVhzaklLN2ZIRDBHN20wSndYX24wbWlrb2pqNEU4M1d6RDFBTFdpZ1FzWXp1R1k1WTJZQXVvYUtycUJITlZCb3lXTDFlb3fSAWBBVV95cUxQLUowbDgxdjVNZGJyMDl4bXY3ZVVORUJtbEF6cDlaNEVVRVpwMXJkQjhGaFdXa3M3VEhzZk9vOG5RakhQYWtzdEhLU3Qtb0l2MkVDYzgwQnJIaTBOTEZSZWY?oc=5"
    },
    {
     "title": "Oil edges higher from 4-month lows on worries about Middle East supply",
@@ -73,16 +73,16 @@
   ],
   "kr-budget-ai": [
    {
+    "title": "과기정통부 2027년 예산, 최상위급 AI 모델 확보에 집중… 피지컬AI는 메가프로젝트로 편입",
+    "source": "FA저널",
+    "date": "2026-12-18",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBybzdPWVpocTlzTTNPakxGN20taEx2YmtXM3I4cy1hTC1iS2JNYmlYU0VVbDB1cU9faGMySDBrMF9ma1lpTVhFMXpYek1BRmxPZEp6Rk9NM284aWFaLWd6a1lpZXN5NHlyNERN?oc=5"
+   },
+   {
     "title": "2027 국방예산 72조 6559억 원 확정 - 전체 | 카드/한컷",
     "source": "대한민국 정책브리핑",
     "date": "2026-12-15",
     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOFJ1SzRQNjFkRHRBNUtMMHg3LTRrZE1va2pNQzhRVGxDRGp6cDdqSzJnSG93aHNLdS1LVWQxdTNSMkw4bjZGT3FpWU1XRHVoZFZCNnBzbU42ZGtzd01Kb1U5a1FqbkxPMm16NUFNMi10ekxGc2U3UmpLOGlGWU1WLXZ3SFZQcnVhZFVz?oc=5"
-   },
-   {
-    "title": "[칼럼] 피지컬 AI 예산 3조 원 시대, 진짜 병목은 공장 안에 있다",
-    "source": "헬로티",
-    "date": "2026-12-18",
-    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBDMlJUR1dnTDBFOVVDd0ZtdVBtSXdBMU95bHhOdTNNb0xReHRUYVJ6NGxMVjRYVWNUVHNZQWpvbzg3c0ZNY0lKNnhDNklrN2xxdGtfZXNkLWh6bS1QS0l3?oc=5"
    }
   ],
   "kr-buyback": [
@@ -143,16 +143,16 @@
   ],
   "kr-dividend-tax": [
    {
-    "title": "[금융풀이] 고배당기업 분리과세 요건…키움증권 1만8000원 배당으로 계산",
-    "source": "뉴스저널리즘",
-    "date": "2026-12-17",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5haXY0ZEFGZWw0eTRPVlpoeXZHQXlSeHBvZVBUZUE4amxiOUtvV2RWN3dGbWdaVWtPUFFNdXQ1bjR5WjNTbjJ0Vmx1VXMxT0RtMFZNdlR4VF9OeUU5cjhKSkVUdHVtTHNNb0tj?oc=5"
-   },
-   {
     "title": "자본시장대전환위·재경부, 주가 누르기 방지·배당소득 분리과세 논의",
     "source": "전자신문",
     "date": "2026-12-15",
     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9TbzhIOEIyeFJzNUZMWFhRYVU4aW0zejBpeGhBNnAwaEJVSndaX0dSVW5kUTlXUnQxTFJPZkRxbUVBYXpDUkpSZWljYzdzdw?oc=5"
+   },
+   {
+    "title": "자본시장 대전환위, 재경부와 ‘주가 누르기’ 방지ㆍ배당소득 분리과세 논의",
+    "source": "이투데이",
+    "date": "2026-12-15",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4zMnV5eXJQeE90WUZYVXhLbW9nSUQ0RHBTYzhjc1o3MTBNcnlac2FlR3FvMnpjVlBiX3VlTWtZT25jMWVlMzN4OW9RWTNDbjdOcGsyRg?oc=5"
    }
   ],
   "kr-budget-future": [],
@@ -166,7 +166,7 @@
    {
     "title": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount",
     "source": "Reuters",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcUZ2RDNfcXZPbkpRem55UzRlSEpneTh0T3JTem02dnRpcXJRMmllY2FlZGc4RG9yeWhzenFocERYdUc5X1h0ZnhaU0hsay1lUFV0UHcxYnhLWFdWMWZBUWd2ZjNTQ09vcXRITVVVYm9pWGMzZW5kNDQzZXpYcmpzM3Q5RlhJTS1FU2NhVU5uTmFmQjFDVjBTWW0yMk5fUzQ?oc=5"
    }
   ]
