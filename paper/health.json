@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13T10:00+09:00",
+ "checked": "2026-12-20T10:00+09:00",
  "ok": false,
  "workflows": [
   {
@@ -15,7 +15,7 @@
   {
    "workflow": "telegram-bot",
    "label": "텔레그램 봇",
-   "success": 686,
+   "success": 693,
    "failure": 0,
    "expected": null,
    "github_skipped": 0,
@@ -25,7 +25,7 @@
   {
    "workflow": "pages",
    "label": "대시보드 배포",
-   "success": 119,
+   "success": 112,
    "failure": 0,
    "expected": null,
    "github_skipped": 0,
@@ -55,7 +55,7 @@
   {
    "workflow": "macro",
    "label": "경기 리포트",
-   "success": 14,
+   "success": 15,
    "failure": 0,
    "expected": 5,
    "github_skipped": 0,
@@ -85,7 +85,7 @@
   {
    "workflow": "disclosures",
    "label": "공시 알림",
-   "success": 71,
+   "success": 72,
    "failure": 0,
    "expected": null,
    "github_skipped": 0,
@@ -95,12 +95,12 @@
   {
    "workflow": "news",
    "label": "장중 뉴스",
-   "success": 337,
-   "failure": 11,
+   "success": 351,
+   "failure": 7,
    "expected": null,
    "github_skipped": 0,
    "ok": false,
-   "last_failure": "2026-12-11T17:15:24Z"
+   "last_failure": "2026-12-19T06:45:24Z"
   },
   {
    "workflow": "keys",
