@@ -1,12 +1,12 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "items": {
   "us-fed": [
    {
-    "title": "美연준 추가 금리 인상 움직임에 금값 2주 연속 하락 앞둬",
-    "source": "더구루",
-    "date": "2026-12-21",
-    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5uS0p1dllUdE9KTjhrV2FYd2YxdHMzamF5MVdoTC1pYThUeG5FNW82QnJVWEVXUUFJVjF3S2Q5SlA3aW5uRllRQlNJMkdoLU1MZ3lraTZLbVd5OGtsZkY4el9KYw?oc=5"
+    "title": "글로벌 재긴축…미국 이어 유로존·일본도 금리인상",
+    "source": "연합뉴스",
+    "date": "2026-12-18",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZMndpVWZVblAzTlA3d002NU1YZDZJQUhpZ2JDTnNiZUZVWC03LVFPekFoa0lWTl8yTVc2Y2tCOXVDcnByLXdmSFBvbjBZNzVxeGNDekM1UVE5dWPSAWBBVV95cUxOcXUyamNUUHVneDliS1EwUUFtcVJRdDQydkRsSzVTN3BUZ2p6bzhzZHpwTV9XeC01X19id0pFZFZsWXpRN2pCNzMzOGJVV00zcHZYZ2ZTMHhicUJjVTBLc1M?oc=5"
    },
    {
     "title": "Goldman Sachs shifts Fed rate hike forecast to January after Williams' remarks",
@@ -17,47 +17,34 @@
   ],
   "kr-rate": [
    {
-    "title": "한은 내년 기준금리 가늠자 공개…'긴축'으로 시작할까?",
-    "source": "비즈워치",
-    "date": "2026-12-20",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBkQm9lWjZSbTZsQld4SFhhTXRQTXhsejBYMThVZEc3Qk5YWkdUUE00ajlJeVFQRnhJeGlmNHYxcE0wV0hlWFAtNWtyT0JvSVZLallPNFZrdEdoN1B2UFREUGdSR0s2bGFyN0tr?oc=5"
-   },
-   {
-    "title": "내년 경제 성장률 4% 넘는다는데 나는 왜 체감이 안 될까?",
-    "source": "네이버페이 머니스토리",
-    "date": "2026-12-15",
-    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9xZlgtZklmV3ZrZ1FLY2R1TndYVnNiN1JPTTBYeUNuMkpReFdQbXdLc1I5LUthZmlvYnNwbXN0MDFnbFhoRWh5bUw4RVRFNERRQlE?oc=5"
-   }
-  ],
-  "kr-us-deal": [
-   {
-    "title": "마러라고에서 쓰는 '마스가 2라운드'…관세협상 카드서 성장동력으로",
-    "source": "연합인포맥스",
+    "title": "[매경이코노미스트] 호미질의 결실은 누구 몫인가",
+    "source": "매일경제",
     "date": "2026-12-16",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE03VDV3SWRiWlBCTUlLS2JzTlpZWXY5dGtwSmZZWG9PTndpR3NGSzVfQTc5UDkyYmltYmF6WEhYYkVXRTVNWGE2TEJRX3g2RGl6WEs1eEk0VVdhTWgwdEZKblotcTZHYVdGTEwyVzhpYlI?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1LVTA2WDlQb096RHc1VnVLUkIyQWhYNHVxdHlZLVEzQjNRNU1EVHpub3dVcEpFNWJ4QzN6QWpfblJFd0dyQzBTQjlPWHBXV2N5SzRhY1A2d2paajg?oc=5"
    },
    {
-    "title": "마러라고 李-트럼프 회담…‘핵잠-마스가’ 언급 나올까",
-    "source": "동아일보",
-    "date": "2026-12-18",
-    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9qMmttM2pFNG1xcVRwdi02ekRncjk2dExrd2tDV0MwNFdEU3JxWGUzT2lHY1dLQWRVVlNtQTRWeURTYjZLQnNsay13TFB1NDZGNzRiOTQtdnQ0V2NCY181TTRSM1ZhcVQydjlXYlNaaVJEZ0HSAWZBVV95cUxNZkNLXy1sT3lyMXJYeENDTDI4UUZxY3F0VmxaSU1zaVRYN0p0Q0JPTlhkMUkxemF4UFBWdHBpaUlTRHVfeXJ4RG92QVFzMktucThXUDdTcmZOZ2U1X0VURTBFZ2lvZ3c?oc=5"
+    "title": "은행 예대금리차 0.9%p ‘4년 만에 최저’…기준금리 올라도 대출금리 왜 내리나",
+    "source": "한겨레",
+    "date": "2026-12-16",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBpa01qV1FMVmMtc1FPSVBqYjhWek5PejUxMXpXSEFNd0VrNEVRRWNmLTE5ZVdXTUlWN2U5VHdhR1RZbzgxek5MZUVqcGVFbGNQcFEtNEJJNHVwS1pQSGl3bUJodGNuOW8?oc=5"
    }
   ],
+  "kr-us-deal": [],
   "world-oil": [
    {
-    "title": "iM증권 \"국제유가, 내년 큰 폭 하락 가능성…물가 안정 기여\"",
-    "source": "연합뉴스",
-    "date": "2026-12-14",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1aUlKQzMyYWNWaWpMSXB4QV9fMXdDdUVPTjNTTEZHaVBFSzRzVEZOZFFrVjgyS0VwTXRTSVQ4T1JpUEctclhsdG1QeUtTU0lfNmtNbHNKS2hYa2fSAWBBVV95cUxOMnRQYXRfcTV3TXp0RkU2M0lwbG9HeGhMVXM5aXg5c0JDN2lBVk9TaG9XZHdhVjdmdEpUNmRTSDNBelRsRDZYX1R1SnpXaXh3bms2MWt2alVvWlh6WmZoZmk?oc=5"
-   },
-   {
-    "title": "Oil settles higher as Middle East attacks outweigh concerns about oversupply",
-    "source": "Reuters",
-    "date": "2026-12-21",
-    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5"
+    "title": "\"원유 공급 과잉에도 재고 부족…유가 하락 압력 제한적\"",
+    "source": "뉴스투데이",
+    "date": "2026-12-17",
+    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1jbVRhY3RGemw5ZV9XNmFfMDJhWkJlS051bVpoeFkxQjZ5anBlb0pHWG5aT1N2bHJPZUlmOGZXcldHbUxtc28wWGs4ckZwSWk5X0VXRm9jYVViZHJWalE?oc=5"
    }
   ],
   "world-us-china": [
+   {
+    "title": "트럼프, 미중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
+    "source": "연합뉴스",
+    "date": "2026-12-17",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5vczJsb3hDd214ZWc4akFsWFFxVFRQaHpodzJnZGE0N29RTl9kOXZjTm5QaUZ0cE81OV9nQUFFVURYRDZhQ3FpREhrSWstazd4dzNIWUx4Wi1WLXfSAWBBVV95cUxPSGpsQlRteHZuRHBOVFNIX0dfU0lQSUgzc0tXR1cxVDZxUkxGd2NBUUk0ZmlEWHU3TE1VRkx3YS14WllwVVROUzVYM21SZnAxYkpuUDZyNUlaNUNyRmlSWTA?oc=5"
+   },
    {
     "title": "Trump and Xi dine tonight. Trade truce, rare earth exports, and chip regulations may not be on the menu.",
     "source": "Yahoo Finance",
@@ -73,10 +60,10 @@
     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBybzdPWVpocTlzTTNPakxGN20taEx2YmtXM3I4cy1hTC1iS2JNYmlYU0VVbDB1cU9faGMySDBrMF9ma1lpTVhFMXpYek1BRmxPZEp6Rk9NM284aWFaLWd6a1lpZXN5NHlyNERN?oc=5"
    },
    {
-    "title": "더 강한 국방, 더 안전한 대한민국을 만들기 위한 2027년 국방예산",
-    "source": "대한민국 정책브리핑",
-    "date": "2026-12-16",
-    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdXdnRlc3LUVoc2FEMjZTdkM3Z3lfWDZTa0RkNXl6dWd1RU5fdjVPV0VCUTVXcXk5cnBTVEtEMWVyZ3JobUM5TGhFMjVvemljR3hob1oxdHpkb1FacEJyZERnRGgzTnNnOExpNk93UUl1S0N0MUVUNUhLdVRBRTBlZm5ucldqa3VTVll2dGF6Z1czbE5YY1dEWU9ZQUtMUFVMSkE?oc=5"
+    "title": "2027년 정부 제조AI 예산, 세 부처 역할 분담 체계로 편성… 미래대응기금이 증액 견인",
+    "source": "인더스트리뉴스",
+    "date": "2026-12-22",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5hd3Ziemg1dGE0ZTUyaENITFJPZEdkM0x1cTB2YkdLNi1ZMFM5bENjTGxzdmtCbDRlVGJCdWJidUNaUlVIdUZrNWJXYVZXX05ZemNzNHEwcC1LNnQ1VGJSdTVxak14NE5jQnc2QlJneHk4QQ?oc=5"
    }
   ],
   "kr-buyback": [
@@ -137,16 +124,16 @@
   ],
   "kr-dividend-tax": [
    {
-    "title": "자본시장대전환위·재경부, 주가 누르기 방지·배당소득 분리과세 논의",
-    "source": "전자신문",
-    "date": "2026-12-15",
-    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9TbzhIOEIyeFJzNUZMWFhRYVU4aW0zejBpeGhBNnAwaEJVSndaX0dSVW5kUTlXUnQxTFJPZkRxbUVBYXpDUkpSZWljYzdzdw?oc=5"
+    "title": "장기투자 배당소득 분리과세 확대하나",
+    "source": "한국경제",
+    "date": "2026-12-21",
+    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB6Rm8wa1VMY202SW9oeHF6Vy16OEJ6TkVVVXZtRmdUZ2xWT1F4MFJNamZoLU1ULTUyS2JCekx0dFJORS1vblBteWlsQmpGQjNiUnJ4UlpkWHlTZw?oc=5"
    },
    {
-    "title": "“은행 예금보다 쏠쏠하네”…연말 예상 배당수익률 7% 넘는 종목은",
-    "source": "매일경제 마켓",
-    "date": "2026-12-15",
-    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5SYUQ2ZzVmNmYyTG01NWhkLTNDMFZRb29pdjRsNlA3a012T3d3MHVPY2lUdDIxNnpna0NmMkhIWndtclZJeEliQkRzaFptRXhwWFE?oc=5"
+    "title": "[강동형 칼럼] 배당소득 분리과세, 신청하면 오히려 손해 볼 수도",
+    "source": "파이낸셜리뷰",
+    "date": "2026-12-22",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43V3RkMzVpekYzUUE3aVl6MGcwbEloUGtEbWEtV3dJa0ZHNXhQVlpxbzFKLXpkVmlrVjZVQTd1ajdzZEtiTmRCX01mTGZ1LWlQUlNDLW1PLW43UzI5NGRUWlF1QTlBZ2owZFMyWmd4ZHhkd1hqaEE?oc=5"
    }
   ],
   "kr-budget-future": [],
