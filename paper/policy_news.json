@@ -1,63 +1,82 @@
 {
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "items": {
   "us-fed": [
    {
-    "title": "글로벌 재긴축…미국 이어 유로존·일본도 금리인상",
-    "source": "연합뉴스",
-    "date": "2026-12-18",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZMndpVWZVblAzTlA3d002NU1YZDZJQUhpZ2JDTnNiZUZVWC03LVFPekFoa0lWTl8yTVc2Y2tCOXVDcnByLXdmSFBvbjBZNzVxeGNDekM1UVE5dWPSAWBBVV95cUxOcXUyamNUUHVneDliS1EwUUFtcVJRdDQydkRsSzVTN3BUZ2p6bzhzZHpwTV9XeC01X19id0pFZFZsWXpRN2pCNzMzOGJVV00zcHZYZ2ZTMHhicUJjVTBLc1M?oc=5"
+    "title": "미국 연준(Fed), 1월 금리 인상 가능성 80.4%…10년물 국채금리 4.91%까지 상승",
+    "source": "제민일보",
+    "date": "2026-12-17",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9NV05PdXRrSUpfYVNmbmUycmpCZWhfWXBBM25KdHdTR0k0ay1OekpPRHdIZjliakhLT1Zzb0VhSEVzSENFZHNsM1lsTXl5b1FoM05nY2dwZ0dFTEM2NGZUeUdQZjRUSEE?oc=5"
    },
    {
-    "title": "Goldman Sachs shifts Fed rate hike forecast to January after Williams' remarks",
-    "source": "Reuters",
-    "date": "2026-12-16",
-    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeURPNUxiNVk5YlRyY3BjWFc1eXdCektHcERlOXZpUnhxa3piWm00VFRjcHZEd09JRXNUdkhNdUdtWXlQTk5VZWtZUmt2WlFrS2hKY3dVMTR0XzB0OVc5ZnRJaU1na2twSnVWZGg1VXNSN2RwclotQldmWEhkLWUwZUFhLUNZeGV3SHZxRm5qbDdwNy12YXhUX2d2Sy1wd2ZwSmw3eG1NMkFSOExNYlA1a1RXajZUaVlmZ3lZ?oc=5"
+    "title": "Interest Rate Hikes, Cuts, or a Pause? What to Expect from the US Fed in 2027",
+    "source": "Morningstar",
+    "date": "2026-12-21",
+    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVVRRR1BuMkZETXh5Zk83Qk14VzFHdmFzT001QWNhTHRsUVJ1cV9Ia2ZER1Q4WG9QQTNvX2g5RnZNZGFfcnkzTk95MWtQNGE1dTBmaVFaLTNYVVpMTFV4dnpxejZuS3dBeXd6a21sclkyMW9UR2ZnaGRDeU1SYm1zdV82Qk1wYUMxYlJ1clh0RzBfbmxrQlVqSGdHVWVWcHM0NXpqRQ?oc=5"
    }
   ],
   "kr-rate": [
    {
-    "title": "[매경이코노미스트] 호미질의 결실은 누구 몫인가",
+    "title": "한은 “금리 0.75%p 인상하면 2년 뒤 서울 아파트값 11.3% 하락 효과”",
     "source": "매일경제",
-    "date": "2026-12-16",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1LVTA2WDlQb096RHc1VnVLUkIyQWhYNHVxdHlZLVEzQjNRNU1EVHpub3dVcEpFNWJ4QzN6QWpfblJFd0dyQzBTQjlPWHBXV2N5SzRhY1A2d2paajg?oc=5"
+    "date": "2026-12-23",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBiMWFpZmN2NGJZcFNTVXVad1ZFT0loeWNyQk9VM3JiNExYQ2d3LTdRNV9OLTBnWEpWemMwX0Zrd3V1THRBczluNkpUZ3dCQzlJdWUxNA?oc=5"
    },
    {
-    "title": "은행 예대금리차 0.9%p ‘4년 만에 최저’…기준금리 올라도 대출금리 왜 내리나",
-    "source": "한겨레",
-    "date": "2026-12-16",
-    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBpa01qV1FMVmMtc1FPSVBqYjhWek5PejUxMXpXSEFNd0VrNEVRRWNmLTE5ZVdXTUlWN2U5VHdhR1RZbzgxek5MZUVqcGVFbGNQcFEtNEJJNHVwS1pQSGl3bUJodGNuOW8?oc=5"
+    "title": "한은 \"금리 0.75%p 올리면 서울 아파트값 11.3% 하락 효과\"",
+    "source": "MBC 뉴스",
+    "date": "2026-12-23",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhVEdTYUo2VkxTcXM5N21sQWhrTGptYUYwODRTVFNSWWpHdWpCSjdaOEY4aXNMb3Z4VEg3YlZVbWh4bFk1TVFHVGtDTDdYamJxbFZ2VFVnODFXa05aemJ2QWUwUkpHZFNQaVZURkJrVDBDMlI3QnfSAXZBVV95cUxNN1RVNU0weUplbzFDQnFaWkFKMTNfRDZ4UkFQYVFTc1VDYUYta0FxVURibEQ0ZUNUcXJ4Sml1cmp1MUVZa25fb0pLTVRvOEEwX2t3OW5PR0ZQbHk3bXc4MzFfcnhzNW5Fa1I0SFNTVFRKcWx4SC1n?oc=5"
    }
   ],
-  "kr-us-deal": [],
+  "kr-us-deal": [
+   {
+    "title": "한미, ‘핵잠-마스가’ 구체화 주목… “트럼프 확실한 답변이 관건”",
+    "source": "동아일보",
+    "date": "2026-12-18",
+    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9YMndiUjhfZDBCTkNDc3Bzdm9fQ1kxdXB1OHM1VVludTNvNkFRblBiSUd5MXZTTGJPQzd3Wldya2VqbEh0b3RERUpQWThmb2N3M2N2MEoyT0tORmt6VDJRVFU2dkxkN2pDamNzR1U1RW94RTROZjE00gFmQVVfeXFMTlN1ZFR4QTh5MFNlM3dHczJfX2JpMFVZMnpvWTdlLUd5c0NpZ0tJRHBpWHVCRURGdXBqZDJKbEtSRnVUV3hIeEhXSjJqNjU2bktZa2RILTFpZElCVXB6MjlfWkNQODNn?oc=5"
+   },
+   {
+    "title": "대미 투자는 속도, 안보 협상은 이제부터…마러라고의 과제",
+    "source": "KB Think",
+    "date": "2026-12-18",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5BQlRsSEotWnVSR1lvV0JqckNaZVBsRGlDSlhIZzBUU21Zd05kMlIyOVJTMGNCN0U3UEExLUZJTDk5a3B0UFpaVnpUSlJKR1RTMnRpNW01RFFla0V6N0pPMmVTSHhTMWFvcFp5QXFFZDVMQQ?oc=5"
+   }
+  ],
   "world-oil": [
    {
     "title": "\"원유 공급 과잉에도 재고 부족…유가 하락 압력 제한적\"",
     "source": "뉴스투데이",
     "date": "2026-12-17",
     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1jbVRhY3RGemw5ZV9XNmFfMDJhWkJlS051bVpoeFkxQjZ5anBlb0pHWG5aT1N2bHJPZUlmOGZXcldHbUxtc28wWGs4ckZwSWk5X0VXRm9jYVViZHJWalE?oc=5"
+   },
+   {
+    "title": "OPEC Loses Its Grip on Oil Markets After Iran War",
+    "source": "Crude Oil Prices Today | OilPrice.com",
+    "date": "2026-12-22",
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVmViWC1XejhHOUlNWEMxQl92MW5rcmd1aEp5b3VBZFlmcFVnM1locjBhb3QzQjVYNTFzb2Y5SERwbGcxZTJTcW4zcy1RbzNMeWFtNHdCQTg1VEdvYThSaE5lV3lKY0NzbVdhQmxEUVdjNWpJTU9yLXFVYnJ2cTFETFZSZU5IY19RaUlmdUdkdXVTQWhYVTdJ0gGcAUFVX3lxTFBuUHF0ZkhEUEtQTHdPblZKblRXV0NIMzQ3eE41QWNyT2d5Z1dYWE83M3FmRkRBVkZBdmR6cDY0cTR5TjN2cnJfRUxncHlicjZDMDJKUTc5eVR4emNTX0FUS1JUeUZQbFJfN1JaYll1QnVxNDNTcE45bWFWOURMMnM2cVhFaVhFdy03OFBBVmpRX0Q1cmlpcVRONXRuOQ?oc=5"
    }
   ],
   "world-us-china": [
    {
-    "title": "트럼프, 미중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
-    "source": "연합뉴스",
-    "date": "2026-12-17",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5vczJsb3hDd214ZWc4akFsWFFxVFRQaHpodzJnZGE0N29RTl9kOXZjTm5QaUZ0cE81OV9nQUFFVURYRDZhQ3FpREhrSWstazd4dzNIWUx4Wi1WLXfSAWBBVV95cUxPSGpsQlRteHZuRHBOVFNIX0dfU0lQSUgzc0tXR1cxVDZxUkxGd2NBUUk0ZmlEWHU3TE1VRkx3YS14WllwVVROUzVYM21SZnAxYkpuUDZyNUlaNUNyRmlSWTA?oc=5"
+    "title": "미중 무역 휴전 6개월 연장…관세·희토류 통제 유예 이어간다",
+    "source": "디지털데일리",
+    "date": "2026-12-23",
+    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5GS2xKcE1QWDZ0N1o0S2NvTzdKSmdqbk42OEhEMEtmTHpLcThiNWswVHlMLUpoMlI5TU1WeFB0YVlCR1JzSEoxajNEd2d1OW5BTk5obVBoNGpEdDJwbjk2dVNwY3A?oc=5"
    },
    {
-    "title": "Trump and Xi dine tonight. Trade truce, rare earth exports, and chip regulations may not be on the menu.",
-    "source": "Yahoo Finance",
-    "date": "2026-12-15",
-    "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPLUdMTVdQM3J5LVFMZnF0TXVvNUF1U3B1Njc4VWdaeEZoc3pOVWdSak8zZDBKcHpyQjJOZmdoR212a3BwcldWb1lOeFBlNmxmVy1WdER2aXN3aVBMY3p4V2xESEppelQyLTdETFNjd0pBMXBkQWNDcjdzTkNaaWI1dGJqcW1ya1BjOWpjVzdUYUxra3NLSTdFc21XWG5nWXlhSHdGQmg2Vko5aTVvTDZyM3A4OGRYQU51RWJELWZGVnFBTWgyelhNalNGR0VHUHowbnJraWhXejNkTnJsRWh0ejRMcHZNcndyZnJXY3FB?oc=5"
+    "title": "Beijing says US, China to extend trade truce as chip, rare earth disputes linger",
+    "source": "South China Morning Post",
+    "date": "2026-12-17",
+    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZGV1RG1WS3EzalZZMVZtTHFvaVZucXZ1eHNkdUZVUjJvb3pxUE84V1J1V1FuYTZXcDJMLUdlSW95LWpBRlhmZXBoSzFpaUtLV0dYN3dkQWxHTnhtUnF6ZnZzQUZvRTZTdGtjRzJ5UTYzWXNVRllMY3lNN3FScm5xam1iZDRTaDhXSmdHR3gxNUFFMFJIMnZDNE1RMjN0aUZHOWI5WG82MXdUNzZHLUZHQlVPcldqZ9IBtgFBVV95cUxPd0xkZVBNTS1MbkdCXzhfbVRTdmZVSW90VFBLejV5bHlWbk1oaGZiWmFNRTFNdmdNeVVQdEF4c3VpaHVfbTVFR2w2SzZKNVRDcklldFp1alI3TDNUQkxzSDZvN3hGbUJEa0JUNE4tcnpmNDlLUjRiNUVsWVViMzEyUnA1QkVpbTc0czlpa0gzeS0td0t1eFAyWjZCY1lQRGV3QlRpY2x6T3RCNkdDOVBlS216R2oxUQ?oc=5"
    }
   ],
   "kr-budget-ai": [
    {
-    "title": "과기정통부 2027년 예산, 최상위급 AI 모델 확보에 집중… 피지컬AI는 메가프로젝트로 편입",
-    "source": "FA저널",
-    "date": "2026-12-18",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBybzdPWVpocTlzTTNPakxGN20taEx2YmtXM3I4cy1hTC1iS2JNYmlYU0VVbDB1cU9faGMySDBrMF9ma1lpTVhFMXpYek1BRmxPZEp6Rk9NM284aWFaLWd6a1lpZXN5NHlyNERN?oc=5"
+    "title": "日 2027년도 예산안, 사상 최대 '151조7000억엔'...신규 국채 39조5000억엔",
+    "source": "뉴스핌",
+    "date": "2026-12-23",
+    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5DeDFseTk4QUg3N3Q1SW5MTk5SZm51aHFva2dZZGUzYUpQcDQ0bnNSWkJ1WEFneGpFcVdOWHhISG5vNHp4bnQxNUdLVE9fSVJWajJBbjgtaDBEU2ct?oc=5"
    },
    {
     "title": "2027년 정부 제조AI 예산, 세 부처 역할 분담 체계로 편성… 미래대응기금이 증액 견인",
@@ -116,33 +135,33 @@
     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE55UWtFMG9ZZjhVZkI3VVRFRWRkdFpXUE1kYUJuQWJRcU9ULS1xZXNTRWZLUThGUTVYXzVBYlF6dlFXWkFzQkJGN2paZzdxV29wdDBfRTFVOFFKbHhWcTlvTno2ZUY3WDhHYUZ3dw?oc=5"
    },
    {
-    "title": "How Section 232 Pharma Tariffs Are Affecting CDMOs",
-    "source": "Contract Pharma",
-    "date": "2026-12-16",
-    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVVhLV2JzQ0R1WWJReVJhalNXTUMzbFpMbXJOMG9MYld4MGZubUwwNmhoekFtN1g0R0owaUQ4YzBwSDl1UzZKbGxOQldMbjlaWGdTQjM1UEhRczBjUFpjbnpWSDIydG9BOGtObjlqRzRnRGVOQ21vNlZocER5S05ZaGRlRU9XVl9Bampxa2NCejZuLXVfTGx0dA?oc=5"
+    "title": "United States and India Reach “Substantial Conclusion” in Interim Bilateral Trade Agreement Negotiations",
+    "source": "Thompson Hine",
+    "date": "2026-12-18",
+    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQX0RVNU5WWEE3dHhELUlTRi1zajFTNWp2dnduZ1hsTkxLOW8xdjdmOVRwU0lvbVZjZ2RfUTdtcUwtaDR2RE5UZW4zT3ZGd2hUa0JBYWpWeGtiZjNrdFRvTnpCSnhQTHFJNXlBUlppMkYzTDgyN29sd3BEbHhVVmRVTUJ6eVV4MDByMkZ4Ym44TFhlckpYRkdiN3ZwcHBSWW1zUHhWWVdYVWZGMFhpY2NxaVpyQ3dObjdUWmhNbUNsLVo0NzFjTG0zWW1UVFB2cXl5ZXpfMXQ3MEkwMXNVOUZmRU9Wbw?oc=5"
    }
   ],
   "kr-dividend-tax": [
-   {
-    "title": "장기투자 배당소득 분리과세 확대하나",
-    "source": "한국경제",
-    "date": "2026-12-21",
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB6Rm8wa1VMY202SW9oeHF6Vy16OEJ6TkVVVXZtRmdUZ2xWT1F4MFJNamZoLU1ULTUyS2JCekx0dFJORS1vblBteWlsQmpGQjNiUnJ4UlpkWHlTZw?oc=5"
-   },
    {
     "title": "[강동형 칼럼] 배당소득 분리과세, 신청하면 오히려 손해 볼 수도",
     "source": "파이낸셜리뷰",
     "date": "2026-12-22",
     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43V3RkMzVpekYzUUE3aVl6MGcwbEloUGtEbWEtV3dJa0ZHNXhQVlpxbzFKLXpkVmlrVjZVQTd1ajdzZEtiTmRCX01mTGZ1LWlQUlNDLW1PLW43UzI5NGRUWlF1QTlBZ2owZFMyWmd4ZHhkd1hqaEE?oc=5"
+   },
+   {
+    "title": "벤처·혁신기업 투자에 분리과세...올해 107번 울린 사이드카도 손본다",
+    "source": "한국일보",
+    "date": "2026-12-22",
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5RODJ4RWRtTXdLZXdRLTA4ek5XdnNQbElwTEg2T09fVnBPU2FOek9fZXNPY2h0UmNTOWJNd2FGWnQ0cEhnMzJyMHNZdnRaM20tOTNXTTE1ZV9VWTF4cVJUdWxGanA5TXJhZVhSZXJB0gFzQVVfeXFMT2x3MXptR0h2ejN6dm9BcGgtNXV2bXVoeTZkU3NvN3h0d0hhcjJWVDk4MWVrUHF2cVdTaFNSQ3BGMjFvaUJKV1ZZc3hVQ2ZOYlF6MWhvbzNLbVI4NDZncE1qSlB3SXl6NGdiNzdTNnBSUHphTQ?oc=5"
    }
   ],
   "kr-budget-future": [],
   "world-boj": [
    {
-    "title": "일본은행, 기준금리 1.5%로 인상…31년 만에 최고 수준(종합)",
+    "title": "일본은행, 기준금리 1.5%로 인상…37년만에 가장 빠른 속도",
     "source": "연합뉴스",
     "date": "2026-12-18",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5hb01Xa2oyNDU3aUYyQTNHcEVZUGRNS2MxMjhEcnZRRHZIbER2b0ZZQkZLUFdZZWtmbzg3VEFremxncnduU2E2Ulg0cXAxY1FSVUVQdG9xZ001T0XSAWBBVV95cUxNM254cTdEczgwYU5OSG5QMVp5Zl9PT2hKQU1KOXgwY3p2VmxvSTVmT09aajlHZEdLRzk0ZTJzZzM3RV9VS1p2T0wwMC1HUEJVRUlMaUd5OEgtZWRqRUhsNVQ?oc=5"
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfSjhObzluODJpTkNBRzVpdjhFcmJ3Xzl0aVRJOG51dVdyT3ZoZmMydTdmSy1QT1poa2pIMDlvLXJJWGYtTzk1eHYtNzhUcjNnNm1UNko1NkZRcEnSAWBBVV95cUxPZk5zX3JkRldMR1lveGtacU5nXzFYSWFNREtvWHUwWTRTWGk1eVVMVXVXNG1ZZzNoejdpOVY4RVc4bFhROW9raHNsNllKbDZXVDdVbmUzR1hRRGxaOXE2Nkc?oc=5"
    },
    {
     "title": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount",
