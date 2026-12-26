@@ -72,6 +72,10 @@
 "금융",
 "Insurance - Property & Casualty"
 ],
+"001740": [
+"지주·기타",
+"Conglomerates"
+],
 "001800": [
 "소비재·유통",
 "Confectioners"
@@ -291,6 +295,10 @@
 "012450": [
 "조선·방산·기계",
 "Aerospace & Defense"
+],
+"012630": [
+"건설·부동산",
+"Engineering & Construction"
 ],
 "0126Z0": [
 "바이오·헬스",
@@ -845,7 +853,7 @@
 "Security & Protection Services"
 ]
 },
-"updated": "2026-12-19T09:02+09:00",
+"updated": "2026-12-26T09:03+09:00",
 "us": {
 "AAPL": [
 "IT·전자",
