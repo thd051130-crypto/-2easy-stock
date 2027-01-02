@@ -853,7 +853,7 @@
 "Security & Protection Services"
 ]
 },
-"updated": "2026-12-26T09:03+09:00",
+"updated": "2027-01-02T09:02+09:00",
 "us": {
 "AAPL": [
 "IT·전자",
@@ -1147,6 +1147,10 @@
 "에너지·정유",
 "Oil & Gas Midstream"
 ],
+"EPD": [
+"에너지·정유",
+"Oil & Gas Midstream"
+],
 "EQIX": [
 "건설·부동산",
 "REIT - Specialty"
@@ -1418,6 +1422,10 @@
 "NFLX": [
 "통신·미디어",
 "Entertainment"
+],
+"NOC": [
+"조선·방산·기계",
+"Aerospace & Defense"
 ],
 "NOW": [
 "인터넷·게임·SW",
